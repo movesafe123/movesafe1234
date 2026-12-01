@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <!-- Modern Map Pro Style CSS -->
-  <link rel="stylesheet" href="css/style.css?v=4.2">
+  <link rel="stylesheet" href="css/style.css?v=4.5">
   <!-- Smart API Resolver: Tự động kết nối Render Cloud Backend khi chạy trên GitHub Pages -->
   <script>
     window.MOVESAFE_API_URL = localStorage.getItem('movesafe_api_url') || 'https://movesafe1234.onrender.com';
@@ -799,8 +799,7 @@
         </button>
 
         <button class="gm-chip gm-chip-weather-comfort" id="chip-commute-comfort" type="button"
-          title="Bấm xem Dự báo thời tiết 15P, Nắng nóng & Độ thoải mái đi đường (Open-Meteo)"
-          onclick="window.appState && window.appState.openCommuteComfortModal()">
+          title="Bấm xem Dự báo thời tiết 15P, Nắng nóng & Độ thoải mái đi đường (Open-Meteo)">
           <svg class="chip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
@@ -928,8 +927,7 @@
         </button>
 
         <button class="gm-chip gm-chip-sos" id="chip-sos-rescue" type="button"
-          title="Cứu hộ thủy kích 24/7 & Tìm điểm gửi xe trú mưa cao ráo"
-          onclick="window.appState && window.appState.openSosRescueModal()">
+          title="Cứu hộ thủy kích 24/7 & Tìm điểm gửi xe trú mưa cao ráo">
           <svg class="chip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -1021,7 +1019,6 @@
 
     <!-- Widget Thời tiết & Nguy cơ ngập trung tâm (Đưa lên thanh công cụ góc trên để không che bảng chỉ đường) -->
     <div class="gm-weather-pill" id="gm-weather-pill"
-      onclick="window.appState && window.appState.openCommuteComfortModal()"
       title="Bấm để xem Chỉ số thoải mái khi đi đường, nắng nóng & mưa 15P (Open-Meteo Nowcasting)">
       <svg class="weather-pill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1412,7 +1409,7 @@
 
         <div class="modal-footer">
           <button type="button" class="btn-gm-cancel"
-            onclick="document.getElementById('modal-report').classList.remove('open')">Hủy</button>
+            onclick="document.getElementById('modal-report').classList.remove('open'); window.appState && !window.appState.isDirectionsOpen && window.appState.setMobileActiveTab('explore');">Hủy</button>
           <button type="submit" class="btn-gm-primary"
             style="background: #d93025; display: inline-flex; align-items: center; gap: 6px;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1485,7 +1482,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-gm-primary"
-          onclick="document.getElementById('modal-urban-insights').classList.remove('open'); window.aiChat && window.aiChat.stopSpeaking();">Đóng</button>
+          onclick="document.getElementById('modal-urban-insights').classList.remove('open'); window.aiChat && window.aiChat.stopSpeaking(); window.appState && !window.appState.isDirectionsOpen && window.appState.setMobileActiveTab('explore');">Đóng</button>
       </div>
     </div>
   </div>
@@ -2162,7 +2159,7 @@
   <script src="js/crowdsource.js?v=4.0"></script>
   <script src="js/food-entertainment-data.js?v=4.0"></script>
   <script src="js/ai-chat.js?v=4.0"></script>
-  <script src="js/app.js?v=4.4"></script>
+  <script src="js/app.js?v=4.5"></script>
 
 </body>
 

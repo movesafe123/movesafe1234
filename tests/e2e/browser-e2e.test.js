@@ -269,4 +269,79 @@ describe('Module TC-E2E: End-to-End User Experience & Browser Automation', { tim
       return d && !d.classList.contains('open') && dir && dir.classList.contains('open');
     }, { timeout: 3000 });
   });
+
+  // TC-E2E-007: Kiểm tra bố cục & tương tác Desktop + Mobile không chồng lấn, không tràn khung nhìn, không gọi trùng sự kiện
+  it('[TC-E2E-007] Desktop and Mobile UI avoid layout overlaps, horizontal overflow, and duplicate modal handlers', async () => {
+    // 1. Desktop 1440x900: không tràn ngang & không gọi trùng openCommuteComfortModal / openSosRescueModal
+    await page.setViewport({ width: 1440, height: 900, isMobile: false, hasTouch: false });
+    await page.goto(baseUrl, { waitUntil: 'networkidle2' });
+    await page.waitForFunction(() => window.mapEngine && window.appState, { timeout: 15000 });
+
+    const desktopAudit = await page.evaluate(async () => {
+      const overflow = document.documentElement.scrollWidth > window.innerWidth;
+
+      let comfortCalls = 0;
+      const origComfort = window.appState.openCommuteComfortModal.bind(window.appState);
+      window.appState.openCommuteComfortModal = (...a) => { comfortCalls++; return origComfort(...a); };
+      document.getElementById('gm-weather-pill').click();
+      window.appState.openCommuteComfortModal = origComfort;
+      document.getElementById('modal-commute-comfort')?.classList.remove('open');
+
+      let sosCalls = 0;
+      const origSos = window.appState.openSosRescueModal.bind(window.appState);
+      window.appState.openSosRescueModal = (...a) => { sosCalls++; return origSos(...a); };
+      document.getElementById('chip-sos-rescue').click();
+      window.appState.openSosRescueModal = origSos;
+      document.getElementById('modal-sos-rescue')?.classList.remove('open');
+
+      document.getElementById('btn-nav-drawer-toggle').click();
+      document.getElementById('chip-ai-trigger').click();
+      const drawerClosedAfterAI = !document.getElementById('gm-nav-drawer').classList.contains('open');
+      window.aiChat?.close();
+
+      return { overflow, scrollWidth: document.documentElement.scrollWidth, comfortCalls, sosCalls, drawerClosedAfterAI };
+    });
+
+    assert.strictEqual(desktopAudit.overflow, false, `Desktop must not overflow horizontally (scrollWidth=${desktopAudit.scrollWidth})`);
+    assert.strictEqual(desktopAudit.comfortCalls, 1, 'Weather pill must trigger openCommuteComfortModal exactly once');
+    assert.strictEqual(desktopAudit.sosCalls, 1, 'SOS chip must trigger openSosRescueModal exactly once');
+    assert.strictEqual(desktopAudit.drawerClosedAfterAI, true, 'Desktop drawer must close after clicking AI trigger');
+
+    // 2. Mobile 390x844: thanh công cụ dưới search box, nút bản đồ trên commuter bar, AI chat & modals nằm gọn trên bottom nav
+    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await page.goto(baseUrl, { waitUntil: 'networkidle2' });
+    await page.waitForFunction(() => window.mapEngine && window.appState, { timeout: 15000 });
+
+    const mobileAudit = await page.evaluate(async () => {
+      const searchR = document.getElementById('gm-search-box').getBoundingClientRect();
+      const toolsR = document.querySelector('.gm-top-right-tools').getBoundingClientRect();
+      const ctrlR = document.querySelector('.gm-controls-bottom-right').getBoundingClientRect();
+      const commR = document.getElementById('mobile-commuter-bar').getBoundingClientRect();
+      const navR = document.getElementById('mobile-bottom-nav').getBoundingClientRect();
+
+      document.getElementById('mnav-ai').click();
+      await new Promise(r => setTimeout(r, 400));
+      const aiFootR = document.querySelector('#ai-chat-window .gm-ai-footer').getBoundingClientRect();
+      window.aiChat?.close();
+
+      document.getElementById('mnav-insights').click();
+      await new Promise(r => setTimeout(r, 320));
+      const insightsFootR = document.querySelector('#modal-urban-insights .modal-footer').getBoundingClientRect();
+      document.getElementById('btn-close-urban-insights').click();
+
+      return {
+        toolsBelowSearch: toolsR.top >= searchR.bottom - 2 && toolsR.right <= 391,
+        ctrlAboveCommuter: ctrlR.bottom <= commR.top + 2,
+        commAboveNav: commR.bottom <= navR.top + 2,
+        aiFootAboveNav: aiFootR.bottom <= navR.top + 2,
+        insightsFitsViewport: insightsFootR.bottom <= 845
+      };
+    });
+
+    assert.strictEqual(mobileAudit.toolsBelowSearch, true, 'Mobile top tools bar must sit cleanly below search box');
+    assert.strictEqual(mobileAudit.ctrlAboveCommuter, true, 'Mobile map controls must sit above commuter bar without overlap');
+    assert.strictEqual(mobileAudit.commAboveNav, true, 'Mobile commuter bar must sit above bottom navigation bar');
+    assert.strictEqual(mobileAudit.aiFootAboveNav, true, 'Mobile AI chat input footer must sit cleanly above bottom nav');
+    assert.strictEqual(mobileAudit.insightsFitsViewport, true, 'Mobile modal footer must fit inside viewport');
+  });
 });

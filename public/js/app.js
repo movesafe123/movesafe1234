@@ -1239,22 +1239,60 @@ class GoogleMapsApp {
     const drawerAutoCloseIds = new Set([
       'btn-open-directions',
       'chip-commute-comfort',
+      'chip-weather-toggle',
+      'chip-ev-nearby',
+      'chip-ev-all',
+      'chip-food-places',
       'chip-hanoi-streets',
       'chip-urban-insights',
       'chip-flood-count',
       'chip-traffic-count',
       'chip-sos-rescue',
+      'chip-ai-trigger',
     ]);
     document.getElementById('gm-nav-drawer')?.addEventListener('click', (e) => {
       const targetBtn = e.target?.closest?.('.gm-chip, button');
       if (!targetBtn) return;
-      if (targetBtn.id === 'chip-ev-stations' && window.innerWidth <= 768) {
-        return; // Giữ mở drawer trên mobile để người dùng chạm thấy 2 mục con
+      if (targetBtn.id === 'chip-ev-stations') {
+        return; // Giữ mở drawer để người dùng nhìn/chọn 2 mục con trong Trạm Sạc
       }
       const shouldAutoClose = drawerAutoCloseIds.has(targetBtn.id) ||
         (window.innerWidth <= 768 && targetBtn.classList.contains('gm-chip'));
       if (shouldAutoClose) {
         this.closeNavDrawer();
+      }
+    });
+  }
+
+  closeOverlaysForMobileTab(except = '') {
+    if (except !== 'route' && this.isDirectionsOpen) {
+      this.toggleDirectionsPanel(false);
+    }
+    if (except !== 'ai') {
+      window.aiChat?.close();
+    }
+    if (except !== 'place') {
+      this.closePlaceDetailsCard();
+    }
+    if (except !== 'ev') {
+      this.closeEVStationFinderPanel();
+    }
+    if (except !== 'hud' && this.isCommuteHudOpen) {
+      this.toggleCommuteHud(false);
+    }
+    this.closeNavDrawer();
+    const modalIds = [
+      'modal-report',
+      'modal-urban-insights',
+      'modal-hanoi-streets',
+      'modal-commute-comfort',
+      'modal-sos-rescue',
+      'modal-property-score',
+      'modal-ev-location-required'
+    ];
+    modalIds.forEach(id => {
+      if (id !== except) {
+        document.getElementById(id)?.classList.remove('open');
       }
     });
   }
@@ -1329,32 +1367,30 @@ class GoogleMapsApp {
 
     // 1c. Thanh điều hướng dưới cùng cho Điện thoại (Mobile Bottom Navigation Bar)
     document.getElementById('mnav-explore')?.addEventListener('click', () => {
-      this.toggleDirectionsPanel(false);
-      window.aiChat?.close();
-      document.getElementById('modal-report')?.classList.remove('open');
-      document.getElementById('modal-urban-insights')?.classList.remove('open');
+      this.closeOverlaysForMobileTab('');
       this.setMobileActiveTab('explore');
     });
 
     document.getElementById('mnav-route')?.addEventListener('click', () => {
-      window.aiChat?.close();
-      document.getElementById('modal-report')?.classList.remove('open');
-      document.getElementById('modal-urban-insights')?.classList.remove('open');
+      this.closeOverlaysForMobileTab('route');
       this.toggleDirectionsPanel(true);
-      this.calculateSmartRoute();
+      const originVal = document.getElementById('gm-route-origin')?.value?.trim();
+      const destVal = document.getElementById('gm-route-dest')?.value?.trim();
+      if (originVal && destVal && !this.lastRouteResult) {
+        this.calculateSmartRoute();
+      }
     });
 
     document.getElementById('mnav-report')?.addEventListener('click', () => {
+      this.closeOverlaysForMobileTab('modal-report');
       document.getElementById('modal-report')?.classList.add('open');
+      this.setMobileActiveTab('report');
     });
 
-    document.getElementById('mnav-ev')?.addEventListener('click', () => {
-      this.toggleDirectionsPanel(false);
-      window.aiChat?.close();
-      document.getElementById('modal-report')?.classList.remove('open');
-      document.getElementById('modal-urban-insights')?.classList.remove('open');
-      this.locateAndFindNearestEV({ requireGPS: true });
-      this.setMobileActiveTab('ev');
+    document.getElementById('mnav-ev')?.addEventListener('click', async () => {
+      this.closeOverlaysForMobileTab('ev');
+      const ok = await this.locateAndFindNearestEV({ requireGPS: true });
+      this.setMobileActiveTab(ok ? 'ev' : 'explore');
     });
 
     // Thanh thao tác nhanh Smartphone cho người đang di chuyển (Thumb-Zone)
@@ -1419,9 +1455,7 @@ class GoogleMapsApp {
     });
 
     document.getElementById('mnav-ai')?.addEventListener('click', () => {
-      this.toggleDirectionsPanel(false);
-      document.getElementById('modal-report')?.classList.remove('open');
-      document.getElementById('modal-urban-insights')?.classList.remove('open');
+      this.closeOverlaysForMobileTab('ai');
       window.aiChat?.toggle();
       if (window.aiChat?.isOpen) {
         this.setMobileActiveTab('ai');
@@ -1431,7 +1465,7 @@ class GoogleMapsApp {
     });
 
     document.getElementById('mnav-insights')?.addEventListener('click', () => {
-      window.aiChat?.close();
+      this.closeOverlaysForMobileTab('modal-urban-insights');
       this.openUrbanInsightsModal();
       this.setMobileActiveTab('insights');
     });
@@ -1746,6 +1780,8 @@ class GoogleMapsApp {
 
     document.getElementById('btn-close-urban-insights')?.addEventListener('click', () => {
       document.getElementById('modal-urban-insights')?.classList.remove('open');
+      window.aiChat?.stopSpeaking();
+      if (!this.isDirectionsOpen && !window.aiChat?.isOpen) this.setMobileActiveTab('explore');
     });
 
     // 4d. Bảng Chỉ Số Thoải Mái Khi Đi Đường (Commute Comfort & 15P Nowcasting)
@@ -2132,7 +2168,10 @@ class GoogleMapsApp {
     // 7. Modals: Báo cáo & Cài đặt
     const reportModal = document.getElementById('modal-report');
     document.getElementById('btn-gm-open-report')?.addEventListener('click', () => reportModal?.classList.add('open'));
-    document.getElementById('btn-close-report')?.addEventListener('click', () => reportModal?.classList.remove('open'));
+    document.getElementById('btn-close-report')?.addEventListener('click', () => {
+      reportModal?.classList.remove('open');
+      if (!this.isDirectionsOpen && !window.aiChat?.isOpen) this.setMobileActiveTab('explore');
+    });
 
     // Toggle hiển thị mực nước khi đổi loại sự cố
     document.getElementById('report-type')?.addEventListener('change', (e) => {
@@ -2301,6 +2340,7 @@ class GoogleMapsApp {
           if (openModal.id === 'modal-urban-insights' && window.aiChat) {
             window.aiChat.stopSpeaking();
           }
+          if (!this.isDirectionsOpen && !window.aiChat?.isOpen) this.setMobileActiveTab('explore');
           return;
         }
         if (this.isNavDrawerOpen) {
@@ -2340,6 +2380,7 @@ class GoogleMapsApp {
           if (overlay.id === 'modal-urban-insights' && window.aiChat) {
             window.aiChat.stopSpeaking();
           }
+          if (!this.isDirectionsOpen && !window.aiChat?.isOpen) this.setMobileActiveTab('explore');
         }
       });
     });
