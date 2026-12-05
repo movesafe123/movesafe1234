@@ -45,11 +45,17 @@ class WeatherService {
     this.openWeatherKey = '';
     this.stationPresets = WEATHER_STATION_PRESETS;
     this.stationCache = {};
+    this._inflightStations = new Map();
     this.weatherCache = new Map();
     this._inflightWeather = new Map();
+    this.aqiCache = new Map();
+    this._inflightAqi = new Map();
     this._owmCooldownUntil = 0;
     this._weatherCacheTtlMs = 10 * 60 * 1000;
+    this._stationCacheTtlMs = 5 * 60 * 1000;
+    this._aqiCacheTtlMs = 15 * 60 * 1000;
     this._owmCooldownMs = 30 * 60 * 1000;
+    this._simulatedAqiOverride = null;
   }
 
   setApiKey(key) {
@@ -142,6 +148,608 @@ class WeatherService {
         localStorage.setItem('movesafe_weather_cache_v1', JSON.stringify(store));
       }
     } catch (_e) {}
+  }
+
+  /**
+   * Wrapper fetch có timeout bằng AbortController để tránh treo UI khi API chậm.
+   */
+  async _fetchWithTimeout(url, options = {}, timeoutMs = 7000) {
+    if (typeof AbortController === 'undefined' || !timeoutMs || timeoutMs <= 0) {
+      return fetch(url, options);
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  _readStationCache(cityKey, maxAgeMs = this._stationCacheTtlMs) {
+    const stations = this.stationPresets[cityKey] || this.stationPresets.hanoi || [];
+    const minLen = stations.length > 0 ? stations.length : 1;
+    const now = Date.now();
+
+    const memStations = this.stationCache[cityKey];
+    if (Array.isArray(memStations) && memStations.length >= minLen) {
+      const memTs = memStations[0]?.updated_at ? new Date(memStations[0].updated_at).getTime() : 0;
+      if (memTs > 0 && (now - memTs) < maxAgeMs) {
+        return memStations;
+      }
+    }
+
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const raw = localStorage.getItem('movesafe_weather_stations_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const entry = parsed && parsed[cityKey];
+          if (entry && Array.isArray(entry.stations) && entry.stations.length >= minLen) {
+            const entryTs = Number(entry.ts) || (entry.stations[0]?.updated_at ? new Date(entry.stations[0].updated_at).getTime() : 0);
+            if (entryTs > 0 && (now - entryTs) < maxAgeMs) {
+              this.stationCache[cityKey] = entry.stations;
+              return entry.stations;
+            }
+          }
+        }
+      }
+    } catch (_e) {}
+    return null;
+  }
+
+  _saveStationCache(cityKey, stations) {
+    if (!Array.isArray(stations) || stations.length === 0) return;
+    this.stationCache[cityKey] = stations;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        let store = {};
+        try {
+          store = JSON.parse(localStorage.getItem('movesafe_weather_stations_v1') || '{}') || {};
+        } catch (_e) {
+          store = {};
+        }
+        store[cityKey] = { ts: Date.now(), stations };
+        localStorage.setItem('movesafe_weather_stations_v1', JSON.stringify(store));
+      }
+    } catch (_e) {}
+  }
+
+  _buildBaselineStations(cityKey = 'hanoi') {
+    const stations = this.stationPresets[cityKey] || this.stationPresets.hanoi || [];
+    const defaultVnHour = this._getVietnamHour();
+    const defaultIsDay = (defaultVnHour >= 6 && defaultVnHour < 18);
+    const nowIso = new Date().toISOString();
+    return stations.map((st) => ({
+      id: st.id,
+      name: st.name,
+      ward: st.ward || '',
+      district: st.district || '',
+      city: cityKey,
+      lat: st.lat,
+      lng: st.lng,
+      isHub: st.isHub !== false,
+      mainStreets: st.mainStreets || [],
+      trafficHotspots: st.trafficHotspots || [],
+      floodVulnerability: st.floodVulnerability || '',
+      temp: 26,
+      feelsLike: 29,
+      rain1h: 0,
+      humidity: 80,
+      windSpeed: 10,
+      floodRisk: { level: 'safe', text: 'Tạnh ráo - Khô ráo', badgeClass: 'badge-safe', color: '#1e8e3e' },
+      description: defaultIsDay ? 'Trời tạnh ráo, không mưa' : 'Trời tối, tạnh ráo',
+      icon: '',
+      updated_at: nowIso,
+      isBaseline: true
+    }));
+  }
+
+  /**
+   * Trả về đồng bộ ngay lập tức dữ liệu trạm từ RAM / localStorage / liveData (tối đa 6 giờ),
+   * giúp lớp Thời tiết phường hiện pin tức thì khi bấm bật mà không phải chờ mạng.
+   */
+  getInstantStationsSnapshot(cityKey = 'hanoi', allowBaseline = false) {
+    const stations = this.stationPresets[cityKey] || this.stationPresets.hanoi || [];
+    if (!stations.length) return [];
+
+    const maxStaleMs = 6 * 60 * 60 * 1000;
+    const ensureEnriched = (list) => {
+      if (!Array.isArray(list) || list.length === 0) return list;
+      if (!Number.isFinite(Number(list[0]?.aqi))) {
+        return this.enrichStationsWithAqi(list, cityKey);
+      }
+      return list;
+    };
+
+    const cached = this._readStationCache(cityKey, maxStaleMs);
+    if (cached && cached.length > 0) return ensureEnriched(cached);
+
+    const serverStations = (typeof window !== 'undefined') ? window.appState?.liveData?.weatherStations?.[cityKey] : null;
+    if (Array.isArray(serverStations) && serverStations.length > 0) {
+      return ensureEnriched(serverStations);
+    }
+
+    return allowBaseline ? ensureEnriched(this._buildBaselineStations(cityKey)) : [];
+  }
+
+  _inferCityKey(lat = 21.0285) {
+    const nLat = Number(lat);
+    if (!Number.isFinite(nLat)) return 'hanoi';
+    if (nLat > 18.0) return 'hanoi';
+    if (nLat > 14.0) return 'danang';
+    return 'hcm';
+  }
+
+  _calcQuickDistKm(lat1, lng1, lat2, lng2) {
+    const dLat = (lat2 - lat1) * 111;
+    const dLng = (lng2 - lng1) * 103;
+    return Math.hypot(dLat, dLng);
+  }
+
+  isSensitiveGroupMode() {
+    if (typeof this._sensitiveGroupMode === 'boolean') return this._sensitiveGroupMode;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        return localStorage.getItem('movesafe_sensitive_group') === '1';
+      }
+    } catch (_e) {}
+    return false;
+  }
+
+  setSensitiveGroupMode(enabled) {
+    this._sensitiveGroupMode = Boolean(enabled);
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('movesafe_sensitive_group', this._sensitiveGroupMode ? '1' : '0');
+      }
+    } catch (_e) {}
+    this._comfortCache = {};
+    return this._sensitiveGroupMode;
+  }
+
+  setSimulatedAirPollution(enabled, preset = { aqi: 215, pm25: 148, pm10: 195, no2: 68, ozone: 42 }) {
+    if (enabled) {
+      this._simulatedAqiOverride = {
+        aqi: Number(preset.aqi) || 215,
+        pm25: Number(preset.pm25) || 148,
+        pm10: Number(preset.pm10) || 195,
+        no2: Number(preset.no2) || 68,
+        ozone: Number(preset.ozone) || 42,
+        avg3dAqi: 138,
+        avg3dPm25: 52,
+        forecastAqi: [208, 192, 168],
+        forecastPm25: [140, 122, 95],
+        source: 'Mô phỏng Đợt Ô nhiễm Bụi mịn Đỉnh điểm',
+        isSimulated: true,
+        updated_at: new Date().toISOString()
+      };
+    } else {
+      this._simulatedAqiOverride = null;
+    }
+    this._comfortCache = {};
+    return this._simulatedAqiOverride;
+  }
+
+  classifyAqi(aqiRaw, sensitiveMode = this.isSensitiveGroupMode()) {
+    const aqi = Math.max(0, Math.round(Number(aqiRaw) || 0));
+    const sens = Boolean(sensitiveMode);
+    let tier;
+    if (aqi <= 50) {
+      tier = {
+        level: 'good',
+        label: 'Tốt',
+        shortLabel: 'Tốt',
+        color: '#10b981',
+        bgColor: '#ecfdf5',
+        textColor: '#065f46',
+        badgeClass: 'aqi-good',
+        maskAdvice: 'Không khí trong lành, không cần khẩu trang chuyên dụng'
+      };
+    } else if (aqi <= 100) {
+      tier = {
+        level: 'moderate',
+        label: 'Trung bình',
+        shortLabel: 'TB',
+        color: '#eab308',
+        bgColor: '#fefce8',
+        textColor: '#854d0e',
+        badgeClass: 'aqi-moderate',
+        maskAdvice: sens
+          ? 'Nhóm nhạy cảm nên đeo khẩu trang chống bụi và giảm vận động mạnh ngoài trời'
+          : 'Chất lượng không khí chấp nhận được; nên đeo khẩu trang chống bụi đường'
+      };
+    } else if (aqi <= 150) {
+      tier = {
+        level: 'usg',
+        label: 'Kém (Nhạy cảm)',
+        shortLabel: 'Kém',
+        color: '#f97316',
+        bgColor: '#fff7ed',
+        textColor: '#9a3412',
+        badgeClass: 'aqi-usg',
+        maskAdvice: sens
+          ? 'Cảnh báo cho nhóm nhạy cảm: Bắt buộc đeo khẩu trang lọc bụi N95/KF94'
+          : 'Nên đeo khẩu trang lọc bụi mịn PM2.5 khi đi xe máy'
+      };
+    } else if (aqi <= 200) {
+      tier = {
+        level: 'unhealthy',
+        label: 'Xấu (Ô nhiễm)',
+        shortLabel: 'Xấu',
+        color: '#dc2626',
+        bgColor: '#fef2f2',
+        textColor: '#991b1b',
+        badgeClass: 'aqi-unhealthy',
+        maskAdvice: 'Bắt buộc đeo khẩu trang N95/KF94, hạn chế hoạt động ngoài trời'
+      };
+    } else if (aqi <= 300) {
+      tier = {
+        level: 'very_unhealthy',
+        label: 'Rất xấu',
+        shortLabel: 'Rất xấu',
+        color: '#7e22ce',
+        bgColor: '#faf5ff',
+        textColor: '#6b21a8',
+        badgeClass: 'aqi-very-unhealthy',
+        maskAdvice: 'Cảnh báo sức khỏe nghiêm trọng: Đeo N95, ưu tiên ở trong nhà có lọc khí'
+      };
+    } else {
+      tier = {
+        level: 'hazardous',
+        label: 'Nguy hại',
+        shortLabel: 'Nguy hại',
+        color: '#7f1d1d',
+        bgColor: '#fef2f2',
+        textColor: '#7f1d1d',
+        badgeClass: 'aqi-hazardous',
+        maskAdvice: 'Khẩn cấp hô hấp: Tránh hoàn toàn di chuyển hở ngoài trời'
+      };
+    }
+
+    return {
+      aqi,
+      ...tier,
+      isPolluted: sens ? aqi >= 101 : aqi >= 151,
+      isSevere: sens ? aqi >= 151 : aqi >= 201
+    };
+  }
+
+  computeMicroAdjustedAqi(baseAqi, basePm25, options = {}) {
+    const {
+      rain1h = 0,
+      nearbyJamCount = 0,
+      nearbyAirHazardCount = 0,
+      windSpeed = 10,
+      humidity = 75,
+      vnHour = null,
+      pm10 = null,
+      no2 = null,
+      sensitiveMode = this.isSensitiveGroupMode()
+    } = options || {};
+
+    const hour = Number.isFinite(Number(vnHour)) ? Number(vnHour) : this._getVietnamHour();
+    const isInversionWindow = (hour >= 5 && hour <= 8) || (hour >= 20 && hour <= 23);
+    const inversionRisk = Boolean(isInversionWindow && windSpeed < 6 && humidity >= 80 && rain1h < 0.3);
+
+    if (this._simulatedAqiOverride) {
+      const sim = this._simulatedAqiOverride;
+      const simAqi = Math.min(500, Math.round(sim.aqi + Math.min(40, nearbyAirHazardCount * 20)));
+      const simPm25 = Number((sim.pm25 || 148).toFixed(1));
+      return {
+        aqi: simAqi,
+        pm25: simPm25,
+        pm10: Number((sim.pm10 || 195).toFixed(1)),
+        no2: Number((sim.no2 || 68).toFixed(1)),
+        whoRatio: Number((simPm25 / 15).toFixed(1)),
+        inversionRisk: true,
+        isSimulated: true,
+        category: this.classifyAqi(simAqi, sensitiveMode)
+      };
+    }
+
+    let effAqi = Math.max(0, Number(baseAqi) || 50);
+    let effPm25 = Math.max(0, Number(basePm25) || 12);
+
+    // 1. Rửa trôi ướt theo lượng mưa (Wet Deposition)
+    let rainFactor = 1.0;
+    if (rain1h >= 10) rainFactor = 0.78;
+    else if (rain1h >= 3) rainFactor = 0.86;
+    else if (rain1h >= 1) rainFactor = 0.93;
+
+    // 2. Cộng hưởng kẹt xe cục bộ & điểm khói bụi cộng đồng
+    const trafficBoost = Math.min(28, (Number(nearbyJamCount) || 0) * 9);
+    const hazardBoost = Math.min(60, (Number(nearbyAirHazardCount) || 0) * 35);
+    const inversionBoost = inversionRisk ? 8 : 0;
+
+    effAqi = Math.max(10, Math.min(500, Math.round(effAqi * rainFactor + trafficBoost + hazardBoost + inversionBoost)));
+    const scaleRatio = baseAqi > 0 ? (effAqi / baseAqi) : 1;
+    effPm25 = Math.max(1, Number((effPm25 * Math.max(0.65, Math.min(1.85, scaleRatio))).toFixed(1)));
+    const effPm10 = Number(((pm10 !== null && Number.isFinite(Number(pm10)) ? Number(pm10) : effPm25 * 1.45) * rainFactor).toFixed(1));
+    const effNo2 = Number(((no2 !== null && Number.isFinite(Number(no2)) ? Number(no2) : 20) + Math.min(18, (Number(nearbyJamCount) || 0) * 5)).toFixed(1));
+
+    return {
+      aqi: effAqi,
+      pm25: effPm25,
+      pm10: effPm10,
+      no2: effNo2,
+      whoRatio: Number((effPm25 / 15).toFixed(1)),
+      inversionRisk,
+      isSimulated: false,
+      category: this.classifyAqi(effAqi, sensitiveMode)
+    };
+  }
+
+  _readAqiCache(cacheKey, maxAgeMs = this._aqiCacheTtlMs) {
+    const now = Date.now();
+    const mem = this.aqiCache.get(cacheKey);
+    if (mem && now - mem.ts < maxAgeMs && mem.data) {
+      return mem.data;
+    }
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const raw = localStorage.getItem('movesafe_aqi_cache_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const item = parsed && parsed[cacheKey];
+          if (item && now - item.ts < maxAgeMs && item.data) {
+            this.aqiCache.set(cacheKey, item);
+            return item.data;
+          }
+        }
+      }
+    } catch (_e) {}
+    return null;
+  }
+
+  _saveAqiCache(cacheKey, data) {
+    if (!data) return;
+    const now = Date.now();
+    const entry = { ts: now, data };
+    this.aqiCache.set(cacheKey, entry);
+    if (this.aqiCache.size > 30) {
+      const oldest = this.aqiCache.keys().next().value;
+      if (oldest !== undefined) this.aqiCache.delete(oldest);
+    }
+    try {
+      if (typeof localStorage !== 'undefined') {
+        let store = {};
+        try {
+          store = JSON.parse(localStorage.getItem('movesafe_aqi_cache_v1') || '{}') || {};
+        } catch (_e) {
+          store = {};
+        }
+        store[cacheKey] = entry;
+        localStorage.setItem('movesafe_aqi_cache_v1', JSON.stringify(store));
+      }
+    } catch (_e) {}
+  }
+
+  getInstantAqiSnapshot(cityKey = 'hanoi') {
+    if (this._simulatedAqiOverride) {
+      return {
+        ...this._simulatedAqiOverride,
+        category: this.classifyAqi(this._simulatedAqiOverride.aqi)
+      };
+    }
+    const cityDefaults = {
+      hanoi: { lat: 21.0285, lng: 105.8542 },
+      hcm: { lat: 10.7769, lng: 106.7008 },
+      danang: { lat: 16.0544, lng: 108.2022 }
+    };
+    const coords = cityDefaults[cityKey] || cityDefaults.hanoi;
+    const cacheKey = this._getWeatherCacheKey(coords.lat, coords.lng);
+    const cached = this._readAqiCache(cacheKey, 6 * 60 * 60 * 1000) || this._readAqiCache(cityKey, 6 * 60 * 60 * 1000);
+    if (cached) return cached;
+
+    const serverAq = (typeof window !== 'undefined') ? window.appState?.liveData?.airQuality?.[cityKey] : null;
+    if (serverAq && Number.isFinite(Number(serverAq.aqi))) {
+      return {
+        ...serverAq,
+        category: this.classifyAqi(serverAq.aqi)
+      };
+    }
+    return null;
+  }
+
+  async getAirQuality(lat = 21.0285, lng = 105.8542, cityKey = null, options = {}) {
+    const resolvedCity = cityKey || this._inferCityKey(lat);
+    const sensitiveMode = this.isSensitiveGroupMode();
+
+    if (this._simulatedAqiOverride) {
+      const sim = this._simulatedAqiOverride;
+      return {
+        ...sim,
+        city: resolvedCity,
+        whoRatio: Number(((sim.pm25 || 148) / 15).toFixed(1)),
+        category: this.classifyAqi(sim.aqi, sensitiveMode)
+      };
+    }
+
+    const cacheKey = this._getWeatherCacheKey(lat, lng);
+    if (!options.forceRefresh) {
+      const cached = this._readAqiCache(cacheKey, this._aqiCacheTtlMs);
+      if (cached) {
+        return {
+          ...cached,
+          category: this.classifyAqi(cached.aqi, sensitiveMode)
+        };
+      }
+
+      const serverAq = (typeof window !== 'undefined') ? window.appState?.liveData?.airQuality?.[resolvedCity] : null;
+      if (serverAq && Number.isFinite(Number(serverAq.aqi)) && serverAq.updated_at) {
+        const ageMs = Date.now() - new Date(serverAq.updated_at).getTime();
+        if (ageMs >= 0 && ageMs < this._aqiCacheTtlMs) {
+          const formatted = {
+            ...serverAq,
+            whoRatio: Number((((serverAq.pm25 || 20)) / 15).toFixed(1)),
+            category: this.classifyAqi(serverAq.aqi, sensitiveMode)
+          };
+          this._saveAqiCache(cacheKey, formatted);
+          return formatted;
+        }
+      }
+    }
+
+    if (this._inflightAqi.has(cacheKey)) {
+      return this._inflightAqi.get(cacheKey);
+    }
+
+    const task = (async () => {
+      try {
+        const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lng}&current=us_aqi,pm2_5,pm10,nitrogen_dioxide,ozone&hourly=us_aqi,pm2_5&past_days=3&forecast_hours=6&timezone=Asia%2FBangkok`;
+        const res = await this._fetchWithTimeout(aqUrl, {}, 6000);
+        if (!res.ok) throw new Error(`Air Quality HTTP ${res.status}`);
+        const data = await res.json();
+        const curr = data && data.current;
+        if (!curr || (curr.us_aqi === undefined && curr.pm2_5 === undefined)) {
+          throw new Error('Dữ liệu Open-Meteo Air Quality không hợp lệ');
+        }
+
+        const aqi = Math.max(0, Math.round(Number(curr.us_aqi) || 50));
+        const pm25 = Number((Number(curr.pm2_5) || 15).toFixed(1));
+        const pm10 = Number((Number(curr.pm10) || pm25 * 1.45).toFixed(1));
+        const no2 = Number((Number(curr.nitrogen_dioxide) || 18).toFixed(1));
+        const ozone = Number((Number(curr.ozone) || 35).toFixed(1));
+
+        const hTimes = Array.isArray(data.hourly?.time) ? data.hourly.time : [];
+        const hAqi = Array.isArray(data.hourly?.us_aqi) ? data.hourly.us_aqi : [];
+        const hPm25 = Array.isArray(data.hourly?.pm2_5) ? data.hourly.pm2_5 : [];
+
+        // Trung bình 3 ngày gần nhất cho Chấm điểm An cư dài hạn & dự báo +1h/+2h/+3h
+        const currIsoPrefix = typeof curr.time === 'string' ? curr.time.slice(0, 13) : '';
+        let currIdx = currIsoPrefix ? hTimes.findIndex(t => String(t).startsWith(currIsoPrefix)) : -1;
+        if (currIdx < 0 && hTimes.length > 0) {
+          currIdx = Math.max(0, hTimes.length - 6);
+        }
+
+        const histSlice = hAqi.slice(0, Math.max(1, currIdx)).filter(v => typeof v === 'number' && Number.isFinite(v));
+        const histPmSlice = hPm25.slice(0, Math.max(1, currIdx)).filter(v => typeof v === 'number' && Number.isFinite(v));
+        const avg3dAqi = histSlice.length > 0
+          ? Math.round(histSlice.reduce((s, v) => s + v, 0) / histSlice.length)
+          : aqi;
+        const avg3dPm25 = histPmSlice.length > 0
+          ? Number((histPmSlice.reduce((s, v) => s + v, 0) / histPmSlice.length).toFixed(1))
+          : pm25;
+
+        const forecastAqi = [1, 2, 3].map(offset => {
+          const val = hAqi[currIdx + offset];
+          return typeof val === 'number' && Number.isFinite(val) ? Math.round(val) : aqi;
+        });
+        const forecastPm25 = [1, 2, 3].map(offset => {
+          const val = hPm25[currIdx + offset];
+          return typeof val === 'number' && Number.isFinite(val) ? Number(val.toFixed(1)) : pm25;
+        });
+
+        const result = {
+          city: resolvedCity,
+          aqi,
+          pm25,
+          pm10,
+          no2,
+          ozone,
+          whoRatio: Number((pm25 / 15).toFixed(1)),
+          avg3dAqi,
+          avg3dPm25,
+          forecastAqi,
+          forecastPm25,
+          source: 'Open-Meteo Air Quality 24/7',
+          isSimulated: false,
+          updated_at: new Date().toISOString(),
+          category: this.classifyAqi(aqi, sensitiveMode)
+        };
+
+        this._saveAqiCache(cacheKey, result);
+        return result;
+      } catch (err) {
+        console.warn(`[WeatherService] Lỗi lấy dữ liệu AQI (${resolvedCity}):`, err.message);
+        const stale = this._readAqiCache(cacheKey, 24 * 60 * 60 * 1000);
+        if (stale) {
+          return { ...stale, category: this.classifyAqi(stale.aqi, sensitiveMode) };
+        }
+        const serverAq = (typeof window !== 'undefined') ? window.appState?.liveData?.airQuality?.[resolvedCity] : null;
+        if (serverAq && Number.isFinite(Number(serverAq.aqi))) {
+          return {
+            ...serverAq,
+            whoRatio: Number((((serverAq.pm25 || 20)) / 15).toFixed(1)),
+            category: this.classifyAqi(serverAq.aqi, sensitiveMode)
+          };
+        }
+        const fallbackAqi = resolvedCity === 'hanoi' ? 78 : (resolvedCity === 'hcm' ? 68 : 42);
+        const fallbackPm25 = resolvedCity === 'hanoi' ? 24.5 : (resolvedCity === 'hcm' ? 20.0 : 10.5);
+        return {
+          city: resolvedCity,
+          aqi: fallbackAqi,
+          pm25: fallbackPm25,
+          pm10: Number((fallbackPm25 * 1.45).toFixed(1)),
+          no2: 19,
+          ozone: 36,
+          whoRatio: Number((fallbackPm25 / 15).toFixed(1)),
+          avg3dAqi: fallbackAqi,
+          avg3dPm25: fallbackPm25,
+          forecastAqi: [fallbackAqi, fallbackAqi, fallbackAqi],
+          forecastPm25: [fallbackPm25, fallbackPm25, fallbackPm25],
+          source: 'Cảm biến không khí nền MoveSafe',
+          isBaseline: true,
+          updated_at: new Date().toISOString(),
+          category: this.classifyAqi(fallbackAqi, sensitiveMode)
+        };
+      } finally {
+        this._inflightAqi.delete(cacheKey);
+      }
+    })();
+
+    this._inflightAqi.set(cacheKey, task);
+    return task;
+  }
+
+  enrichStationsWithAqi(stations = [], cityKey = 'hanoi', trafficIncidents = null, airHazards = null) {
+    if (!Array.isArray(stations) || stations.length === 0) return stations;
+    const baseAq = this.getInstantAqiSnapshot(cityKey);
+    const baseAqi = baseAq && Number.isFinite(Number(baseAq.aqi)) ? Number(baseAq.aqi) : (cityKey === 'hanoi' ? 78 : (cityKey === 'hcm' ? 68 : 42));
+    const basePm25 = baseAq && Number.isFinite(Number(baseAq.pm25)) ? Number(baseAq.pm25) : Number((baseAqi * 0.32).toFixed(1));
+    const forecastAqi = Array.isArray(baseAq?.forecastAqi) ? baseAq.forecastAqi : [baseAqi, baseAqi, baseAqi];
+
+    const jamsList = Array.isArray(trafficIncidents)
+      ? trafficIncidents.filter(t => t && t.isJam && Number.isFinite(Number(t.lat)) && Number.isFinite(Number(t.lng)))
+      : (typeof window !== 'undefined' && Array.isArray(window.appState?.liveData?.trafficIncidents)
+        ? window.appState.liveData.trafficIncidents.filter(t => t && t.isJam && Number.isFinite(Number(t.lat)))
+        : []);
+
+    const hazardsList = Array.isArray(airHazards)
+      ? airHazards.filter(h => h && Number.isFinite(Number(h.lat)) && Number.isFinite(Number(h.lng)))
+      : (typeof window !== 'undefined' && Array.isArray(window.appState?.liveData?.airHazards)
+        ? window.appState.liveData.airHazards.filter(h => h && Number.isFinite(Number(h.lat)))
+        : []);
+
+    const sensitiveMode = this.isSensitiveGroupMode();
+    return stations.map(st => {
+      const nearbyJamCount = jamsList.filter(j => this._calcQuickDistKm(st.lat, st.lng, Number(j.lat), Number(j.lng)) <= 1.5).length;
+      const nearbyAirHazardCount = hazardsList.filter(h => this._calcQuickDistKm(st.lat, st.lng, Number(h.lat), Number(h.lng)) <= 1.2).length;
+      const adj = this.computeMicroAdjustedAqi(baseAqi, basePm25, {
+        rain1h: Number(st.rain1h) || 0,
+        nearbyJamCount,
+        nearbyAirHazardCount,
+        windSpeed: Number(st.windSpeed) || 10,
+        humidity: Number(st.humidity) || 75,
+        pm10: baseAq?.pm10 ?? null,
+        no2: baseAq?.no2 ?? null,
+        sensitiveMode
+      });
+      return {
+        ...st,
+        aqi: adj.aqi,
+        pm25: adj.pm25,
+        pm10: adj.pm10,
+        no2: adj.no2,
+        whoRatio: adj.whoRatio,
+        inversionRisk: adj.inversionRisk,
+        aqiLevel: adj.category.level,
+        aqiColor: adj.category.color,
+        aqiLabel: adj.category.label,
+        forecastAqi
+      };
+    });
   }
 
   _getVietnamHour(isoTime = null) {
@@ -312,7 +920,7 @@ class WeatherService {
     if (this.openWeatherKey && !this.isOpenWeatherCoolingDown()) {
       try {
         const owmUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&units=metric&lang=vi&appid=${this.openWeatherKey}`;
-        const res = await fetch(owmUrl);
+        const res = await this._fetchWithTimeout(owmUrl, {}, 5000);
         if (res.status === 401 || res.status === 403 || res.status === 429) {
           this._markOpenWeatherRateLimited(res.status);
         } else if (res.ok) {
@@ -347,7 +955,7 @@ class WeatherService {
     // Fallback sang Open-Meteo Cloud Radar (Miễn phí 100%, chuẩn xác từng mm mưa)
     try {
       const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,wind_speed_10m,is_day&timezone=Asia%2FBangkok`;
-      const res = await fetch(omUrl);
+      const res = await this._fetchWithTimeout(omUrl, {}, 6000);
       const data = await res.json();
       const current = data.current;
       let rain = this.extractSafeRain(current);
@@ -388,117 +996,108 @@ class WeatherService {
     }
   }
 
-  // 2. Lấy dữ liệu thời tiết cho tất cả trạm/quận huyện trên bản đồ (Ưu tiên tái sử dụng cache từ Server để tránh gọi trùng 76 tọa độ)
-  async getMultiStationWeather(cityKey = 'hanoi') {
+  // 2. Lấy dữ liệu thời tiết cho tất cả trạm/quận huyện trên bản đồ (Cache + Dedup + Timeout + Fallback tức thì)
+  async getMultiStationWeather(cityKey = 'hanoi', options = {}) {
     const stations = this.stationPresets[cityKey] || this.stationPresets.hanoi;
     if (!stations || stations.length === 0) return [];
 
-    // Ưu tiên 0: Kiểm tra bộ nhớ đệm stationCache nội bộ (< 5 phút) để không gọi lặp Open-Meteo khi bật/tắt lớp bản đồ
-    const localCached = this.stationCache[cityKey];
-    if (Array.isArray(localCached) && localCached.length >= stations.length) {
-      const cachedTime = localCached[0]?.updated_at ? new Date(localCached[0].updated_at).getTime() : 0;
-      if (cachedTime > 0 && (Date.now() - cachedTime) < 5 * 60 * 1000) {
-        return localCached;
+    const forceRefresh = Boolean(options && options.forceRefresh);
+    const cacheMaxAge = this._stationCacheTtlMs || (5 * 60 * 1000);
+
+    // Ưu tiên 0: Bộ nhớ đệm RAM / localStorage (< 5 phút)
+    if (!forceRefresh) {
+      const localCached = this._readStationCache(cityKey, cacheMaxAge);
+      if (localCached) {
+        return this.enrichStationsWithAqi(localCached, cityKey);
       }
     }
 
-    // Ưu tiên 1: Nếu liveData từ Server/SSE đã có sẵn dữ liệu trạm thời tiết mới (< 5 phút), dùng ngay để tiết kiệm băng thông
+    // Ưu tiên 1: Nếu liveData từ Server/SSE/Cloud JSON có dữ liệu trạm mới (< 5 phút), dùng ngay
     const serverStations = (typeof window !== 'undefined') ? window.appState?.liveData?.weatherStations?.[cityKey] : null;
-    if (Array.isArray(serverStations) && serverStations.length >= stations.length) {
+    if (!forceRefresh && Array.isArray(serverStations) && serverStations.length >= stations.length) {
       const sampleTime = serverStations[0]?.updated_at ? new Date(serverStations[0].updated_at).getTime() : 0;
-      if (sampleTime > 0 && (Date.now() - sampleTime) < 5 * 60 * 1000) {
-        this.stationCache[cityKey] = serverStations;
-        return serverStations;
+      if (sampleTime > 0 && (Date.now() - sampleTime) < cacheMaxAge) {
+        this._saveStationCache(cityKey, serverStations);
+        return this.enrichStationsWithAqi(serverStations, cityKey);
       }
     }
 
-    try {
-      const lats = stations.map(s => s.lat).join(',');
-      const lngs = stations.map(s => s.lng).join(',');
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,wind_speed_10m,is_day&timezone=Asia%2FBangkok`;
-
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
-
-      const data = await res.json();
-      const resultsArray = Array.isArray(data) ? data : [data];
-
-      const mappedStations = stations.map((st, idx) => {
-        const item = resultsArray[idx] || {};
-        const curr = item.current || {};
-        let rain = this.extractSafeRain(curr);
-
-        const temp = typeof curr.temperature_2m === 'number' ? Math.round(curr.temperature_2m) : 26;
-        const feelsLike = typeof curr.apparent_temperature === 'number' ? Math.round(curr.apparent_temperature) : temp;
-        const humidity = curr.relative_humidity_2m || 75;
-        const windSpeed = typeof curr.wind_speed_10m === 'number' ? Math.round(curr.wind_speed_10m) : 10;
-        const wCode = curr.weather_code || 0;
-        const floodRisk = this.calculateFloodRisk(rain);
-        const isDay = curr.is_day !== undefined ? (curr.is_day === 1) : (this._getVietnamHour(curr.time) >= 6 && this._getVietnamHour(curr.time) < 18);
-
-        let desc = this.getWmoDescription(wCode, isDay);
-        let icon = this.getWmoIcon(wCode, isDay);
-
-        return {
-          id: st.id,
-          name: st.name,
-          ward: st.ward || '',
-          district: st.district || '',
-          city: cityKey,
-          lat: st.lat,
-          lng: st.lng,
-          isHub: st.isHub !== false,
-          mainStreets: st.mainStreets || [],
-          trafficHotspots: st.trafficHotspots || [],
-          floodVulnerability: st.floodVulnerability || '',
-          temp,
-          feelsLike,
-          rain1h: rain,
-          humidity,
-          windSpeed,
-          floodRisk,
-          description: desc,
-          icon: icon,
-          updated_at: new Date().toISOString()
-        };
-      });
-
-      this.stationCache[cityKey] = mappedStations;
-      return mappedStations;
-    } catch (err) {
-      console.warn(`[WeatherService] Lỗi quét trạm thời tiết Cloud (${cityKey}):`, err.message);
-      if (this.stationCache[cityKey] && this.stationCache[cityKey].length > 0) {
-        return this.stationCache[cityKey];
-      }
-      if (Array.isArray(serverStations) && serverStations.length > 0) {
-        return serverStations;
-      }
-
-      const defaultVnHour = this._getVietnamHour();
-      const defaultIsDay = (defaultVnHour >= 6 && defaultVnHour < 18);
-      return stations.map((st) => ({
-        id: st.id,
-        name: st.name,
-        ward: st.ward || '',
-        district: st.district || '',
-        city: cityKey,
-        lat: st.lat,
-        lng: st.lng,
-        isHub: st.isHub !== false,
-        mainStreets: st.mainStreets || [],
-        trafficHotspots: st.trafficHotspots || [],
-        floodVulnerability: st.floodVulnerability || '',
-        temp: 26,
-        feelsLike: 29,
-        rain1h: 0,
-        humidity: 80,
-        windSpeed: 10,
-        floodRisk: { level: 'safe', text: 'Tạnh ráo - Khô ráo', badgeClass: 'badge-safe', color: '#1e8e3e' },
-        description: defaultIsDay ? 'Trời tạnh ráo, không mưa' : 'Trời tối, tạnh ráo',
-        icon: '',
-        updated_at: new Date().toISOString()
-      }));
+    if (this._inflightStations.has(cityKey)) {
+      return this._inflightStations.get(cityKey);
     }
+
+    const fetchTask = (async () => {
+      try {
+        const lats = stations.map(s => s.lat).join(',');
+        const lngs = stations.map(s => s.lng).join(',');
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,wind_speed_10m,is_day&timezone=Asia%2FBangkok`;
+
+        const res = await this._fetchWithTimeout(url, {}, 7000);
+        if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
+
+        const data = await res.json();
+        const resultsArray = Array.isArray(data) ? data : [data];
+
+        const mappedStations = stations.map((st, idx) => {
+          const item = resultsArray[idx] || {};
+          const curr = item.current || {};
+          let rain = this.extractSafeRain(curr);
+
+          const temp = typeof curr.temperature_2m === 'number' ? Math.round(curr.temperature_2m) : 26;
+          const feelsLike = typeof curr.apparent_temperature === 'number' ? Math.round(curr.apparent_temperature) : temp;
+          const humidity = curr.relative_humidity_2m || 75;
+          const windSpeed = typeof curr.wind_speed_10m === 'number' ? Math.round(curr.wind_speed_10m) : 10;
+          const wCode = curr.weather_code || 0;
+          const floodRisk = this.calculateFloodRisk(rain);
+          const isDay = curr.is_day !== undefined ? (curr.is_day === 1) : (this._getVietnamHour(curr.time) >= 6 && this._getVietnamHour(curr.time) < 18);
+
+          let desc = this.getWmoDescription(wCode, isDay);
+          let icon = this.getWmoIcon(wCode, isDay);
+
+          return {
+            id: st.id,
+            name: st.name,
+            ward: st.ward || '',
+            district: st.district || '',
+            city: cityKey,
+            lat: st.lat,
+            lng: st.lng,
+            isHub: st.isHub !== false,
+            mainStreets: st.mainStreets || [],
+            trafficHotspots: st.trafficHotspots || [],
+            floodVulnerability: st.floodVulnerability || '',
+            temp,
+            feelsLike,
+            rain1h: rain,
+            humidity,
+            windSpeed,
+            floodRisk,
+            description: desc,
+            icon: icon,
+            updated_at: new Date().toISOString()
+          };
+        });
+
+        const enrichedStations = this.enrichStationsWithAqi(mappedStations, cityKey);
+        this._saveStationCache(cityKey, enrichedStations);
+        return enrichedStations;
+      } catch (err) {
+        console.warn(`[WeatherService] Lỗi quét trạm thời tiết Cloud (${cityKey}):`, err.message);
+        const staleCached = this._readStationCache(cityKey, 24 * 60 * 60 * 1000);
+        if (staleCached && staleCached.length > 0) {
+          return this.enrichStationsWithAqi(staleCached, cityKey);
+        }
+        if (Array.isArray(serverStations) && serverStations.length > 0) {
+          return this.enrichStationsWithAqi(serverStations, cityKey);
+        }
+        return this.enrichStationsWithAqi(this._buildBaselineStations(cityKey), cityKey);
+      } finally {
+        this._inflightStations.delete(cityKey);
+      }
+    })();
+
+    this._inflightStations.set(cityKey, fetchTask);
+    return fetchTask;
   }
 
   // 3. Phân loại rủi ro ngập theo lượng mưa mm
@@ -556,9 +1155,11 @@ class WeatherService {
     return '';
   }
 
-  // 4. Lấy dữ liệu Chỉ số Thoải Mái Khi Đi Đường (Commute Comfort Index) & Dự báo 15P
+  // 4. Lấy dữ liệu Chỉ số Thoải Mái Khi Đi Đường (Commute Comfort Index + Không khí AQI + Dự báo 15P)
   async getCommuteComfortData(lat = 21.0285, lng = 105.8542, cityName = 'Hà Nội') {
-    const cacheKey = `${lat.toFixed(3)}_${lng.toFixed(3)}`;
+    const sensitiveMode = this.isSensitiveGroupMode();
+    const simTag = this._simulatedAqiOverride ? 'sim' : 'live';
+    const cacheKey = `${lat.toFixed(3)}_${lng.toFixed(3)}_${sensitiveMode ? 'sens' : 'std'}_${simTag}`;
     if (this._comfortCache && this._comfortCache[cacheKey]) {
       const cached = this._comfortCache[cacheKey];
       if (Date.now() - cached.timestamp < 3 * 60 * 1000) {
@@ -566,11 +1167,22 @@ class WeatherService {
       }
     }
 
+    const cityKey = this._inferCityKey(lat);
+
     try {
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,wind_speed_10m,wind_gusts_10m,uv_index,is_day&minutely_15=temperature_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m&hourly=uv_index&forecast_minutely_15=8&forecast_days=1&timezone=Asia%2FBangkok`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Open-Meteo HTTP ${res.status}`);
-      const data = await res.json();
+      const [weatherSettled, aqSettled] = await Promise.allSettled([
+        this._fetchWithTimeout(url, {}, 6500),
+        this.getAirQuality(lat, lng, cityKey)
+      ]);
+      if (weatherSettled.status !== 'fulfilled' || !weatherSettled.value.ok) {
+        const status = weatherSettled.status === 'fulfilled' ? weatherSettled.value.status : 'network';
+        throw new Error(`Open-Meteo HTTP ${status}`);
+      }
+      const data = await weatherSettled.value.json();
+      const rawAq = aqSettled.status === 'fulfilled' && aqSettled.value
+        ? aqSettled.value
+        : { aqi: 68, pm25: 20, pm10: 29, no2: 18, avg3dAqi: 68, forecastAqi: [68, 68, 68] };
 
       const curr = data.current || {};
       const min15 = data.minutely_15 || {};
@@ -583,8 +1195,34 @@ class WeatherService {
       const windGusts = Math.round(curr.wind_gusts_10m || (windSpeed * 1.3));
       const rainNow = this.extractSafeRain(curr);
 
-      // Ước tính chỉ số UV theo giờ Việt Nam (UTC+7): ưu tiên current.uv_index, fallback hourly.uv_index
+      const jamsList = (typeof window !== 'undefined' && Array.isArray(window.appState?.liveData?.trafficIncidents))
+        ? window.appState.liveData.trafficIncidents.filter(t => t && t.isJam && Number.isFinite(Number(t.lat)) && this._calcQuickDistKm(lat, lng, Number(t.lat), Number(t.lng)) <= 1.5)
+        : [];
+      const hazardsList = (typeof window !== 'undefined' && Array.isArray(window.appState?.liveData?.airHazards))
+        ? window.appState.liveData.airHazards.filter(h => h && Number.isFinite(Number(h.lat)) && this._calcQuickDistKm(lat, lng, Number(h.lat), Number(h.lng)) <= 1.2)
+        : [];
+
       const currentHour = this._getVietnamHour(curr.time);
+      const adjAq = this.computeMicroAdjustedAqi(rawAq.aqi, rawAq.pm25, {
+        rain1h: rainNow,
+        nearbyJamCount: jamsList.length,
+        nearbyAirHazardCount: hazardsList.length,
+        windSpeed,
+        humidity,
+        vnHour: currentHour,
+        pm10: rawAq.pm10,
+        no2: rawAq.no2,
+        sensitiveMode
+      });
+      const airQuality = {
+        ...rawAq,
+        ...adjAq,
+        sensitiveMode
+      };
+      const effAqi = airQuality.aqi;
+      const aqCat = airQuality.category;
+
+      // Ước tính chỉ số UV theo giờ Việt Nam (UTC+7): ưu tiên current.uv_index, fallback hourly.uv_index
       let uvIndex = typeof curr.uv_index === 'number' ? curr.uv_index : 0;
       if (uvIndex === 0 && hourly.uv_index && Array.isArray(hourly.uv_index) && currentHour >= 7 && currentHour <= 17) {
         const hTimes = hourly.time || [];
@@ -700,6 +1338,22 @@ class WeatherService {
       else if (rainNow > 0) comfortScore -= 15;
       else if (hasRainIn2Hours) comfortScore -= 18;
 
+      // Phạt theo chất lượng không khí & trần cứng (Hard Cap) tránh mâu thuẫn nhiệt mát nhưng bụi mịn độc hại
+      let aqiPenalty = 0;
+      if (sensitiveMode) {
+        if (effAqi >= 151) aqiPenalty = 38;
+        else if (effAqi >= 101) aqiPenalty = 25;
+        else if (effAqi >= 75) aqiPenalty = 12;
+      } else {
+        if (effAqi >= 201) aqiPenalty = 38;
+        else if (effAqi >= 151) aqiPenalty = 25;
+        else if (effAqi >= 101) aqiPenalty = 12;
+      }
+      comfortScore -= aqiPenalty;
+
+      if (effAqi >= 201) comfortScore = Math.min(comfortScore, 45);
+      else if (aqCat.isPolluted) comfortScore = Math.min(comfortScore, 65);
+
       comfortScore = Math.max(15, Math.min(98, Math.round(comfortScore)));
 
       let comfortStatus = 'Dịu mát lý tưởng';
@@ -714,14 +1368,22 @@ class WeatherService {
         comfortStatus = 'Mưa to - Đường ướt trơn';
         comfortBadgeClass = 'cci-rain';
         comfortThemeColor = '#2563eb';
-      } else if (rainNow >= 0.3) {
-        comfortStatus = 'Đang có mưa nhẹ - Đường trơn trượt';
-        comfortBadgeClass = 'cci-rain';
-        comfortThemeColor = '#3b82f6';
       } else if (roadRealFeel >= 40) {
         comfortStatus = 'Nắng nóng cực độ (Nguy cơ sốc nhiệt)';
         comfortBadgeClass = 'cci-danger';
         comfortThemeColor = '#dc2626';
+      } else if (effAqi >= 201) {
+        comfortStatus = 'Ô nhiễm Rất xấu — Hạn chế ra ngoài';
+        comfortBadgeClass = 'cci-danger';
+        comfortThemeColor = '#7e22ce';
+      } else if (aqCat.isPolluted) {
+        comfortStatus = 'Không khí Xấu — Cảnh báo bụi mịn PM2.5';
+        comfortBadgeClass = 'cci-warning';
+        comfortThemeColor = '#dc2626';
+      } else if (rainNow >= 0.3) {
+        comfortStatus = 'Đang có mưa nhẹ - Đường trơn trượt';
+        comfortBadgeClass = 'cci-rain';
+        comfortThemeColor = '#3b82f6';
       } else if (roadRealFeel >= 36 || uvIndex >= 8) {
         comfortStatus = 'Nắng gắt hầm hập (Cháy rát da)';
         comfortBadgeClass = 'cci-warning';
@@ -730,6 +1392,10 @@ class WeatherService {
         comfortStatus = 'Sắp có mưa trong 2 giờ tới';
         comfortBadgeClass = 'cci-moderate';
         comfortThemeColor = '#2563eb';
+      } else if (effAqi >= 101) {
+        comfortStatus = 'Không khí Kém — Lưu ý nhóm nhạy cảm';
+        comfortBadgeClass = 'cci-moderate';
+        comfortThemeColor = '#f97316';
       } else if (roadRealFeel >= 32 || uvIndex >= 6) {
         comfortStatus = 'Nắng nhẹ - Khá oi bức';
         comfortBadgeClass = 'cci-moderate';
@@ -740,7 +1406,38 @@ class WeatherService {
         comfortThemeColor = '#059669';
       }
 
-      // Đề xuất trang bị thiết thực cho người đi đường
+      // Đề xuất trang bị thiết thực cho người đi đường (Khẩu trang động theo PM2.5 & Nhóm nhạy cảm)
+      let maskGear;
+      if (aqCat.isPolluted) {
+        maskGear = {
+          id: 'mask',
+          name: 'Khẩu trang lọc bụi mịn N95 / KF94',
+          needed: true,
+          reason: `PM2.5 ~${airQuality.pm25} µg/m³ (gấp ${airQuality.whoRatio} lần ngưỡng WHO), cần lọc mịn`
+        };
+      } else if (effAqi >= 101) {
+        maskGear = {
+          id: 'mask',
+          name: 'Khẩu trang lọc bụi PM2.5',
+          needed: true,
+          reason: `AQI ${effAqi} (${aqCat.label}), giảm hít bụi mịn giao thông`
+        };
+      } else if (effAqi >= 51) {
+        maskGear = {
+          id: 'mask',
+          name: 'Khẩu trang chống bụi đường',
+          needed: true,
+          reason: `AQI ${effAqi} (Trung bình), ngăn khói xe khi dừng đèn đỏ`
+        };
+      } else {
+        maskGear = {
+          id: 'mask',
+          name: 'Khẩu trang chống gió bụi',
+          needed: false,
+          reason: `Không khí trong lành (AQI ${effAqi})`
+        };
+      }
+
       const gearList = [
         {
           id: 'sun_wear',
@@ -750,16 +1447,13 @@ class WeatherService {
         },
         {
           id: 'sunglasses',
-          name: 'Kính râm chống chói',
-          needed: uvIndex >= 5 && isDay && rainNow < 0.3,
-          reason: 'Chống lóa mắt và bụi đường khi lái xe'
+          name: aqCat.isPolluted ? 'Kính chắn bụi & chống chói' : 'Kính râm chống chói',
+          needed: (uvIndex >= 5 && isDay && rainNow < 0.3) || aqCat.isPolluted,
+          reason: aqCat.isPolluted
+            ? 'Bảo vệ mắt khỏi bụi mịn PM2.5/PM10 trên trục đường lớn'
+            : 'Chống lóa mắt và bụi đường khi lái xe'
         },
-        {
-          id: 'mask',
-          name: 'Khẩu trang lọc khí nóng',
-          needed: true,
-          reason: 'Ngăn hơi nóng ống xả ô tô khi dừng đèn đỏ'
-        },
+        maskGear,
         {
           id: 'raincoat',
           name: 'Áo mưa dự phòng trong cốp',
@@ -776,10 +1470,14 @@ class WeatherService {
         }
       ];
 
-      // Lời khuyên hành trình thông minh
+      // Lời khuyên hành trình thông minh (Phân biệt rõ mưa/nhiệt/ô nhiễm nghịch nhiệt)
       let commuteAdvice = '';
       if (rainNow >= 5.0) {
         commuteAdvice = `Đang có mưa to (${rainNow}mm/h), mặt đường trơn trượt và dễ ngập tại các điểm trũng. Bạn nên mặc áo mưa, bật đèn và bật chế độ né ngập${hasRainIn2Hours ? ` (mưa còn duy trì trong 2h tới)` : ''}.`;
+      } else if (aqCat.isSevere) {
+        commuteAdvice = `Cảnh báo không khí ${aqCat.label.toLowerCase()} (AQI ${effAqi}, PM2.5 ${airQuality.pm25} µg/m³ — gấp ${airQuality.whoRatio} lần ngưỡng WHO).${airQuality.inversionRisk ? ' Hiện tượng nghịch nhiệt ít gió đang giữ bụi mịn sát mặt đất.' : ''} Hạn chế di chuyển ngoài trời, đeo N95 hoặc chuyển sang ô tô/trong nhà.`;
+      } else if (aqCat.isPolluted) {
+        commuteAdvice = `Chất lượng không khí ở mức ${aqCat.label} (AQI ${effAqi}, PM2.5 ${airQuality.pm25} µg/m³ — gấp ${airQuality.whoRatio} lần chuẩn WHO).${airQuality.inversionRisk ? ' Độ ẩm cao kèm gió nhẹ gây tụ bụi sát mặt đường.' : ''} Đi xe máy nên đeo khẩu trang N95/KF94 và hạn chế dừng lâu ở ngã tư kẹt xe.`;
       } else if (rainNow > 0) {
         commuteAdvice = `Hiện đang có mưa nhẹ (${rainNow}mm/h), mặt đường ướt trơn. Bạn nên mặc áo mưa và giữ khoảng cách an toàn${hasRainIn2Hours && rainStartRelTime ? `; lưu ý đợt mưa ${maxRainIn2Hours}mm/15p lúc ${rainStartRelTime}` : ''}.`;
       } else if (hasRainIn2Hours && rainStartRelTime) {
@@ -787,11 +1485,11 @@ class WeatherService {
       } else if (roadRealFeel >= 37 && isDay) {
         commuteAdvice = `Mặt đường bê tông hấp thụ bức xạ rất lớn (cảm nhận ${roadRealFeel}°C). Bạn nên chọn các tuyến đại lộ có hàng cây râm mát và tránh dừng xe lâu dưới nắng gắt.`;
       } else if (roadRealFeel < 18) {
-        commuteAdvice = `Thời tiết khá lạnh (cảm nhận mặt đường ${roadRealFeel}°C, gió ${windSpeed} km/h). Bạn nên mặc áo khoác chắn gió và giữ ấm khi di chuyển.`;
-      } else if (comfortScore >= 80) {
-        commuteAdvice = `Thời tiết hiện tại rất thoáng mát và dễ chịu (${temp}°C, gió ${windSpeed} km/h). Đây là khung giờ lý tưởng nhất để di chuyển hoặc đi dạo phố!`;
+        commuteAdvice = `Thời tiết khá lạnh (cảm nhận mặt đường ${roadRealFeel}°C, gió ${windSpeed} km/h).${effAqi >= 101 ? ` Lưu ý không khí đang ở mức ${aqCat.label} (AQI ${effAqi}).` : ''} Bạn nên mặc áo khoác chắn gió và giữ ấm khi di chuyển.`;
+      } else if (comfortScore >= 75) {
+        commuteAdvice = `Thời tiết hiện tại thoáng mát và dễ chịu (${temp}°C, AQI ${effAqi} — ${aqCat.label}). Đây là khung giờ thuận lợi để di chuyển!`;
       } else {
-        commuteAdvice = `Không khí tương đối dễ chịu, đường phố khô ráo và tầm nhìn thông thoáng. Chúc bạn có chuyến đi an toàn!`;
+        commuteAdvice = `Không khí ở mức ${aqCat.label} (AQI ${effAqi}), đường phố khô ráo và tầm nhìn ổn định. Chúc bạn có chuyến đi an toàn!`;
       }
 
       const comfortData = {
@@ -807,6 +1505,7 @@ class WeatherService {
         uvIndex,
         rainNow,
         isDay,
+        airQuality,
         comfortScore,
         comfortStatus,
         comfortBadgeClass,
@@ -823,7 +1522,7 @@ class WeatherService {
       if (typeof window !== 'undefined' && window.moveSafeLogger) {
         window.moveSafeLogger.log({
           category: 'weather',
-          title: `Chỉ số Thoải mái Đi đường - CCI (${cityName})`,
+          title: `Chỉ số Thoải mái & Không khí AQI - CCI (${cityName})`,
           source: 'js/weather-service.js :: getCommuteComfortData()',
           durationMs: 12,
           status: 'success',
@@ -838,6 +1537,10 @@ class WeatherService {
             uvIndex,
             rainNowMm: rainNow,
             windSpeedKmh: windSpeed,
+            aqi: effAqi,
+            pm25: airQuality.pm25,
+            whoRatio: airQuality.whoRatio,
+            sensitiveMode,
             hasRainIn2Hours,
             maxRainIn2HoursMm: maxRainIn2Hours
           },
@@ -848,12 +1551,12 @@ class WeatherService {
               detail: `Nhiệt độ cảm nhận mặt đường bê tông ${roadRealFeel}°C (độ ẩm ${humidity}%, UV ${uvIndex}).`
             },
             {
-              stepName: 'Bước 2: Trừ điểm Tia cực tím (UV) & Thời tiết Mưa (2 giờ tới)',
-              formulaOrRule: 'UV>=6: -(UV-5)*4.5; rain>=5: -45; >=1: -30; >0: -15; forecastRain2h: -18',
-              detail: `Mưa hiện tại: ${rainNow}mm | Nguy cơ mưa trong 2h tới: ${hasRainIn2Hours ? `Có (${maxRainIn2Hours}mm)` : 'Không'}.`
+              stepName: 'Bước 2: Điều chỉnh UV, Mưa 2h & Phạt Ô nhiễm không khí (US AQI + Hard Cap)',
+              formulaOrRule: `rain/UV penalty + aqiPenalty(-${aqiPenalty}); cap(AQI>=201->45, AQI>=151->65)`,
+              detail: `Mưa: ${rainNow}mm | US AQI hiệu chỉnh: ${effAqi} (${aqCat.label}, PM2.5 ${airQuality.pm25} µg/m³ = ${airQuality.whoRatio}x WHO${airQuality.inversionRisk ? ', Nghịch nhiệt' : ''}).`
             },
             {
-              stepName: 'Bước 3: Chuẩn hóa thang đo & Sinh khuyến nghị Trang bị',
+              stepName: 'Bước 3: Chuẩn hóa thang đo & Sinh khuyến nghị Trang bị / Khẩu trang',
               formulaOrRule: 'clamp(round(comfortScore), 15, 98)',
               detail: `Điểm CCI cuối cùng: ${comfortScore}/100 -> Trạng thái "${comfortStatus}".`
             }
@@ -861,6 +1564,8 @@ class WeatherService {
           output: {
             comfortScore,
             comfortStatus,
+            aqi: effAqi,
+            pm25: airQuality.pm25,
             commuteAdvice,
             recommendedGear: gearList.filter(g => g.needed).map(g => g.name)
           }
@@ -870,7 +1575,13 @@ class WeatherService {
       return comfortData;
     } catch (err) {
       console.warn('Lỗi lấy dữ liệu Commute Comfort từ Open-Meteo:', err);
-      // Fallback an toàn
+      const fallbackSnap = this.getInstantAqiSnapshot(cityKey) || { aqi: 68, pm25: 20, pm10: 29, no2: 18, forecastAqi: [68, 68, 68] };
+      const adjFallback = this.computeMicroAdjustedAqi(fallbackSnap.aqi, fallbackSnap.pm25, {
+        windSpeed: 12,
+        humidity: 78,
+        sensitiveMode
+      });
+      const fallbackScore = adjFallback.aqi >= 201 ? 42 : (adjFallback.category.isPolluted ? 60 : 78);
       return {
         cityName,
         lat,
@@ -884,13 +1595,14 @@ class WeatherService {
         uvIndex: 4.5,
         rainNow: 0,
         isDay: true,
-        comfortScore: 78,
-        comfortStatus: 'Dễ chịu & Thuận lợi di chuyển',
-        comfortBadgeClass: 'cci-good',
-        comfortThemeColor: '#10b981',
-        commuteAdvice: 'Đường phố tạnh ráo, tầm nhìn tốt. Di chuyển thuận lợi và an toàn.',
+        airQuality: { ...fallbackSnap, ...adjFallback, sensitiveMode },
+        comfortScore: fallbackScore,
+        comfortStatus: adjFallback.category.isPolluted ? `Không khí ${adjFallback.category.label}` : 'Dễ chịu & Thuận lợi di chuyển',
+        comfortBadgeClass: adjFallback.category.isPolluted ? 'cci-warning' : 'cci-good',
+        comfortThemeColor: adjFallback.category.isPolluted ? adjFallback.category.color : '#10b981',
+        commuteAdvice: adjFallback.category.maskAdvice,
         gearList: [
-          { id: 'mask', name: 'Khẩu trang lọc khí nóng', needed: true, reason: 'Chống bụi mịn mặt đường' },
+          { id: 'mask', name: adjFallback.category.isPolluted ? 'Khẩu trang lọc bụi mịn N95 / KF94' : 'Khẩu trang lọc khí nóng', needed: true, reason: `AQI ${adjFallback.aqi} (${adjFallback.category.label})` },
           { id: 'raincoat', name: 'Áo mưa trong cốp', needed: false, reason: 'Dự phòng mùa mưa' }
         ],
         timeline15: [],

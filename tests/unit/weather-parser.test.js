@@ -287,4 +287,93 @@ describe('Module TC-WTH: Weather Parser & Meteorological Services', () => {
       global.fetch = origFetch;
     }
   });
+
+  // TC-WTH-010: Phân loại US AQI, hiệu chỉnh vi mô (mưa rửa trôi / kẹt xe / nghịch nhiệt), Commute Comfort & Phơi nhiễm phương tiện
+  it('[TC-WTH-010] AQI engine classifies 6 tiers, adjusts for rain/traffic/inversion, caps comfortScore, and differentiates route air exposure', async () => {
+    // 1. 6 mức phân loại US AQI & chế độ Nhóm nhạy cảm
+    assert.strictEqual(weather.classifyAqi(35, false).level, 'good');
+    assert.strictEqual(weather.classifyAqi(80, false).level, 'moderate');
+    assert.strictEqual(weather.classifyAqi(125, false).level, 'usg');
+    assert.strictEqual(weather.classifyAqi(175, false).level, 'unhealthy');
+    assert.strictEqual(weather.classifyAqi(220, false).level, 'very_unhealthy');
+    assert.strictEqual(weather.classifyAqi(320, false).level, 'hazardous');
+
+    const std125 = weather.classifyAqi(125, false);
+    const sens125 = weather.classifyAqi(125, true);
+    assert.strictEqual(std125.isPolluted, false);
+    assert.strictEqual(sens125.isPolluted, true, 'Sensitive mode must flag AQI 125 as polluted');
+    assert.strictEqual(weather.classifyAqi(160, true).isSevere, true, 'Sensitive mode must flag AQI 160 as severe');
+
+    // 2. Micro-adjustment: mưa rửa trôi vs kẹt xe/báo cáo khói bụi + nghịch nhiệt
+    const rainAdj = weather.computeMicroAdjustedAqi(150, 55, { rain1h: 12, vnHour: 14, windSpeed: 12, humidity: 85 });
+    assert.ok(rainAdj.aqi < 130, `Heavy rain wet deposition should reduce AQI from 150, got ${rainAdj.aqi}`);
+    const jamAdj = weather.computeMicroAdjustedAqi(100, 35, { rain1h: 0, nearbyJamCount: 2, nearbyAirHazardCount: 1, windSpeed: 3, humidity: 88, vnHour: 6 });
+    assert.ok(jamAdj.aqi >= 150, `Traffic jam + air_hazard boost expected >= 150, got ${jamAdj.aqi}`);
+    assert.strictEqual(jamAdj.inversionRisk, true, 'Early morning calm wind + high humidity must detect thermal inversion');
+
+    // 3. Commute Comfort bị chặn trần khi ô nhiễm nặng dù trời mát 24°C
+    const origFetch = global.fetch;
+    try {
+      weather.setSimulatedAirPollution(true, { aqi: 215, pm25: 148, pm10: 195, no2: 68 });
+      weather._comfortCache = {};
+      global.fetch = async () => ({
+        ok: true,
+        json: async () => ({
+          current: {
+            time: '2026-12-06T08:00',
+            temperature_2m: 24,
+            apparent_temperature: 24,
+            relative_humidity_2m: 82,
+            precipitation: 0,
+            rain: 0,
+            showers: 0,
+            weather_code: 1,
+            wind_speed_10m: 4,
+            wind_gusts_10m: 8,
+            uv_index: 3,
+            is_day: 1
+          },
+          hourly: { time: ['2026-12-06T08:00'], uv_index: [3] },
+          minutely_15: {
+            time: ['2026-12-06T08:00'],
+            temperature_2m: [24],
+            apparent_temperature: [24],
+            precipitation: [0],
+            rain: [0],
+            weather_code: [1],
+            wind_speed_10m: [4]
+          }
+        })
+      });
+
+      const pollutedComfort = await weather.getCommuteComfortData(21.0285, 105.8542, 'Hà Nội');
+      assert.ok(pollutedComfort.comfortScore <= 45, `AQI 215 must cap comfortScore <= 45, got ${pollutedComfort.comfortScore}`);
+      const maskGear = pollutedComfort.gearList.find(g => g.id === 'mask');
+      assert.ok(maskGear && maskGear.name.includes('N95') && maskGear.needed === true, 'AQI 215 must require N95/KF94 mask');
+      assert.ok(!pollutedComfort.commuteAdvice.includes('lý tưởng để di chuyển hoặc đi dạo'), 'Must not recommend outdoor stroll during severe smog');
+    } finally {
+      weather.setSimulatedAirPollution(false);
+      global.fetch = origFetch;
+    }
+
+    // 4. RoutingService phân biệt hệ số phơi nhiễm xe 2 bánh vs ô tô kín
+    const RoutingService = require('../../js/routing-service');
+    const router = new RoutingService();
+    assert.strictEqual(router.vehicleSpecs.motorbike.airExposureFactor, 1.0);
+    assert.strictEqual(router.vehicleSpecs.car.airExposureFactor, 0.25);
+
+    const mockRoute = { distanceKm: '6.0', distanceMeters: 6000, durationMin: 20, jamPercent: 30, delayMin: 4, polyline: [[21.02, 105.84], [21.03, 105.85]] };
+    const bikeExp = router.evaluateRouteAirExposure(mockRoute, router.vehicleSpecs.motorbike, { airQuality: { aqi: 180 } });
+    const carExp = router.evaluateRouteAirExposure(mockRoute, router.vehicleSpecs.car, { airQuality: { aqi: 180 } });
+    assert.ok(bikeExp.airExposure.exposureIndex > carExp.airExposure.exposureIndex * 3, 'Open 2-wheeler air exposure index must exceed closed car cabin');
+    assert.ok(bikeExp.airExposure.advice.includes('N95'));
+    assert.ok(carExp.airExposure.advice.includes('lấy gió trong'));
+
+    // 5. Snapshot trạm cũ chưa có .aqi phải tự được làm giàu khi đọc getInstantStationsSnapshot
+    weather.stationCache.danang = weather._buildBaselineStations('danang');
+    const snapEnriched = weather.getInstantStationsSnapshot('danang', false);
+    assert.strictEqual(snapEnriched.length, weather.stationPresets.danang.length);
+    assert.ok(Number.isFinite(Number(snapEnriched[0].aqi)), 'Legacy cached station lacking .aqi must be enriched immediately');
+    delete weather.stationCache.danang;
+  });
 });

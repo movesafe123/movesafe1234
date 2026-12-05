@@ -70,12 +70,28 @@ class CrowdsourceService {
 
     if (window.appState && window.appState.liveData) {
       // Chống thêm trùng ID báo cáo
-      const existingFlood = window.appState.liveData.floodPoints.some(f => f.id === report.id);
-      const existingTraffic = window.appState.liveData.trafficIncidents.some(t => t.id === report.id);
-      if (existingFlood || existingTraffic) return;
+      const existingFlood = (window.appState.liveData.floodPoints || []).some(f => f.id === report.id);
+      const existingTraffic = (window.appState.liveData.trafficIncidents || []).some(t => t.id === report.id);
+      const existingAir = (window.appState.liveData.airHazards || []).some(a => a.id === report.id);
+      if (existingFlood || existingTraffic || existingAir) return;
 
       if (report.type === 'flood') {
         window.appState.liveData.floodPoints.unshift(report);
+      } else if (report.type === 'air_hazard') {
+        if (!Array.isArray(window.appState.liveData.airHazards)) {
+          window.appState.liveData.airHazards = [];
+        }
+        window.appState.liveData.airHazards.unshift(report);
+        if (window.weatherService && Array.isArray(window.appState.latestWeatherStations)) {
+          window.appState.latestWeatherStations = window.weatherService.enrichStationsWithAqi(
+            window.appState.latestWeatherStations,
+            window.appState.currentCity,
+            window.appState.liveData.trafficIncidents || [],
+            window.appState.liveData.airHazards
+          );
+          window.mapEngine?.renderWeatherStations?.(window.appState.latestWeatherStations);
+          window.mapEngine?.renderAqiOverlay?.(window.appState.latestWeatherStations, window.appState.latestCityAirQuality);
+        }
       } else {
         window.appState.liveData.trafficIncidents.unshift(report);
       }
@@ -85,7 +101,12 @@ class CrowdsourceService {
 
       // [LIVE RE-ROUTING]: Nếu người dùng đang mở bảng chỉ đường và đã có lộ trình, tự động tính lại đường vòng né sự cố mới
       if (window.appState.isDirectionsOpen && window.appState.routeLocations?.origin && window.appState.routeLocations?.destination) {
-        window.appState.showToast(`Phát hiện báo cáo sự cố mới tại ${report.locationName || report.name || 'khu vực lân cận'} — Đang tự động cập nhật lại lộ trình an toàn!`, 'warning', 4000);
+        if (report.type === 'air_hazard') {
+          window.appState.showToast(`Cảnh báo khói bụi mới tại ${report.locationName || report.name || 'khu vực lân cận'} — Đã cập nhật chỉ số phơi nhiễm lộ trình!`, 'warning', 4000);
+          window.aiChat?.triggerProactiveAirHazardAlert?.(window.appState.lastRouteResult, report);
+        } else {
+          window.appState.showToast(`Phát hiện báo cáo sự cố mới tại ${report.locationName || report.name || 'khu vực lân cận'} — Đang tự động cập nhật lại lộ trình an toàn!`, 'warning', 4000);
+        }
         window.appState.calculateSmartRoute();
       }
     }
@@ -112,6 +133,7 @@ class CrowdsourceService {
           if (window.appState && window.appState.liveData) {
             window.appState.liveData.floodPoints = (window.appState.liveData.floodPoints || []).filter(p => String(p.id) !== String(reportId));
             window.appState.liveData.trafficIncidents = (window.appState.liveData.trafficIncidents || []).filter(p => String(p.id) !== String(reportId));
+            window.appState.liveData.airHazards = (window.appState.liveData.airHazards || []).filter(p => String(p.id) !== String(reportId));
             window.appState.renderAllData();
           }
         }
@@ -155,6 +177,7 @@ class CrowdsourceService {
       const depthVal = parseInt(formData.depth_cm, 10) || 25;
       const locName = formData.locationName || 'Điểm do bạn vừa báo cáo';
       const isJam = rType === 'traffic_jam';
+      const isAirHazard = rType === 'air_hazard';
 
       reportData = {
         id: `local-${Date.now()}`,
@@ -164,20 +187,27 @@ class CrowdsourceService {
         lng: parseFloat(formData.lng),
         type: rType,
         depth_cm: rType === 'flood' ? depthVal : 0,
-        danger_level: depthVal > 30 ? 'critical' : 'medium',
-        passable_motorbike: depthVal < 20,
-        passable_car: depthVal < 35,
+        danger_level: rType === 'flood' ? (depthVal > 30 ? 'critical' : 'medium') : 'medium',
+        passable_motorbike: rType === 'flood' ? (depthVal < 20) : true,
+        passable_car: rType === 'flood' ? (depthVal < 35) : (rType !== 'road_closure'),
         isJam,
-        categoryName: isJam ? 'Báo cáo ùn tắc cộng đồng' : (rType === 'hazard' ? 'Cảnh báo vật cản' : 'Điểm ngập cộng đồng'),
+        aqiBoost: isAirHazard ? 45 : 0,
+        categoryName: isAirHazard
+          ? 'Cảnh báo khói bụi / ô nhiễm cục bộ'
+          : (isJam ? 'Báo cáo ùn tắc cộng đồng' : (rType === 'hazard' ? 'Cảnh báo vật cản' : 'Điểm ngập cộng đồng')),
         icon: '',
-        description: isJam
-          ? `Cộng đồng báo kẹt xe tại ${locName}`
-          : (rType === 'hazard' ? `Sự cố/vật cản tại ${locName}` : `Ngập ${depthVal}cm tại ${locName}`),
-        delaySeconds: isJam ? 450 : 180,
+        description: isAirHazard
+          ? `Cộng đồng báo khói bụi / ô nhiễm không khí nặng tại ${locName}`
+          : (isJam
+            ? `Cộng đồng báo kẹt xe tại ${locName}`
+            : (rType === 'hazard' ? `Sự cố/vật cản tại ${locName}` : `Ngập ${depthVal}cm tại ${locName}`)),
+        delaySeconds: isJam ? 450 : (isAirHazard ? 0 : 180),
         speedKmh: isJam ? 10 : 25,
         source: 'Báo cáo trực tiếp từ bạn',
-        pump_status: 'Vừa ghi nhận',
-        advice: 'Cần chú ý giảm tốc độ.',
+        pump_status: isAirHazard ? 'Phát sinh khói bụi cục bộ' : 'Vừa ghi nhận',
+        advice: isAirHazard
+          ? 'Đeo khẩu trang lọc bụi N95 và hạn chế dừng lâu qua khu vực này.'
+          : 'Cần chú ý giảm tốc độ.',
         updated_at: new Date().toISOString()
       };
     }

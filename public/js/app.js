@@ -1,7 +1,7 @@
 // Smart API Resolver: Định tuyến thông minh sang Backend Cloud Render khi chạy trên GitHub Pages
 if (typeof window !== 'undefined' && typeof window.getApiUrl !== 'function') {
   window.MOVESAFE_API_URL = localStorage.getItem('movesafe_api_url') || 'https://movesafe1234.onrender.com';
-  window.getApiUrl = function(endpoint) {
+  window.getApiUrl = function (endpoint) {
     if (!endpoint) return '';
     var cleanPath = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
     var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || !window.location.hostname.includes('github.io');
@@ -352,11 +352,14 @@ class GoogleMapsApp {
     this.liveData = {
       floodPoints: [],
       trafficIncidents: [],
+      airQuality: {},
+      airHazards: [],
       vovTrafficNews: [],
       weatherAlerts: []
     };
     // Chế độ Giả lập / Dữ liệu thật: Mặc định luôn là FALSE (Dữ liệu thật 100%)
     this.isSimulationMode = false;
+    this.isAqiSimulationMode = false;
     this.simulatedFloods = []; // Danh sách các rốn ngập ngẫu nhiên đang được mô phỏng
     this.simulatedCity = null;
 
@@ -365,6 +368,7 @@ class GoogleMapsApp {
     this.userSelectedAvoidLevel = false;
     this.latestWeatherStations = [];
     this.latestCityWeather = null;
+    this.latestCityAirQuality = null;
     this.isDirectionsOpen = false;
     this.activeFilter = 'all';
 
@@ -394,6 +398,74 @@ class GoogleMapsApp {
     this.predictionOverlay = { floodPoints: [], trafficIncidents: [] };
   }
 
+  _isStaticCloudHost() {
+    return typeof window !== 'undefined' &&
+      Boolean(window.location && window.location.hostname) &&
+      window.location.hostname.includes('github.io');
+  }
+
+  async _fetchWithTimeout(url, options = {}, timeoutMs = 4000) {
+    if (typeof AbortController === 'undefined' || !timeoutMs || timeoutMs <= 0) {
+      return fetch(url, options);
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  _renderWeatherPill(city, w) {
+    if (!city || !w) return;
+    const pillText = document.getElementById('weather-pill-text');
+    const pillDot = document.getElementById('weather-risk-dot');
+
+    if (pillText) {
+      pillText.innerHTML = `<strong>${city.name} ${w.temp}°C</strong> • Mưa: ${w.rain1h}mm • ${w.floodRisk.text}`;
+    }
+
+    const pillIcon = document.querySelector('#gm-weather-pill .weather-pill-icon');
+    if (pillIcon && window.getSvgIcon) {
+      const iconHtml = window.getSvgIcon(w.rain1h > 0 ? 'cloud-rain' : 'cloud-sun', 'weather-pill-icon', 18);
+      pillIcon.outerHTML = iconHtml;
+    }
+
+    if (pillDot) {
+      pillDot.className = 'gm-risk-dot ' + (w.floodRisk.level === 'danger' ? 'risk-danger' : (w.floodRisk.level === 'warning' ? 'risk-warning' : ''));
+    }
+    this._renderAqiBadge(this.latestCityAirQuality);
+  }
+
+  _getEffectiveDisplayedAqi(aqData = this.latestCityAirQuality) {
+    if (!aqData) return null;
+    if (this.currentPredictionOffset > 0 && Array.isArray(aqData.forecastAqi)) {
+      const fAqi = aqData.forecastAqi[this.currentPredictionOffset - 1];
+      if (Number.isFinite(Number(fAqi))) {
+        const cat = window.weatherService?.classifyAqi?.(fAqi) || aqData.category;
+        return { ...aqData, aqi: Math.round(fAqi), category: cat, isForecast: true };
+      }
+    }
+    return aqData;
+  }
+
+  _renderAqiBadge(aqData = this.latestCityAirQuality) {
+    const badge = document.getElementById('weather-aqi-badge');
+    if (!badge) return;
+    const eff = this._getEffectiveDisplayedAqi(aqData);
+    if (!eff || !Number.isFinite(Number(eff.aqi))) {
+      badge.style.display = 'none';
+      return;
+    }
+    const cat = eff.category || window.weatherService?.classifyAqi?.(eff.aqi) || { color: '#10b981', label: 'Tốt' };
+    const prefix = eff.isForecast ? `+${this.currentPredictionOffset}h ` : '';
+    badge.textContent = `${prefix}AQI ${Math.round(eff.aqi)}`;
+    badge.style.background = cat.color || '#10b981';
+    badge.style.display = 'inline-flex';
+    badge.title = `Chất lượng không khí: ${cat.label} (US AQI ${Math.round(eff.aqi)}, PM2.5 ${eff.pm25 || '--'} µg/m³)`;
+  }
+
   async init() {
     console.log('[MoveSafe Cloud 24/7] Đang khởi động hệ thống...');
 
@@ -405,20 +477,46 @@ class GoogleMapsApp {
       if (typeof localStorage !== 'undefined' && localStorage.getItem('movesafe_dark_mode') === '1') {
         this.applyTheme(true, false);
       }
-    } catch (_e) {}
+    } catch (_e) { }
     this.setupAddressAutocomplete();
     this.initQuickCommutePresets();
 
-    // 2. Tải cấu hình & nạp dữ liệu song song không chặn UI
-    await this.fetchServerConfig();
+    // Thiết lập sẵn khóa bản đồ/thời tiết dự phòng để không bao giờ bị nghẽn khi chờ server cold-start
+    const savedTomTom = typeof localStorage !== 'undefined' ? localStorage.getItem('movesafe_tomtom_key') : '';
+    const savedOwm = typeof localStorage !== 'undefined' ? localStorage.getItem('movesafe_owm_key') : '';
+    window.mapEngine.setTomTomKey(savedTomTom || 'dz8wjRiOa8pDrr1g9Grzk0Qnp6O6wLbF');
+    if (savedOwm && window.weatherService) window.weatherService.setApiKey(savedOwm);
+
+    // Nạp ngay trạm thời tiết & AQI đệm (0ms) nếu đã có trong localStorage/RAM trước khi gọi mạng
+    if (window.weatherService) {
+      if (typeof window.weatherService.getInstantAqiSnapshot === 'function') {
+        const instantAq = window.weatherService.getInstantAqiSnapshot(this.currentCity);
+        if (instantAq) {
+          this.latestCityAirQuality = instantAq;
+          this._renderAqiBadge(instantAq);
+        }
+      }
+      if (typeof window.weatherService.getInstantStationsSnapshot === 'function') {
+        const cachedStations = window.weatherService.getInstantStationsSnapshot(this.currentCity, false);
+        if (Array.isArray(cachedStations) && cachedStations.length > 0) {
+          this.latestWeatherStations = cachedStations;
+          window.mapEngine.renderWeatherStations(cachedStations);
+        }
+      }
+    }
+
     if (window.supabaseService && typeof window.supabaseService.init === 'function') {
       window.supabaseService.init();
     }
+
+    // 2. Tải cấu hình & toàn bộ dữ liệu thời tiết / AQI / giao thông SONG SONG (không nối đuôi chờ /api/config hay /api/live-data)
     await Promise.allSettled([
+      this.fetchServerConfig(),
       this.fetchLiveData(),
-      this.updateWeather()
+      this.updateWeather(),
+      this.updateAirQuality(),
+      this.updateWeatherStations()
     ]);
-    await this.updateWeatherStations();
 
     // 3. Kích hoạt động cơ tự động đồng bộ 24/24 trên Cloud
     this.start247CloudSync();
@@ -432,10 +530,11 @@ class GoogleMapsApp {
   async fetchServerConfig() {
     const savedTomTom = localStorage.getItem('movesafe_tomtom_key');
     const savedOwm = localStorage.getItem('movesafe_owm_key');
+    const timeoutMs = this._isStaticCloudHost() ? 2000 : 4000;
 
     try {
       const cfgUrl = (typeof window !== 'undefined' && typeof window.getApiUrl === 'function') ? window.getApiUrl('/api/config') : '/api/config';
-      const res = await fetch(cfgUrl);
+      const res = await this._fetchWithTimeout(cfgUrl, {}, timeoutMs);
       if (res.ok) {
         const data = await res.json();
         if (data.status === 'success') {
@@ -472,7 +571,7 @@ class GoogleMapsApp {
             this._hasInitialRendered = true;
           }
         }
-      } catch (err) {}
+      } catch (err) { }
     }
 
     // Tối ưu làm mới: Gom nhóm theo chu kỳ 30 giây để tận dụng bộ nhớ đệm HTTP
@@ -480,24 +579,33 @@ class GoogleMapsApp {
     const cacheBuster = `?v=${cacheBucket}`;
     let fetchedData = null;
 
-    // 1. Thử gọi backend Node.js
-    try {
-      const liveUrl = (typeof window !== 'undefined' && typeof window.getApiUrl === 'function')
-        ? window.getApiUrl('/api/live-data' + cacheBuster)
-        : ('/api/live-data' + cacheBuster);
-      const res = await fetch(liveUrl);
-      if (res.ok) {
-        const json = await res.json();
-        if (json.status === 'success' && json.data) {
-          fetchedData = json.data;
+    // 1. Tải dữ liệu (trên GitHub Pages ưu tiên nạp song song cache tĩnh để không treo chờ Render cold-start)
+    if (this._isStaticCloudHost()) {
+      try {
+        const resStatic = await this._fetchWithTimeout('data/live_urban_cache.json' + cacheBuster, {}, 4000);
+        if (resStatic.ok) {
+          fetchedData = await resStatic.json();
         }
-      }
-    } catch (e) {}
+      } catch (e) { }
+    } else {
+      try {
+        const liveUrl = (typeof window !== 'undefined' && typeof window.getApiUrl === 'function')
+          ? window.getApiUrl('/api/live-data' + cacheBuster)
+          : ('/api/live-data' + cacheBuster);
+        const res = await this._fetchWithTimeout(liveUrl, {}, 4500);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.status === 'success' && json.data) {
+            fetchedData = json.data;
+          }
+        }
+      } catch (e) { }
+    }
 
-    // 2. Fallback tự động đọc file JSON tĩnh khi chạy trên GitHub Pages (chống dính cache trình duyệt)
+    // 2. Fallback tự động đọc file JSON tĩnh nếu endpoint chính chưa trả dữ liệu
     if (!fetchedData) {
       try {
-        const res = await fetch('data/live_urban_cache.json' + cacheBuster);
+        const res = await this._fetchWithTimeout('data/live_urban_cache.json' + cacheBuster, {}, 5000);
         if (res.ok) {
           fetchedData = await res.json();
         }
@@ -515,7 +623,7 @@ class GoogleMapsApp {
       this._hasInitialRendered = true;
       try {
         localStorage.setItem('movesafe_cached_livedata', JSON.stringify(fetchedData));
-      } catch (e) {}
+      } catch (e) { }
 
       // Hợp nhất các báo cáo người dùng đã gửi từ localStorage
       if (window.crowdsourceService && typeof window.crowdsourceService.getLocalReports === 'function') {
@@ -523,11 +631,16 @@ class GoogleMapsApp {
         if (Array.isArray(localReports) && localReports.length > 0) {
           if (!this.liveData.floodPoints) this.liveData.floodPoints = [];
           if (!this.liveData.trafficIncidents) this.liveData.trafficIncidents = [];
+          if (!this.liveData.airHazards) this.liveData.airHazards = [];
 
           localReports.forEach(report => {
             if (report.type === 'flood') {
               if (!this.liveData.floodPoints.some(f => f.id === report.id)) {
                 this.liveData.floodPoints.unshift(report);
+              }
+            } else if (report.type === 'air_hazard') {
+              if (!this.liveData.airHazards.some(a => a.id === report.id)) {
+                this.liveData.airHazards.unshift(report);
               }
             } else {
               if (!this.liveData.trafficIncidents.some(t => t.id === report.id)) {
@@ -538,7 +651,22 @@ class GoogleMapsApp {
         }
       }
 
+      if (!this.isSseConnected && Array.isArray(this.latestWeatherStations) && this.latestWeatherStations.length > 0 &&
+          window.weatherService && typeof window.weatherService.computeFloodPointsFromWeather === 'function') {
+        this.liveData.floodPoints = window.weatherService.computeFloodPointsFromWeather(
+          this.liveData.floodPoints || [],
+          this.latestWeatherStations,
+          this.currentCity
+        );
+      }
+
       this.renderAllData();
+      const cloudStations = fetchedData.weatherStations && fetchedData.weatherStations[this.currentCity];
+      if (Array.isArray(cloudStations) && cloudStations.length > 0 &&
+          (!window.mapEngine.allWeatherStations || window.mapEngine.allWeatherStations.length === 0)) {
+        this.latestWeatherStations = cloudStations;
+        window.mapEngine.renderWeatherStations(cloudStations);
+      }
     }
   }
 
@@ -547,7 +675,7 @@ class GoogleMapsApp {
     const pool = SIMULATION_FLOOD_POOLS[city] || SIMULATION_FLOOD_POOLS.hanoi;
     // Xáo trộn ngẫu nhiên thứ tự các rốn ngập trong hồ dữ liệu
     const shuffled = [...pool].sort(() => 0.5 - Math.random());
-    
+
     // Chọn ngẫu nhiên từ 3 đến 6 điểm ngập
     const maxCount = Math.min(pool.length, 6);
     const minCount = Math.min(pool.length, 3);
@@ -560,7 +688,7 @@ class GoogleMapsApp {
     const generated = selected.map((item, idx) => {
       // Random độ sâu ngập
       const depth_cm = depths[Math.floor(Math.random() * depths.length)];
-      
+
       let danger_level = 'medium';
       let passable_motorbike = false;
       let passable_car = false;
@@ -847,6 +975,12 @@ class GoogleMapsApp {
     if (hasHeavyRain) {
       return { level: 1, text: 'Tự động • Mưa lớn bảo vệ xe', mode: 'mode-safe' };
     }
+    const isTwoWheeler = ['motorbike', 'scooter', 'ebike'].includes(this.currentVehicle);
+    const aqEff = this._getEffectiveDisplayedAqi(this.latestCityAirQuality);
+    const isPollutedAir = Boolean(aqEff?.category?.isPolluted || (Number(aqEff?.aqi) >= 151));
+    if (isTwoWheeler && isPollutedAir) {
+      return { level: 2, text: 'Tự động • Giảm phơi nhiễm bụi mịn', mode: 'mode-safe' };
+    }
     return { level: 3, text: 'Tự động • Khô ráo', mode: 'mode-fast' };
   }
 
@@ -893,43 +1027,192 @@ class GoogleMapsApp {
     // Vẽ lên bản đồ
     window.mapEngine.renderFloodPoints(cityFloods);
     window.mapEngine.renderTrafficIncidents(cityTraffics);
+    if (typeof window.mapEngine.renderAirHazards === 'function') {
+      const cityAirHazards = (this.liveData.airHazards || []).filter(h => !h.city || h.city === this.currentCity);
+      window.mapEngine.renderAirHazards(cityAirHazards);
+    }
 
     this.updateStatsCounters();
     this.syncSmartDefaultAvoidLevel();
   }
 
-  // Cập nhật widget thời tiết trung tâm (góc dưới trái)
+  async updateAirQuality() {
+    try {
+      const city = this.citiesConfig[this.currentCity] || { lat: 21.0285, lng: 105.8542 };
+      if (!window.weatherService || typeof window.weatherService.getAirQuality !== 'function') return null;
+
+      const aq = await window.weatherService.getAirQuality(city.lat, city.lng, this.currentCity);
+      this.latestCityAirQuality = aq;
+      this._renderAqiBadge(aq);
+
+      if (Array.isArray(this.latestWeatherStations) && this.latestWeatherStations.length > 0 &&
+          typeof window.weatherService.enrichStationsWithAqi === 'function') {
+        this.latestWeatherStations = window.weatherService.enrichStationsWithAqi(
+          this.latestWeatherStations,
+          this.currentCity,
+          this.liveData?.trafficIncidents || [],
+          this.liveData?.airHazards || []
+        );
+        window.mapEngine.renderWeatherStations(this.latestWeatherStations);
+        if (typeof window.mapEngine.renderAqiOverlay === 'function') {
+          window.mapEngine.renderAqiOverlay(this.latestWeatherStations, this.latestCityAirQuality);
+        }
+      }
+
+      this.syncSmartDefaultAvoidLevel();
+      return aq;
+    } catch (err) {
+      console.warn('[Cloud AQI] Lỗi cập nhật chất lượng không khí:', err.message);
+      return null;
+    }
+  }
+
+  setAqiLayerVisible(nextState, { showToast = true } = {}) {
+    const show = Boolean(nextState);
+    const chkAqi = document.getElementById('chk-layer-aqi');
+    const chipAqi = document.getElementById('chip-aqi-toggle');
+
+    if (window.weatherService && (!this.latestWeatherStations || this.latestWeatherStations.length === 0)) {
+      const snap = window.weatherService.getInstantStationsSnapshot(this.currentCity, true);
+      if (Array.isArray(snap) && snap.length > 0) {
+        this.latestWeatherStations = window.weatherService.enrichStationsWithAqi(
+          snap,
+          this.currentCity,
+          this.liveData?.trafficIncidents || [],
+          this.liveData?.airHazards || []
+        );
+      }
+    }
+
+    if (show && window.mapEngine && typeof window.mapEngine.renderAqiOverlay === 'function') {
+      window.mapEngine.renderAqiOverlay(this.latestWeatherStations || [], this.latestCityAirQuality);
+    }
+    window.mapEngine?.toggleAqiOverlay?.(show);
+
+    if (chkAqi) chkAqi.checked = show;
+    chipAqi?.classList.toggle('active', show);
+
+    if (show) {
+      if (!this.latestCityAirQuality) this.updateAirQuality();
+      if (showToast) {
+        const curAqi = this.latestCityAirQuality?.aqi ? ` (US AQI ${this.latestCityAirQuality.aqi})` : '';
+        this.showToast(`Đã bật lớp phủ bản đồ Ô nhiễm không khí${curAqi}`, 'info', 3500);
+      }
+    } else if (showToast) {
+      this.showToast('Đã ẩn lớp phủ Ô nhiễm không khí (AQI)', 'info', 2500);
+    }
+  }
+
+  async setAqiSimulationMode(enabled, showToast = true) {
+    this.isAqiSimulationMode = Boolean(enabled);
+    const chk = document.getElementById('chk-layer-aqi-sim');
+    if (chk) chk.checked = this.isAqiSimulationMode;
+
+    if (window.weatherService && typeof window.weatherService.setSimulatedAirPollution === 'function') {
+      window.weatherService.setSimulatedAirPollution(this.isAqiSimulationMode);
+    }
+
+    await this.updateAirQuality();
+    if (this.latestWeatherStations?.length > 0 && window.weatherService?.enrichStationsWithAqi) {
+      this.latestWeatherStations = window.weatherService.enrichStationsWithAqi(
+        this.latestWeatherStations,
+        this.currentCity,
+        this.liveData?.trafficIncidents || [],
+        this.liveData?.airHazards || []
+      );
+      window.mapEngine?.renderWeatherStations?.(this.latestWeatherStations);
+      window.mapEngine?.renderAqiOverlay?.(this.latestWeatherStations, this.latestCityAirQuality);
+    }
+    this.syncSmartDefaultAvoidLevel({ force: !this.userSelectedAvoidLevel });
+
+    const comfortModal = document.getElementById('modal-commute-comfort');
+    if (comfortModal && comfortModal.classList.contains('open')) {
+      this.openCommuteComfortModal(this._comfortTarget?.lat, this._comfortTarget?.lng, this._comfortTarget?.name);
+    }
+    if (this.isDirectionsOpen) {
+      this.calculateSmartRoute();
+    }
+
+    if (showToast) {
+      if (this.isAqiSimulationMode) {
+        this.showToast('Đã bật Kịch bản Giả lập Đợt Bụi mịn Đỉnh điểm (US AQI 215 — Rất xấu)!', 'warning', 4500);
+      } else {
+        this.showToast('Đã khôi phục dữ liệu không khí AQI thực tế từ Open-Meteo!', 'info', 3500);
+      }
+    }
+  }
+
+  // Cập nhật widget thời tiết trung tâm
   async updateWeather() {
     const city = this.citiesConfig[this.currentCity];
     const w = await window.weatherService.getWeather(city.lat, city.lng, city.name);
     this.latestCityWeather = w;
-
-    const pillText = document.getElementById('weather-pill-text');
-    const pillDot = document.getElementById('weather-risk-dot');
-
-    if (pillText) {
-      pillText.innerHTML = `<strong>${city.name} ${w.temp}°C</strong> • Mưa: ${w.rain1h}mm • ${w.floodRisk.text}`;
-    }
-
-    const pillIcon = document.querySelector('#gm-weather-pill .weather-pill-icon');
-    if (pillIcon && window.getSvgIcon) {
-      const iconHtml = window.getSvgIcon(w.rain1h > 0 ? 'cloud-rain' : 'cloud-sun', 'weather-pill-icon', 18);
-      pillIcon.outerHTML = iconHtml;
-    }
-
-    if (pillDot) {
-      pillDot.className = 'gm-risk-dot ' + (w.floodRisk.level === 'danger' ? 'risk-danger' : (w.floodRisk.level === 'warning' ? 'risk-warning' : ''));
-    }
+    this._renderWeatherPill(city, w);
     this.syncSmartDefaultAvoidLevel();
+  }
+
+  setWardWeatherVisible(nextState, { showToast = true, flyIfZoomedOut = true } = {}) {
+    const city = this.citiesConfig[this.currentCity];
+    const chkWeather = document.getElementById('chk-layer-weather');
+    const chip = document.getElementById('chip-weather-toggle');
+
+    if (nextState) {
+      const currentZoom = window.mapEngine.map ? window.mapEngine.map.getZoom() : 14;
+      if (flyIfZoomedOut && Math.round(currentZoom) < 13 && window.mapEngine.map && city) {
+        window.mapEngine.map.flyTo([city.lat, city.lng], 13.5);
+      }
+
+      if ((!window.mapEngine.allWeatherStations || window.mapEngine.allWeatherStations.length === 0) && window.weatherService) {
+        const instantStations = window.weatherService.getInstantStationsSnapshot(this.currentCity, true);
+        if (Array.isArray(instantStations) && instantStations.length > 0) {
+          if (!Array.isArray(this.latestWeatherStations) || this.latestWeatherStations.length === 0) {
+            this.latestWeatherStations = instantStations;
+          }
+          window.mapEngine.allWeatherStations = instantStations;
+        }
+      }
+
+      window.mapEngine.toggleWeather(true);
+      if (chkWeather) chkWeather.checked = true;
+      chip?.classList.add('active');
+      if (showToast) {
+        this.showToast('Đã bật hiển thị thời tiết các phường', 'info');
+      }
+
+      const stations = window.mapEngine.allWeatherStations || [];
+      const sampleTs = stations[0]?.updated_at ? new Date(stations[0].updated_at).getTime() : 0;
+      const needsRefresh = stations.length === 0 || Boolean(stations[0]?.isBaseline) || (sampleTs > 0 && Date.now() - sampleTs > 2 * 60 * 1000);
+      if (needsRefresh) {
+        this.updateWeatherStations();
+      }
+    } else {
+      window.mapEngine.toggleWeather(false);
+      if (chkWeather) chkWeather.checked = false;
+      chip?.classList.remove('active');
+      if (showToast) {
+        this.showToast('Đã ẩn trạm thời tiết các phường', 'info');
+      }
+    }
   }
 
   // Cập nhật và vẽ các trạm thời tiết quận huyện trực tiếp lên bản đồ
   async updateWeatherStations() {
     try {
       const stations = await window.weatherService.getMultiStationWeather(this.currentCity);
-      this.latestWeatherStations = stations;
-      window.mapEngine.renderWeatherStations(stations);
-      console.log(`[Cloud Weather] Đã cập nhật ${stations.length} trạm thời tiết tại ${this.currentCity}`);
+      const enrichedStations = (typeof window.weatherService.enrichStationsWithAqi === 'function')
+        ? window.weatherService.enrichStationsWithAqi(
+          stations,
+          this.currentCity,
+          this.liveData?.trafficIncidents || [],
+          this.liveData?.airHazards || []
+        )
+        : stations;
+      this.latestWeatherStations = enrichedStations;
+      window.mapEngine.renderWeatherStations(enrichedStations);
+      if (typeof window.mapEngine.renderAqiOverlay === 'function') {
+        window.mapEngine.renderAqiOverlay(enrichedStations, this.latestCityAirQuality);
+      }
+      console.log(`[Cloud Weather] Đã cập nhật ${enrichedStations.length} trạm thời tiết tại ${this.currentCity}`);
 
       // [CLIENT HYDROLOGICAL ENGINE]: Khi không có Server SSE stream, tự suy diễn độ ngập ngay trên trình duyệt
       if (!this.isSseConnected && window.weatherService && typeof window.weatherService.computeFloodPointsFromWeather === 'function') {
@@ -1009,11 +1292,14 @@ class GoogleMapsApp {
       await this.fetchLiveData();
     }
 
-    // 2. Làm mới radar thời tiết toàn thành phố và các trạm quận huyện mỗi 2 phút
+    // 2. Làm mới radar thời tiết & chất lượng không khí mỗi 2 phút
     const now = Date.now();
     if (now - this.lastWeatherSync >= 120000 || isManualOrFocus) {
-      await this.updateWeather();
-      await this.updateWeatherStations();
+      await Promise.allSettled([
+        this.updateWeather(),
+        this.updateAirQuality(),
+        this.updateWeatherStations()
+      ]);
       this.lastWeatherSync = now;
     }
 
@@ -1055,9 +1341,12 @@ class GoogleMapsApp {
               if (Array.isArray(localReports) && localReports.length > 0) {
                 if (!incoming.floodPoints) incoming.floodPoints = [];
                 if (!incoming.trafficIncidents) incoming.trafficIncidents = [];
+                if (!incoming.airHazards) incoming.airHazards = [];
                 localReports.forEach(report => {
                   if (report.type === 'flood') {
                     if (!incoming.floodPoints.some(f => f.id === report.id)) incoming.floodPoints.unshift(report);
+                  } else if (report.type === 'air_hazard') {
+                    if (!incoming.airHazards.some(a => a.id === report.id)) incoming.airHazards.unshift(report);
                   } else {
                     if (!incoming.trafficIncidents.some(t => t.id === report.id)) incoming.trafficIncidents.unshift(report);
                   }
@@ -1073,7 +1362,7 @@ class GoogleMapsApp {
               this.showToast('Cập nhật dữ liệu thời gian thực từ Cloud Server!', 'info', 3000);
             }
           }
-        } catch (e) {}
+        } catch (e) { }
       };
 
       sse.onerror = () => {
@@ -1083,7 +1372,7 @@ class GoogleMapsApp {
           sse.close();
         }
       };
-    } catch (e) {}
+    } catch (e) { }
   }
 
   showToast(message, type = 'info', durationMs = 4000) {
@@ -1186,7 +1475,7 @@ class GoogleMapsApp {
         if (typeof localStorage !== 'undefined') {
           localStorage.setItem('movesafe_dark_mode', dark ? '1' : '0');
         }
-      } catch (_e) {}
+      } catch (_e) { }
     }
   }
 
@@ -1240,6 +1529,7 @@ class GoogleMapsApp {
       'btn-open-directions',
       'chip-commute-comfort',
       'chip-weather-toggle',
+      'chip-aqi-toggle',
       'chip-ev-nearby',
       'chip-ev-all',
       'chip-food-places',
@@ -1541,26 +1831,11 @@ class GoogleMapsApp {
 
     // 3. Category Chips
     document.getElementById('chip-weather-toggle')?.addEventListener('click', () => {
-      const city = this.citiesConfig[this.currentCity];
-      const currentZoom = window.mapEngine.map.getZoom();
+      this.setWardWeatherVisible(!window.mapEngine.weatherVisible, { showToast: true, flyIfZoomedOut: true });
+    });
 
-      if (currentZoom < 12) {
-        window.mapEngine.map.flyTo([city.lat, city.lng], 13);
-        this.showToast(`Phóng to vào ${city.name} để xem chi tiết thời tiết & mưa từng phường!`, 'info', 4000);
-      } else {
-        const nextState = !window.mapEngine.weatherVisible;
-        window.mapEngine.toggleWeather(nextState);
-        const chkWeather = document.getElementById('chk-layer-weather');
-        if (chkWeather) chkWeather.checked = nextState;
-        const chip = document.getElementById('chip-weather-toggle');
-        if (nextState) {
-          chip?.classList.add('active');
-          this.showToast(`Đã bật hiển thị thời tiết các phường`, 'info');
-        } else {
-          chip?.classList.remove('active');
-          this.showToast(`Đã ẩn trạm thời tiết các phường`, 'info');
-        }
-      }
+    document.getElementById('chip-aqi-toggle')?.addEventListener('click', () => {
+      this.setAqiLayerVisible(!window.mapEngine.aqiVisible, { showToast: true });
     });
 
     document.getElementById('chip-flood-count')?.addEventListener('click', () => {
@@ -1620,8 +1895,11 @@ class GoogleMapsApp {
       this.resetCityRouteDefaults();
       this.updateCommutePlacesLabel();
       this.syncSmartDefaultAvoidLevel();
-      await this.updateWeather();
-      await this.updateWeatherStations();
+      await Promise.allSettled([
+        this.updateWeather(),
+        this.updateAirQuality(),
+        this.updateWeatherStations()
+      ]);
 
       const chkEv = document.getElementById('chk-layer-ev');
       const chipEv = document.getElementById('chip-ev-stations');
@@ -1823,7 +2101,7 @@ class GoogleMapsApp {
         document.querySelectorAll('.gm-mode-tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         this.currentVehicle = tab.getAttribute('data-mode');
-        
+
         // Tự động bật layer Trạm sạc nếu chọn xe điện
         const evLayerItem = document.getElementById('layer-item-ev');
         if (this.currentVehicle === 'ebike' || this.currentVehicle === 'ecar') {
@@ -1838,11 +2116,11 @@ class GoogleMapsApp {
           if (evLayerItem) evLayerItem.style.display = 'none';
           const chkEv = document.getElementById('chk-layer-ev');
           if (chkEv && chkEv.checked) {
-             if (window.mapEngine.toggleEV) window.mapEngine.toggleEV(false);
-             if (typeof this.syncEVDrawerUI === 'function') this.syncEVDrawerUI(false, 'default');
+            if (window.mapEngine.toggleEV) window.mapEngine.toggleEV(false);
+            if (typeof this.syncEVDrawerUI === 'function') this.syncEVDrawerUI(false, 'default');
           }
         }
-        
+
         this.calculateSmartRoute();
       });
     });
@@ -1921,11 +2199,11 @@ class GoogleMapsApp {
             this.showToast(`${data.message || 'Vui lòng đợi thêm giây lát trước khi quét lại.'}`, 'warning', 4000);
             return;
           }
-        } catch (e) {}
+        } catch (e) { }
 
         // Sau đó sync dữ liệu mới về giao diện
         await this.syncFromCloud(true);
-      } catch (err) {}
+      } catch (err) { }
     });
 
     // Menu bật tắt lớp bản đồ
@@ -1941,9 +2219,21 @@ class GoogleMapsApp {
       window.mapEngine.toggleFloods(e.target.checked);
     });
     document.getElementById('chk-layer-weather')?.addEventListener('change', (e) => {
-      window.mapEngine.toggleWeather(e.target.checked);
-      const chip = document.getElementById('chip-weather-toggle');
-      if (chip) chip.classList.toggle('active', e.target.checked);
+      this.setWardWeatherVisible(Boolean(e.target.checked), { showToast: false, flyIfZoomedOut: true });
+    });
+    document.getElementById('chk-layer-aqi')?.addEventListener('change', (e) => {
+      this.setAqiLayerVisible(Boolean(e.target.checked), { showToast: false });
+    });
+    document.getElementById('chk-layer-aqi-sim')?.addEventListener('change', (e) => {
+      this.setAqiSimulationMode(Boolean(e.target.checked), true);
+    });
+    document.getElementById('chk-sensitive-group')?.addEventListener('change', (e) => {
+      if (window.weatherService && typeof window.weatherService.setSensitiveGroupMode === 'function') {
+        window.weatherService.setSensitiveGroupMode(Boolean(e.target.checked));
+      }
+      this.syncSmartDefaultAvoidLevel();
+      this.updateAirQuality();
+      this.openCommuteComfortModal(this._comfortTarget?.lat, this._comfortTarget?.lng, this._comfortTarget?.name);
     });
     document.getElementById('chk-layer-satellite')?.addEventListener('change', (e) => {
       window.mapEngine.switchBaseMap(e.target.checked ? 'satellite' : 'standard');
@@ -2209,7 +2499,7 @@ class GoogleMapsApp {
           if (locInput && addr && addr.title) {
             locInput.value = addr.title;
           }
-        } catch (e) {}
+        } catch (e) { }
 
         this.showToast('Đã lấy tọa độ GPS chính xác!', 'info');
       }, (err) => {
@@ -2520,6 +2810,7 @@ class GoogleMapsApp {
               <span>${temp}°C</span>
               <span>•</span>
               <span style="font-weight: 500;">${desc}</span>
+              ${Number.isFinite(Number(w?.aqi)) ? `<span style="margin-left:4px; padding:1px 6px; border-radius:999px; font-size:10px; font-weight:700; background:${w.aqiColor || '#10b981'}; color:#fff;">AQI ${Math.round(w.aqi)}</span>` : ''}
             </div>
           </div>
 
@@ -2575,7 +2866,7 @@ class GoogleMapsApp {
       window.mapEngine.flyToCity(city);
       await this.updateWeatherStations();
     }
-    
+
     window.mapEngine.map.flyTo([lat, lng], 15);
     this.showToast(`Đã chuyển góc nhìn đến ${wardName}`, 'info');
 
@@ -2702,6 +2993,32 @@ class GoogleMapsApp {
     if (!modal) return;
     modal.classList.add('open');
 
+    // 0. Render tóm tắt Không khí (US AQI hiện tại vs TB 3 ngày & dự báo +3h)
+    const urbanAqEl = document.getElementById('urban-aqi-summary');
+    if (urbanAqEl) {
+      const aq = this.latestCityAirQuality || window.weatherService?.getInstantAqiSnapshot?.(this.currentCity);
+      const cityName = this.citiesConfig[this.currentCity]?.name || 'Đô thị';
+      if (aq && Number.isFinite(Number(aq.aqi))) {
+        const aqiNow = Math.round(aq.aqi);
+        const cat = aq.category || window.weatherService?.classifyAqi?.(aqiNow) || { label: 'Trung bình', color: '#eab308' };
+        const avg3d = Number.isFinite(Number(aq.avg3dAqi)) ? Math.round(aq.avg3dAqi) : aqiNow;
+        const fcArr = Array.isArray(aq.forecastAqi) && aq.forecastAqi.length >= 3 ? aq.forecastAqi : [aqiNow, aqiNow, aqiNow];
+        urbanAqEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <strong style="font-size:13.5px;">Chất lượng Không khí (${cityName})</strong>
+            <span style="background:${cat.color}; color:#fff; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px;">US AQI ${aqiNow} • ${cat.label}</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:12px;">
+            <span>PM2.5: <strong>${aq.pm25 || '--'} µg/m³</strong> (${aq.whoRatio || '--'}x WHO)</span>
+            <span>TB 3 ngày: <strong>AQI ${avg3d}</strong></span>
+            <span>Dự báo: <strong>+1h ${Math.round(fcArr[0])}</strong> → <strong>+2h ${Math.round(fcArr[1])}</strong> → <strong>+3h ${Math.round(fcArr[2])}</strong></span>
+          </div>
+        `;
+      } else {
+        urbanAqEl.textContent = `Chưa có số liệu US AQI mới nhất cho ${cityName}.`;
+      }
+    }
+
     // 1. Render tin tức VOV
     const vovContainer = document.getElementById('vov-news-list');
     if (vovContainer) {
@@ -2764,17 +3081,17 @@ class GoogleMapsApp {
           chartContainer.innerHTML = `
             <div style="display: flex; align-items: flex-end; gap: 8px; height: 120px; padding-top: 10px;">
               ${series.slice(-7).map(item => {
-                const lvl = item.congestion_level || 2;
-                const height = Math.min(100, lvl * 20);
-                const dateStr = item.recorded_at ? new Date(item.recorded_at).toLocaleDateString('vi-VN', { weekday: 'short' }) : '';
-                return `
+            const lvl = item.congestion_level || 2;
+            const height = Math.min(100, lvl * 20);
+            const dateStr = item.recorded_at ? new Date(item.recorded_at).toLocaleDateString('vi-VN', { weekday: 'short' }) : '';
+            return `
                   <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
                     <span style="font-size: 10px; font-weight: 700; color: #1a73e8;">${lvl}</span>
                     <div style="width: 100%; height: ${height}%; background: ${lvl >= 4 ? '#d93025' : (lvl >= 3 ? '#f9ab00' : '#1e8e3e')}; border-radius: 4px 4px 0 0;"></div>
                     <span style="font-size: 10px; color: #5f6368;">${dateStr}</span>
                   </div>
                 `;
-              }).join('')}
+          }).join('')}
             </div>
           `;
         }
@@ -2859,6 +3176,44 @@ class GoogleMapsApp {
       if (elWind) elWind.textContent = `${data.windSpeed} km/h`;
       if (elSubWind) elSubWind.textContent = `Gió giật: ${data.windGusts} km/h`;
 
+      // 2b. Chỉ số Không khí (US AQI, PM2.5, NO2 & Hồ sơ Nhóm Nhạy Cảm)
+      const aq = data.airQuality || this.latestCityAirQuality;
+      const elAqi = document.getElementById('cm-val-aqi');
+      const elSubAqi = document.getElementById('cm-sub-aqi');
+      const elPm25 = document.getElementById('cm-val-pm25');
+      const elNo2 = document.getElementById('cm-val-no2');
+      const elAqiThumb = document.getElementById('cm-aqi-thumb');
+      const elInvTag = document.getElementById('cm-aqi-inversion-tag');
+      const chkSens = document.getElementById('chk-sensitive-group');
+      if (chkSens && window.weatherService && typeof window.weatherService.isSensitiveGroupMode === 'function') {
+        chkSens.checked = window.weatherService.isSensitiveGroupMode();
+      }
+      if (aq && Number.isFinite(Number(aq.aqi))) {
+        const cat = aq.category || window.weatherService?.classifyAqi?.(aq.aqi) || { label: 'Trung bình', color: '#eab308' };
+        if (elAqi) {
+          elAqi.textContent = `AQI ${Math.round(aq.aqi)}`;
+          elAqi.style.background = cat.color || '#10b981';
+        }
+        if (elSubAqi) {
+          elSubAqi.textContent = `Chất lượng không khí: ${cat.label}`;
+          elSubAqi.style.color = cat.color || '';
+        }
+        if (elPm25) {
+          const whoText = aq.whoRatio ? ` (${aq.whoRatio}x WHO)` : '';
+          elPm25.textContent = `${aq.pm25} µg/m³${whoText}`;
+        }
+        if (elNo2) {
+          elNo2.textContent = `${aq.no2 || '--'} µg/m³`;
+        }
+        if (elAqiThumb) {
+          const pct = Math.max(3, Math.min(97, Math.round((Math.min(300, aq.aqi) / 300) * 100)));
+          elAqiThumb.style.left = `${pct}%`;
+        }
+        if (elInvTag) {
+          elInvTag.style.display = aq.inversionRisk ? 'inline-block' : 'none';
+        }
+      }
+
       // 3. Biểu đồ diễn biến 15 phút (8 mốc trong 2 giờ tới)
       const chartContainer = document.getElementById('comfort-timeline-chart');
       if (chartContainer) {
@@ -2891,9 +3246,9 @@ class GoogleMapsApp {
           gearContainer.innerHTML = gears.map(g => `
             <div class="gear-pill ${g.needed ? 'gear-needed' : 'gear-optional'}">
               <svg class="gear-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                ${g.needed 
-                  ? '<polyline points="20 6 9 17 4 12"></polyline>' 
-                  : '<circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>'}
+                ${g.needed
+              ? '<polyline points="20 6 9 17 4 12"></polyline>'
+              : '<circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>'}
               </svg>
               <span class="gear-name">${g.name}</span>
               <span class="gear-reason">(${g.reason})</span>
@@ -2902,19 +3257,21 @@ class GoogleMapsApp {
         }
       }
 
-      // 5. Gợi ý điểm dừng chân & sinh hoạt phù hợp thời tiết (MoveSafe Smart Lifestyle)
+      // 5. Gợi ý điểm dừng chân & sinh hoạt phù hợp thời tiết + không khí AQI (MoveSafe Smart Lifestyle)
       const lifestyleContainer = document.getElementById('comfort-lifestyle-container');
       if (lifestyleContainer) {
         const isRainy = (data.timeline15 || []).some(t => t.rain > 0) || (data.humidity >= 85);
         const isHot = (data.roadRealFeel >= 35);
+        const isPolluted = Boolean(data.airQuality?.category?.isPolluted || (Number(data.airQuality?.aqi) >= 151));
 
         let lifestylePills = [];
         if (this.currentCity === 'hcm') {
-          if (isRainy) {
+          if (isRainy || isPolluted) {
+            const noteSuffix = isPolluted ? 'Phòng kín điều hòa lọc khí — Tránh PM2.5' : 'Hầm cao ráo, không gian trong nhà';
             lifestylePills = [
-              { title: 'Trú mưa & Xem phim: Vincom Center Landmark 81', note: 'Hầm cao ráo, CGV & sạc EV', lat: 10.7950, lng: 106.7218 },
-              { title: 'Tổ hợp mua sắm: Aeon Mall Tân Phú Celadon', note: 'Bãi đỗ xe nổi an toàn', lat: 10.8016, lng: 106.6175 },
-              { title: 'Cafe tránh mưa: Takashimaya Saigon Centre', note: 'Trung tâm Q.1 cốt nền cao', lat: 10.7731, lng: 106.7011 }
+              { title: 'TTTM & Rạp phim: Vincom Center Landmark 81', note: noteSuffix, lat: 10.7950, lng: 106.7218 },
+              { title: 'Tổ hợp trong nhà: Aeon Mall Tân Phú Celadon', note: noteSuffix, lat: 10.8016, lng: 106.6175 },
+              { title: 'Cafe máy lạnh: Takashimaya Saigon Centre', note: noteSuffix, lat: 10.7731, lng: 106.7011 }
             ];
           } else {
             lifestylePills = [
@@ -2924,11 +3281,12 @@ class GoogleMapsApp {
             ];
           }
         } else if (this.currentCity === 'danang') {
-          if (isRainy) {
+          if (isRainy || isPolluted) {
+            const noteSuffix = isPolluted ? 'Không gian kín có điều hòa lọc bụi mịn' : 'Hầm gửi xe khô ráo, trong nhà';
             lifestylePills = [
-              { title: 'Trú mưa & Xem phim: Vincom Plaza Ngô Quyền', note: 'Hầm gửi xe khô ráo & CGV', lat: 16.0718, lng: 108.2305 },
-              { title: 'Tổ hợp mua sắm: Lotte Mart Đà Nẵng', note: 'Bãi xe có mái che rộng rãi', lat: 16.0345, lng: 108.2285 },
-              { title: 'Cafe & Sạc xe: Indochina Riverside Bạch Đằng', note: 'Ngắm sông Hàn từ sảnh kính', lat: 16.0695, lng: 108.2245 }
+              { title: 'TTTM & Rạp phim: Vincom Plaza Ngô Quyền', note: noteSuffix, lat: 16.0718, lng: 108.2305 },
+              { title: 'Tổ hợp mua sắm: Lotte Mart Đà Nẵng', note: noteSuffix, lat: 16.0345, lng: 108.2285 },
+              { title: 'Cafe & Sạc xe: Indochina Riverside Bạch Đằng', note: noteSuffix, lat: 16.0695, lng: 108.2245 }
             ];
           } else {
             lifestylePills = [
@@ -2937,6 +3295,12 @@ class GoogleMapsApp {
               { title: 'Ẩm thực đặc sản: Chợ Cồn - Hùng Vương', note: 'Thiên đường ẩm thực Đà Nẵng', lat: 16.0680, lng: 108.2145 }
             ];
           }
+        } else if (isPolluted) {
+          lifestylePills = [
+            { title: 'TTTM phòng kín lọc khí: Lotte Mall West Lake', note: 'Không gian điều hòa kín — Tránh PM2.5', lat: 21.0762, lng: 105.8115 },
+            { title: 'Tổ hợp trong nhà: Aeon Mall Long Biên', note: 'Không gian kín an toàn hô hấp', lat: 21.0268, lng: 105.8992 },
+            { title: 'Cafe phòng lạnh & sạc EV: Lotte Center Liễu Giai', note: 'Lọc không khí tầng cao, tránh bụi đường', lat: 21.0321, lng: 105.8127 }
+          ];
         } else if (isRainy) {
           lifestylePills = [
             { title: 'Trú mưa & Xem phim: TTTM The Garden', note: 'Hầm gửi xe cao ráo, CGV & cafe', lat: 21.0141, lng: 105.7764 },
@@ -3841,10 +4205,10 @@ class GoogleMapsApp {
       const iconSvg = item.type === 'ai-food'
         ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>`
         : item.type === 'ev'
-        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`
-        : item.type === 'spot'
-        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>`
-        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`
+          : item.type === 'spot'
+            ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>`
+            : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
 
       const routeBtn = (item.lat && item.lng)
         ? `<button type="button" class="gm-sug-route-btn" data-idx="${idx}" title="Chỉ đường an toàn đến đây" style="margin-left:auto; padding:4px 8px; border-radius:6px; border:1px solid #dbeafe; background:#eff6ff; color:#1d4ed8; font-size:11px; font-weight:600; cursor:pointer; flex-shrink:0;">Chỉ đường</button>`
@@ -4038,7 +4402,7 @@ class GoogleMapsApp {
       let targetWard = window.HANOI_WARDS_DATA.find(w => {
         const wNorm = window.geocodingService ? window.geocodingService.removeAccents(w.name) : w.name.toLowerCase();
         const rawWName = wNorm.replace(/^(phuong|xa)\s+/i, '').trim();
-        return noAccentLower === wNorm || noAccentLower === rawWName || ( lower.startsWith('phường ') && rawWName.includes(cleanQuery) );
+        return noAccentLower === wNorm || noAccentLower === rawWName || (lower.startsWith('phường ') && rawWName.includes(cleanQuery));
       });
 
       if (targetWard) {
@@ -4081,7 +4445,7 @@ class GoogleMapsApp {
 
         const safeTitle = (top.title || query).replace(/'/g, "\\'");
         this.searchResultMarker = L.marker([top.lat, top.lng], { icon }).addTo(window.mapEngine.map);
-        
+
         const placeData = top.spotData || {
           name: top.title,
           address: top.subtitle || top.fullAddress || `${top.lat.toFixed(5)}, ${top.lng.toFixed(5)}`,
@@ -4186,7 +4550,7 @@ class GoogleMapsApp {
               }
             }
           }
-        } catch {}
+        } catch { }
 
         // 2. Nội suy Spatio-Temporal cho chế độ Giả lập hoặc dự phòng Client khi Offline
         const decayFactor = Math.max(0.35, 1 - offset * 0.22);
@@ -4227,6 +4591,19 @@ class GoogleMapsApp {
 
         this.predictionOverlay = { floodPoints: aiFloods, trafficIncidents: aiTraffics };
         this.renderAllData();
+        const effAq = this._getEffectiveDisplayedAqi(this.latestCityAirQuality);
+        this._renderAqiBadge(this.latestCityAirQuality);
+        if (window.mapEngine && typeof window.mapEngine.renderAqiOverlay === 'function' && Array.isArray(this.latestWeatherStations)) {
+          const forecastStations = this.latestWeatherStations.map(st => {
+            const fAqi = Array.isArray(st.forecastAqi) ? st.forecastAqi[offset - 1] : null;
+            if (Number.isFinite(Number(fAqi))) {
+              const cat = window.weatherService?.classifyAqi?.(fAqi) || {};
+              return { ...st, aqi: Math.round(fAqi), aqiColor: cat.color || st.aqiColor, aqiLabel: cat.label || st.aqiLabel };
+            }
+            return st;
+          });
+          window.mapEngine.renderAqiOverlay(forecastStations, effAq);
+        }
 
         if (aiFloods.length > 0) {
           this.showToast(`Dự báo +${offset}h tới: Ghi nhận ${aiFloods.length} điểm ngập còn tồn đọng. Đã cập nhật bản đồ & lộ trình!`, 'warning', 3800);
@@ -4239,6 +4616,10 @@ class GoogleMapsApp {
     } else {
       this.predictionOverlay = { floodPoints: [], trafficIncidents: [] };
       this.renderAllData();
+      this._renderAqiBadge(this.latestCityAirQuality);
+      if (window.mapEngine && typeof window.mapEngine.renderAqiOverlay === 'function' && Array.isArray(this.latestWeatherStations)) {
+        window.mapEngine.renderAqiOverlay(this.latestWeatherStations, this.latestCityAirQuality);
+      }
       this.showToast('Đã khôi phục dữ liệu thời gian thực hiện tại', 'info', 2500);
     }
   }
@@ -4250,7 +4631,7 @@ class GoogleMapsApp {
     }
     const resultsContainer = document.getElementById('gm-route-results');
     const summaryContainer = document.getElementById('gm-route-summary');
-    
+
     // Hiển thị loading
     if (resultsContainer) {
       const levelConfig = window.routingService.avoidanceLevels[this.currentAvoidLevel];
@@ -4361,7 +4742,10 @@ class GoogleMapsApp {
         vehicleType: this.currentVehicle,
         avoidLevel: this.currentAvoidLevel,
         avoidRoads: this.currentAvoidRoads || [],
-        timeOffsetHours: this.currentPredictionOffset || 0
+        timeOffsetHours: this.currentPredictionOffset || 0,
+        airQuality: this._getEffectiveDisplayedAqi(this.latestCityAirQuality),
+        weatherStations: this.latestWeatherStations || [],
+        airHazards: (this.liveData.airHazards || []).filter(h => !h.city || h.city === this.currentCity)
       });
 
       this.lastRouteResult = result;
@@ -4450,7 +4834,7 @@ class GoogleMapsApp {
     }
     const vnMinute = vnNow.getMinutes();
     const vnDay = vnNow.getDay(); // 0 = CN, 6 = T7
-    const timeStr = `${String(vnHour).padStart(2,'0')}:${String(vnMinute).padStart(2,'0')}`;
+    const timeStr = `${String(vnHour).padStart(2, '0')}:${String(vnMinute).padStart(2, '0')}`;
     const dayNames = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
     const dayName = dayNames[vnDay];
 
@@ -4562,9 +4946,30 @@ class GoogleMapsApp {
       details.push({ text: `Nhiệt độ cao (${avgTemp}°C). Nếu đi xa hãy nghỉ giữa đường, uống nước đủ. ${vehicle === 'car' ? 'Kiểm tra nước làm mát ô tô.' : ''}` });
     }
 
+    // 2b. Chất lượng không khí (US AQI + Nghịch nhiệt sáng sớm/đêm)
+    const aqEff = this._getEffectiveDisplayedAqi(this.latestCityAirQuality);
+    const aqCat = aqEff?.category || window.weatherService?.classifyAqi?.(aqEff?.aqi || 68);
+    if (aqEff && Number.isFinite(Number(aqEff.aqi))) {
+      const aqiVal = Math.round(aqEff.aqi);
+      if (aqCat?.isPolluted || aqiVal >= 151) {
+        const invHint = (isEarlyMorning || isLateNight)
+          ? ' (Lưu ý hiện tượng nghịch nhiệt sáng sớm/đêm giữ bụi mịn sát mặt đất).'
+          : '.';
+        details.push({
+          text: isTwoWheeler
+            ? `Không khí mức ${aqCat?.label || 'Xấu'} (US AQI ${aqiVal}, PM2.5 ${aqEff.pm25 || '--'} µg/m³)${invHint} Đeo khẩu trang N95/KF94 và ưu tiên Trục chính êm ái ít dừng đèn đỏ.`
+            : `Không khí mức ${aqCat?.label || 'Xấu'} (US AQI ${aqiVal})${invHint} Nên bật lấy gió trong (Recirculate) trong khoang xe.`
+        });
+      } else if (aqiVal >= 101) {
+        details.push({
+          text: `Không khí ở mức Kém (US AQI ${aqiVal}). Nhóm nhạy cảm nên đeo khẩu trang lọc bụi mịn.`
+        });
+      }
+    }
+
     // 3. Ngập trên tuyến
     if (hasDeepFlood) {
-      const worstFlood = routeFloods.sort((a,b) => b.depth_cm - a.depth_cm)[0];
+      const worstFlood = routeFloods.sort((a, b) => b.depth_cm - a.depth_cm)[0];
       details.push({ text: `Ngập sâu ${worstFlood.depth_cm}cm tại ${worstFlood.name}. ${vehicle === 'motorbike' ? 'Xe máy KHÔNG THỂ QUA — hệ thống đã tự động bẻ hướng sang đường cao ráo!' : 'Ô tô gầm thấp nguy cơ thủy kích, chọn Tuyến An toàn!'}` });
     } else if (hasRouteFlood) {
       details.push({ text: `Có điểm ngập nhẹ trên tuyến nhưng vẫn đi được. Giảm tốc khi qua vùng nước đọng.` });
@@ -4572,7 +4977,7 @@ class GoogleMapsApp {
 
     // 4. Kẹt xe trên tuyến
     if (hasRouteJam) {
-      const worstJam = routeTraffics.filter(t => t.isJam).sort((a,b) => (b.delaySeconds||0) - (a.delaySeconds||0))[0];
+      const worstJam = routeTraffics.filter(t => t.isJam).sort((a, b) => (b.delaySeconds || 0) - (a.delaySeconds || 0))[0];
       const delayMin = worstJam ? Math.round((worstJam.delaySeconds || 300) / 60) : 5;
       details.push({ text: `Ùn tắc trên tuyến (trễ ~${delayMin} phút). ${vehicle === 'motorbike' ? 'Xe máy có thể luồn lách, ảnh hưởng nhẹ.' : 'Ô tô nên chuyển sang tuyến ít tắc hơn.'}` });
     }
@@ -4613,6 +5018,7 @@ class GoogleMapsApp {
       { text: `${timeStr} ${dayName}` },
       { text: vehicleName },
       { text: maxRain >= 1 ? `Mưa ${maxRain}mm` : `${avgTemp}°C Khô ráo` },
+      ...(aqEff && Number.isFinite(Number(aqEff.aqi)) ? [{ text: `AQI ${Math.round(aqEff.aqi)} (${aqCat?.shortLabel || ''})` }] : []),
       { text: `${cityFloods.length} rốn ngập` },
       { text: `${cityJams.length} điểm tắc` }
     ];
@@ -4622,11 +5028,26 @@ class GoogleMapsApp {
     const destLng = destLoc ? Number(destLoc.lng) : (this.citiesConfig[this.currentCity]?.lng || 105.8542);
     const safeDestName = ((destLoc && destLoc.title) || document.getElementById('gm-route-dest')?.value || 'Điểm đến').replace(/'/g, "\\'");
 
+    let bestCleanHourOffset = 0;
+    let bestCleanHourAqi = aqEff ? Math.round(aqEff.aqi) : 0;
+    if (aqEff && Array.isArray(aqEff.forecastAqi) && aqEff.aqi >= 120) {
+      aqEff.forecastAqi.forEach((fVal, idx) => {
+        if (Number.isFinite(Number(fVal)) && fVal <= aqEff.aqi - 15 && fVal < bestCleanHourAqi) {
+          bestCleanHourAqi = Math.round(fVal);
+          bestCleanHourOffset = idx + 1;
+        }
+      });
+    }
+
     const goldenHourBtn = ((hasRouteFlood || hasRouteJam || cityFloods.length > 0) && this.currentPredictionOffset === 0)
       ? `<button type="button" class="gm-poi-sub-btn" style="background:#fffbeb; border-color:#fcd34d; color:#92400e;" onclick="const s=document.getElementById('traffic-prediction-slider'); if(s){s.value=1; s.dispatchEvent(new Event('input')); s.dispatchEvent(new Event('change'));}">
            Thử lùi giờ khởi hành (+1h nước rút)
          </button>`
-      : '';
+      : ((bestCleanHourOffset > 0 && this.currentPredictionOffset === 0)
+        ? `<button type="button" class="gm-poi-sub-btn" style="background:#ecfdf5; border-color:#6ee7b7; color:#065f46;" onclick="const s=document.getElementById('traffic-prediction-slider'); if(s){s.value=${bestCleanHourOffset}; s.dispatchEvent(new Event('input')); s.dispatchEvent(new Event('change'));}">
+             Giờ vàng sạch khí (+${bestCleanHourOffset}h: AQI ${Math.round(aqEff.aqi)} → ${bestCleanHourAqi})
+           </button>`
+        : '');
 
     box.innerHTML = `
       <div class="gm-suggestion-header">
@@ -4760,7 +5181,7 @@ class GoogleMapsApp {
   // Vẽ đa tuyến đường lên bản đồ (với màu sắc & highlight theo từng chế độ)
   displayMultiRoutes(result) {
     const mapEng = window.mapEngine;
-    
+
     // Xóa sạch các layer route cũ
     this.clearRouteLayers();
 
@@ -4774,9 +5195,9 @@ class GoogleMapsApp {
     // Vẽ các tuyến phụ trước (nằm phía dưới)
     routes.forEach((route, index) => {
       if (route === recommended) return;
-      
+
       const lineColor = route.color || '#70757a';
-      
+
       const line = L.polyline(route.polyline, {
         color: lineColor,
         weight: 5,
@@ -4844,10 +5265,10 @@ class GoogleMapsApp {
     const φ2 = lat2 * Math.PI / 180;
     const Δφ = (lat2 - lat1) * Math.PI / 180;
     const Δλ = (lon2 - lon1) * Math.PI / 180;
-    const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
-              Math.cos(φ1) * Math.cos(φ2) *
-              Math.sin(Δλ/2) * Math.sin(Δλ/2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) +
+      Math.cos(φ1) * Math.cos(φ2) *
+      Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
   }
 
@@ -4903,7 +5324,7 @@ class GoogleMapsApp {
     const { routes, vehicleSpecs, blockedRoutes } = result;
     const recommended = routes.find(r => r.isRecommended) || routes[0];
     const fastestRoute = routes.find(r => r.avoidLevel === 3) || routes[0];
-    
+
     let badgeClass = 'badge-safe';
     if (recommended.avoidLevel === 2) badgeClass = 'badge-warning';
     if (recommended.avoidLevel === 3) badgeClass = 'badge-safe';
@@ -4958,7 +5379,7 @@ class GoogleMapsApp {
                     <div class="ev-station-name">${st.name}</div>
                     <div class="ev-station-meta">
                       <span class="ev-meta-power">${st.maxPowerKw ? st.maxPowerKw + 'kW' : 'Đổi pin'}</span>
-                      <span class="ev-meta-dist">Cách tuyến ~${st.routeDistMeters < 1000 ? st.routeDistMeters + 'm' : (st.routeDistMeters/1000).toFixed(1) + 'km'}</span>
+                      <span class="ev-meta-dist">Cách tuyến ~${st.routeDistMeters < 1000 ? st.routeDistMeters + 'm' : (st.routeDistMeters / 1000).toFixed(1) + 'km'}</span>
                       <span class="ev-meta-op">${st.operator || 'VinFast'}</span>
                     </div>
                   </div>
@@ -5029,12 +5450,12 @@ class GoogleMapsApp {
       if (route.warnings && route.warnings.length > 0) {
         const warningItems = route.warnings.slice(0, 3).map(w => {
           const dotClass = w.hazardType === 'flood' ? 'dot-flood' : 'dot-traffic';
-          const label = w.hazardType === 'flood' 
+          const label = w.hazardType === 'flood'
             ? `Nước nông ${w.depth_cm}cm - ${w.name} (Đi an toàn)`
             : `${w.description || w.categoryName || 'Ùn tắc'}`;
           return `<div class="gm-warning-item"><span class="warn-dot ${dotClass}"></span> ${label}</div>`;
         }).join('');
-        
+
         const moreCount = route.warnings.length - 3;
         warningsHtml = `
           <div class="gm-route-warnings">
@@ -5169,6 +5590,12 @@ class GoogleMapsApp {
           </div>
 
           <div class="gm-route-tag ${route.tagClass}" style="margin-top: 6px;">${route.tagText}</div>
+          ${(route.airExposure && (route.airExposure.isHighExposure || route.airExposure.aqi >= 101)) ? `
+            <div class="gm-route-air-banner ${route.airExposure.isHighExposure ? 'air-severe' : ''}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M15.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              <span>AQI tuyến ~<strong>${route.airExposure.aqi}</strong>: ${route.airExposure.advice}</span>
+            </div>
+          ` : ''}
           ${this.renderTripEconomicsHtml(route, routes, blockedRoutes)}
           ${warningsHtml}
 
@@ -5422,6 +5849,7 @@ class GoogleMapsApp {
     params.set('avoid', String(this.currentAvoidLevel || 1));
     params.set('offset', String(this.currentPredictionOffset || 0));
     params.set('sim', this.isSimulationMode ? '1' : '0');
+    if (this.isAqiSimulationMode) params.set('aqiSim', '1');
     params.set('rIdx', String(routeIndex || 0));
 
     const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
@@ -5429,7 +5857,9 @@ class GoogleMapsApp {
 
     const route = this.lastRouteResult?.routes?.[routeIndex];
     const safetyScore = route ? (route.rpi ?? route.safetyScore ?? 95) : 95;
-    const shareSummary = `[MoveSafe VN] Lộ trình an toàn (${safetyScore}/100): ${originInput.value} → ${destInput.value}. Xem bản đồ né ngập & kẹt xe: ${shareUrl}`;
+    const aqShare = this._getEffectiveDisplayedAqi(this.latestCityAirQuality);
+    const aqNote = (aqShare && aqShare.aqi >= 101) ? ` | AQI ${Math.round(aqShare.aqi)} (${aqShare.category?.label || ''})` : '';
+    const shareSummary = `[MoveSafe VN] Lộ trình an toàn (${safetyScore}/100${aqNote}): ${originInput.value} → ${destInput.value}. Xem bản đồ né ngập & kẹt xe: ${shareUrl}`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareUrl).then(() => {
@@ -5462,6 +5892,9 @@ class GoogleMapsApp {
 
       if (params.get('sim') === '1') {
         this.setSimulationMode(true, false);
+      }
+      if (params.get('aqiSim') === '1') {
+        this.setAqiSimulationMode(true, false);
       }
 
       const veh = params.get('veh');
@@ -5554,7 +5987,15 @@ class GoogleMapsApp {
 
     const estMin = route.durationMin ?? route.estimatedMinutes ?? 15;
     const safeScore = route.rpi ?? route.safetyScore ?? 95;
-    const voiceScript = `Bắt đầu dẫn đường lộ trình ${route.label} từ ${originName} đến ${destName}. Tổng quãng đường ${route.distanceKm} ki lô mét, thời gian dự kiến ${estMin} phút, chỉ số an toàn ${safeScore} trên 100. ${floodNotice} Hướng dẫn chặng đầu: ${firstSteps}. Bạn có thể bấm vào từng chặng bên dưới để nghe đọc chi tiết.`;
+    const aqVoice = this._getEffectiveDisplayedAqi(this.latestCityAirQuality);
+    const isAirBad = Boolean(route.airExposure?.isHighExposure || aqVoice?.category?.isPolluted);
+    const isTwoWheelerVoice = ['motorbike', 'scooter', 'ebike'].includes(this.currentVehicle);
+    const airVoiceNote = isAirBad
+      ? (isTwoWheelerVoice
+        ? ` Lưu ý chất lượng không khí đang ở mức xấu, AQI khoảng ${route.airExposure?.aqi || aqVoice?.aqi || 160}, bạn nhớ đeo khẩu trang lọc bụi mịn.`
+        : ` Lưu ý không khí bên ngoài đang ô nhiễm bụi mịn, bạn nên bật chế độ lấy gió trong xe.`)
+      : '';
+    const voiceScript = `Bắt đầu dẫn đường lộ trình ${route.label} từ ${originName} đến ${destName}. Tổng quãng đường ${route.distanceKm} ki lô mét, thời gian dự kiến ${estMin} phút, chỉ số an toàn ${safeScore} trên 100. ${floodNotice}${airVoiceNote} Hướng dẫn chặng đầu: ${firstSteps}. Bạn có thể bấm vào từng chặng bên dưới để nghe đọc chi tiết.`;
 
     this.showToast(`Đang phát giọng nói dẫn đường: ${route.label} (${route.distanceKm} km)`, 'info', 4000);
 
@@ -5727,8 +6168,8 @@ class GoogleMapsApp {
     const dLat = (lat2 - lat1) * Math.PI / 180;
     const dLng = (lng2 - lng1) * Math.PI / 180;
     const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-              Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLng / 2) * Math.sin(dLng / 2);
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
@@ -5898,12 +6339,12 @@ class GoogleMapsApp {
     // Định mức chi phí cơ bản (VNĐ/km) + hệ số đốt nhiên liệu khi dừng chờ kẹt xe (VNĐ/phút trễ)
     const rates = {
       motorbike: { perKm: 480, perDelayMin: 110, label: 'xăng', evAltPerKm: 95, evAltLabel: 'Xe máy điện' },
-      scooter:   { perKm: 520, perDelayMin: 120, label: 'xăng', evAltPerKm: 95, evAltLabel: 'Xe máy điện' },
-      ebike:     { perKm: 95,  perDelayMin: 18,  label: 'điện', gasAltPerKm: 480, gasAltLabel: 'Xe máy xăng' },
-      car:       { perKm: 1950, perDelayMin: 420, label: 'xăng', evAltPerKm: 560, evAltLabel: 'Ô tô điện' },
-      sedan:     { perKm: 1850, perDelayMin: 390, label: 'xăng', evAltPerKm: 560, evAltLabel: 'Ô tô điện' },
-      suv:       { perKm: 2350, perDelayMin: 490, label: 'xăng', evAltPerKm: 560, evAltLabel: 'Ô tô điện' },
-      ecar:      { perKm: 560,  perDelayMin: 85,  label: 'điện', gasAltPerKm: 1950, gasAltLabel: 'Ô tô xăng' }
+      scooter: { perKm: 520, perDelayMin: 120, label: 'xăng', evAltPerKm: 95, evAltLabel: 'Xe máy điện' },
+      ebike: { perKm: 95, perDelayMin: 18, label: 'điện', gasAltPerKm: 480, gasAltLabel: 'Xe máy xăng' },
+      car: { perKm: 1950, perDelayMin: 420, label: 'xăng', evAltPerKm: 560, evAltLabel: 'Ô tô điện' },
+      sedan: { perKm: 1850, perDelayMin: 390, label: 'xăng', evAltPerKm: 560, evAltLabel: 'Ô tô điện' },
+      suv: { perKm: 2350, perDelayMin: 490, label: 'xăng', evAltPerKm: 560, evAltLabel: 'Ô tô điện' },
+      ecar: { perKm: 560, perDelayMin: 85, label: 'điện', gasAltPerKm: 1950, gasAltLabel: 'Ô tô xăng' }
     };
     const cfg = rates[veh] || rates.motorbike;
     const ecoScore = typeof route.ecoScore === 'number' ? route.ecoScore : 82;
@@ -5913,15 +6354,26 @@ class GoogleMapsApp {
     const fmt = (n) => n.toLocaleString('vi-VN') + 'đ';
 
     let compareBadge = '';
+    const curAq = this._getEffectiveDisplayedAqi(this.latestCityAirQuality);
+    const isDirtyAir = Boolean(curAq?.category?.isPolluted || (Number(curAq?.aqi) >= 151));
+    const co2Grams = typeof route.co2Grams === 'number'
+      ? route.co2Grams
+      : (['ebike', 'ecar'].includes(veh) ? 0 : Math.round(distKm * (['car', 'sedan', 'suv'].includes(veh) ? 165 : 64) + delayMin * 8));
+
     if (cfg.evAltPerKm) {
       const evCost = Math.max(100, Math.round((distKm * cfg.evAltPerKm * ecoFactor + delayMin * 25 + floodDragVnd * 0.3) / 100) * 100);
       const savePct = Math.round((1 - evCost / totalCost) * 100);
-      compareBadge = `<span class="gm-econ-ev-compare" title="So sánh chi phí chuyển đổi xanh">Đi ${cfg.evAltLabel}: ~${fmt(evCost)} (Tiết kiệm ${savePct}%)</span>`;
+      const airBonusText = isDirtyAir && co2Grams > 0 ? ` • Giảm ~${co2Grams}g khí thải ngày bụi mịn` : '';
+      compareBadge = `<span class="gm-econ-ev-compare" title="So sánh chi phí và phát thải khi chuyển sang xe điện">Đi ${cfg.evAltLabel}: ~${fmt(evCost)} (Tiết kiệm ${savePct}%${airBonusText})</span>`;
     } else if (cfg.gasAltPerKm) {
       const gasCost = Math.round((distKm * cfg.gasAltPerKm * ecoFactor + delayMin * 150 + floodDragVnd) / 100) * 100;
       const savedVnd = Math.max(100, gasCost - totalCost);
-      compareBadge = `<span class="gm-econ-ev-compare">Rẻ hơn ${cfg.gasAltLabel} ~${fmt(savedVnd)}</span>`;
+      compareBadge = `<span class="gm-econ-ev-compare">Rẻ hơn ${cfg.gasAltLabel} ~${fmt(savedVnd)} • 0g khí thải trực tiếp</span>`;
     }
+
+    const co2Badge = co2Grams > 0
+      ? `<span class="gm-econ-co2-badge" title="Lượng CO₂ ước tính theo quãng đường & thời gian chờ kẹt xe">~${co2Grams}g CO₂</span>`
+      : `<span class="gm-econ-co2-badge" style="color:#065f46; background:#ecfdf5;">0g khí thải</span>`;
 
     // Kiểm tra xem lộ trình này có giúp né ngập / bảo vệ ví khỏi thủy kích hay không
     const activeFloods = this.getCurrentFloods().filter(f => f.depth_cm > 0 && f.danger_level !== 'safe');
@@ -5945,6 +6397,7 @@ class GoogleMapsApp {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
             Chi phí nhiên liệu: ~${fmt(totalCost)} ${cfg.label}${delayMin > 0 ? ` (Gồm hao phí kẹt xe +${delayMin}p)` : ''}
           </span>
+          ${co2Badge}
           ${compareBadge}
         </div>
         ${shieldHtml}
@@ -6415,12 +6868,21 @@ class GoogleMapsApp {
       }
     }
     const distM = Math.round(nearestDistKm * 1000);
+    const nearestWardSt = (this.latestWeatherStations || []).reduce((best, st) => {
+      if (!Number.isFinite(st?.lat) || !Number.isFinite(st?.aqi)) return best;
+      const d = this._calcDistanceKm(lat, lng, st.lat, st.lng);
+      return (!best || d < best.distKm) ? { ...st, distKm: d } : best;
+    }, null);
+    const localAq = nearestWardSt || this.latestCityAirQuality;
+    const airSnippet = localAq && Number.isFinite(Number(localAq.aqi))
+      ? ` Không khí khu vực: US AQI ${Math.round(localAq.aqi)} (${localAq.aqiLabel || localAq.category?.label || ''}, PM2.5 ${localAq.pm25 || '--'} µg/m³).`
+      : '';
     if (distM < 400) {
-      if (floodHead) floodHead.textContent = 'Cảnh báo thủy văn: Gần rốn ngập trũng sâu';
-      if (floodDesc) floodDesc.textContent = `Cách rốn ngập ${nearestPoolName} chỉ ${distM}m. Khi có mưa lớn >50mm, cần chú ý đường vào và đỗ xe cao ráo.`;
+      if (floodHead) floodHead.textContent = 'Cảnh báo thủy văn & không khí MoveSafe';
+      if (floodDesc) floodDesc.textContent = `Cách rốn ngập ${nearestPoolName} chỉ ${distM}m. Khi có mưa lớn >50mm, cần chú ý đường vào và đỗ xe cao ráo.${airSnippet}`;
     } else {
-      if (floodHead) floodHead.textContent = 'Đánh giá thủy văn MoveSafe: An toàn, khô ráo';
-      if (floodDesc) floodDesc.textContent = `Cách rốn ngập gần nhất ${(distM / 1000).toFixed(1)} km (${nearestPoolName || 'Khu vực an toàn'}). Tuyến đường cao ráo, xe cộ lưu thông thuận tiện.`;
+      if (floodHead) floodHead.textContent = 'Đánh giá thủy văn & không khí MoveSafe';
+      if (floodDesc) floodDesc.textContent = `Cách rốn ngập gần nhất ${(distM / 1000).toFixed(1)} km (${nearestPoolName || 'Khu vực an toàn'}). Tuyến đường cao ráo, lưu thông thuận tiện.${airSnippet}`;
     }
 
     // Gán sự kiện nút tròn hành động
@@ -6540,17 +7002,27 @@ class GoogleMapsApp {
     `;
     modal.classList.add('open');
 
-    // 1. Lấy độ cao địa hình vệ tinh thực tế (Open-Meteo Elevation API - Miễn phí 100%)
+    // 1. Lấy song song độ cao địa hình vệ tinh (DEM) & chất lượng không khí 3 ngày gần nhất (Open-Meteo)
     let elevationM = targetCity === 'hcm' ? 4.5 : (targetCity === 'danang' ? 7.5 : 9.5);
+    let propAqData = this.latestCityAirQuality || { aqi: 72, pm25: 22, avg3dAqi: 72, avg3dPm25: 22 };
     try {
-      const elRes = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${targetLat}&longitude=${targetLng}`);
-      if (elRes.ok) {
-        const elData = await elRes.json();
+      const aqPromise = (window.weatherService && typeof window.weatherService.getAirQuality === 'function')
+        ? window.weatherService.getAirQuality(targetLat, targetLng, targetCity)
+        : Promise.resolve(propAqData);
+      const [elSettled, aqSettled] = await Promise.allSettled([
+        this._fetchWithTimeout(`https://api.open-meteo.com/v1/elevation?latitude=${targetLat}&longitude=${targetLng}`, {}, 4500),
+        aqPromise
+      ]);
+      if (elSettled.status === 'fulfilled' && elSettled.value.ok) {
+        const elData = await elSettled.value.json();
         if (Array.isArray(elData.elevation) && typeof elData.elevation[0] === 'number') {
           elevationM = elData.elevation[0];
         }
       }
-    } catch {}
+      if (aqSettled.status === 'fulfilled' && aqSettled.value) {
+        propAqData = aqSettled.value;
+      }
+    } catch { }
 
     // 2. Quét toàn diện các rốn ngập lịch sử (SIMULATION_FLOOD_POOLS) & cảm biến đo đạc (liveData.floodPoints)
     const histPoolTarget = (typeof SIMULATION_FLOOD_POOLS !== 'undefined' && SIMULATION_FLOOD_POOLS[targetCity]) || [];
@@ -6577,11 +7049,11 @@ class GoogleMapsApp {
     let floodScore = 40;
     const minDistM = nearestFlood ? Math.round(nearestFlood.distKm * 1000) : 3000;
     const isElevated = (targetCity === 'hanoi' && elevationM >= 14) ||
-                       (targetCity === 'hcm' && elevationM >= 6) ||
-                       (targetCity === 'danang' && elevationM >= 12);
+      (targetCity === 'hcm' && elevationM >= 6) ||
+      (targetCity === 'danang' && elevationM >= 12);
     const isVeryLow = (targetCity === 'hanoi' && elevationM < 9.5) ||
-                      (targetCity === 'hcm' && elevationM < 3.5) ||
-                      (targetCity === 'danang' && elevationM < 5.0);
+      (targetCity === 'hcm' && elevationM < 3.5) ||
+      (targetCity === 'danang' && elevationM < 5.0);
 
     if (minDistM < 350) {
       // Vùng tâm lòng chảo rốn ngập nguy cơ ngập sâu trực diện
@@ -6619,8 +7091,10 @@ class GoogleMapsApp {
     }
 
     floodScore = Math.max(5, Math.min(40, floodScore));
+    // Tái cân bằng Trụ cột 1 về thang tối đa 35đ (Tổng 5 trụ cột = 100đ)
+    const floodScore35 = Math.max(4, Math.min(35, Math.round((floodScore / 40) * 35)));
 
-    // 3. Điểm nghẽn Giao thông & Công trường trong bán kính 1.2km (Tối đa 25 điểm)
+    // 3. Điểm nghẽn Giao thông & Công trường trong bán kính 1.2km (Tái cân bằng tối đa 20đ)
     const cityTraffics = (this.liveData.trafficIncidents || []).filter(t => !t.city || t.city === targetCity || t.city === this.currentCity);
     let jamsNear = 0;
     let worksNear = 0;
@@ -6632,21 +7106,35 @@ class GoogleMapsApp {
         else if (t.type === 'roadwork' || t.type === 'road_closure') worksNear++;
       }
     }
-    const mobilityScore = Math.max(8, Math.min(25, 25 - jamsNear * 4 - worksNear * 3));
+    const mobilityScore25 = Math.max(8, Math.min(25, 25 - jamsNear * 4 - worksNear * 3));
+    const mobilityScore = Math.max(6, Math.min(20, Math.round((mobilityScore25 / 25) * 20)));
 
-    // 4. Mật độ Trạm sạc EV & Điểm Trú mưa Cao ráo trong bán kính 1.5km (Tối đa 20 điểm)
+    // 4. Mật độ Trạm sạc EV & Điểm Trú mưa Cao ráo trong bán kính 1.5km (Tái cân bằng tối đa 15đ)
     const allEV = (window.mapEngine && window.mapEngine._evStationsData) || window.MOVE_SAFE_EV_STATIONS || [];
     const evNearCount = allEV.filter(s => (!s.city || s.city === targetCity || s.city === this.currentCity) && this._calcDistanceKm(targetLat, targetLng, s.lat, s.lng) <= 1.5).length;
     const sheltersNear = this.getSafeSheltersByCity(targetCity).filter(s => this._calcDistanceKm(targetLat, targetLng, s.lat, s.lng) <= 2.5);
-    const infraScore = Math.min(20, 10 + Math.min(6, evNearCount * 2) + Math.min(4, sheltersNear.length * 2));
+    const infraScore20 = Math.min(20, 10 + Math.min(6, evNearCount * 2) + Math.min(4, sheltersNear.length * 2));
+    const infraScore = Math.max(7, Math.min(15, Math.round((infraScore20 / 20) * 15)));
 
-    // 5. Mật độ Tiện ích Đời sống (Ẩm thực/TTTM) & Tiếp cận Đường lớn trong 1.8km (Tối đa 15 điểm)
+    // 5. Mật độ Tiện ích Đời sống (Ẩm thực/TTTM) & Tiếp cận Đường lớn trong 1.8km (Tối đa 15đ)
     const foodNearCount = this.getAllFoodSpots().filter(sp => {
       return (!sp.city || sp.city === targetCity || sp.city === this.currentCity) && this._calcDistanceKm(targetLat, targetLng, sp.lat, sp.lng) <= 1.8;
     }).length;
     const lifestyleScore = Math.min(15, 8 + Math.min(7, foodNearCount));
 
-    let totalScore = Math.round(floodScore + mobilityScore + infraScore + lifestyleScore);
+    // 6. Trụ cột 5 (MỚI): Chất lượng Không khí dài hạn (TB 3 ngày gần nhất + mật độ kẹt xe lân cận) - Tối đa 15đ
+    const stableAqi = Math.round(Number(propAqData?.avg3dAqi || propAqData?.aqi || 72));
+    const stablePm25 = Number((propAqData?.avg3dPm25 || propAqData?.pm25 || 22).toFixed(1));
+    let airScore = 15;
+    if (stableAqi > 175) airScore = 3;
+    else if (stableAqi > 140) airScore = 5;
+    else if (stableAqi > 110) airScore = 8;
+    else if (stableAqi > 80) airScore = 11;
+    else if (stableAqi > 50) airScore = 13;
+    airScore = Math.max(2, Math.min(15, airScore - Math.min(3, jamsNear)));
+    const airCatProp = (window.weatherService?.classifyAqi?.(stableAqi)) || { label: 'Trung bình', color: '#eab308' };
+
+    let totalScore = Math.round(floodScore35 + mobilityScore + infraScore + lifestyleScore + airScore);
 
     // KHỐNG CHẾ TRẦN ĐIỂM NGẬP (Hard Ceilings):
     // Khu vực nằm trong lòng chảo rốn ngập lịch sử không thể được xếp Hạng A hoặc B cao
@@ -6731,10 +7219,13 @@ class GoogleMapsApp {
       elevationM,
       minDistM,
       nearestFloodName: nearestFlood ? nearestFlood.name : 'Không có',
-      floodScore,
+      floodScore: floodScore35,
       mobilityScore,
       infraScore,
       lifestyleScore,
+      airScore,
+      stableAqi,
+      stablePm25,
       evNearCount,
       sheltersNearCount: sheltersNear.length,
       foodNearCount
@@ -6743,7 +7234,7 @@ class GoogleMapsApp {
     if (typeof window !== 'undefined' && window.moveSafeLogger) {
       window.moveSafeLogger.log({
         category: 'property',
-        title: `Chấm điểm An cư & Cốt nền DEM: ${targetName}`,
+        title: `Chấm điểm An cư 5 Trụ cột & Không khí: ${targetName}`,
         source: 'js/app.js :: evaluatePropertyScore()',
         durationMs: 45,
         status: totalScore >= 75 ? 'success' : 'warning',
@@ -6753,26 +7244,28 @@ class GoogleMapsApp {
           lng: targetLng,
           city: targetCity,
           satelliteElevationM: elevationM,
+          avg3dAqi: stableAqi,
+          avg3dPm25: stablePm25,
           totalFloodSpotsScanned: allFloodSpots.length,
           nearestFloodSpot: nearestFlood ? { name: nearestFlood.name, distM: minDistM } : null
         },
         steps: [
           {
-            stepName: 'Trụ cột 1: Chống ngập & Cốt nền DEM vệ tinh (Tối đa 40đ)',
+            stepName: 'Trụ cột 1: Chống ngập & Cốt nền DEM vệ tinh (Tối đa 35đ)',
             formulaOrRule: `minDistM=${minDistM}m, elevation=+${elevationM}m (isElevated=${isElevated}, isVeryLow=${isVeryLow})`,
-            detail: `Đạt ${floodScore}/40 điểm (có ${floodWithin800m} điểm ngập trong 850m).`,
-            metrics: { floodScore, minDistM, elevationM, floodWithin800m }
+            detail: `Đạt ${floodScore35}/35 điểm (có ${floodWithin800m} điểm ngập trong 850m).`,
+            metrics: { floodScore: floodScore35, minDistM, elevationM, floodWithin800m }
           },
           {
-            stepName: 'Trụ cột 2: Giao thông & Công trường 1.2km (Tối đa 25đ)',
-            formulaOrRule: 'clamp(25 - jamsNear*4 - worksNear*3, 8, 25)',
-            detail: `Ghi nhận ${jamsNear} điểm kẹt xe, ${worksNear} công trường -> ${mobilityScore}/25 điểm.`,
+            stepName: 'Trụ cột 2: Giao thông & Công trường 1.2km (Tối đa 20đ)',
+            formulaOrRule: 'scaled from 25 - jamsNear*4 - worksNear*3',
+            detail: `Ghi nhận ${jamsNear} điểm kẹt xe, ${worksNear} công trường -> ${mobilityScore}/20 điểm.`,
             metrics: { mobilityScore, jamsNear, worksNear }
           },
           {
-            stepName: 'Trụ cột 3: Hạ tầng EV 1.5km & Điểm trú mưa 2.5km (Tối đa 20đ)',
-            formulaOrRule: 'min(20, 10 + min(6, ev*2) + min(4, shelters*2))',
-            detail: `Có ${evNearCount} trạm sạc EV và ${sheltersNear.length} điểm gửi xe cao ráo -> ${infraScore}/20 điểm.`,
+            stepName: 'Trụ cột 3: Hạ tầng EV 1.5km & Điểm trú mưa 2.5km (Tối đa 15đ)',
+            formulaOrRule: 'scaled EV + high-ground shelters',
+            detail: `Có ${evNearCount} trạm sạc EV và ${sheltersNear.length} điểm gửi xe cao ráo -> ${infraScore}/15 điểm.`,
             metrics: { infraScore, evNearCount, sheltersNear: sheltersNear.length }
           },
           {
@@ -6782,7 +7275,13 @@ class GoogleMapsApp {
             metrics: { lifestyleScore, foodNearCount }
           },
           {
-            stepName: 'Bước 5: Áp dụng Trần điểm cứng (Hard Ceilings)',
+            stepName: 'Trụ cột 5: Chất lượng Không khí TB 3 ngày & Thoáng khí (Tối đa 15đ)',
+            formulaOrRule: 'tier(avg3dAqi) - min(3, jamsNear)',
+            detail: `US AQI TB 3 ngày ~${stableAqi} (PM2.5 ${stablePm25} µg/m³) -> ${airScore}/15 điểm.`,
+            metrics: { airScore, stableAqi, stablePm25 }
+          },
+          {
+            stepName: 'Bước 6: Áp dụng Trần điểm cứng (Hard Ceilings)',
             formulaOrRule: '<350m: max 54 | <600m & !elevated: max 63 | <1000m & veryLow: max 72',
             detail: `Tổng hợp cuối cùng: ${totalScore}/100 (Hạng ${grade}).`
           }
@@ -6791,7 +7290,7 @@ class GoogleMapsApp {
       });
     }
 
-    this._lastPropertyReportText = `[PHIẾU KHẢO SÁT AN CƯ & MẶT BẰNG - MOVESAFE VN]\n- Địa điểm: ${targetName} (${targetLat.toFixed(5)}, ${targetLng.toFixed(5)})\n- Tổng điểm: ${totalScore}/100 (Hạng ${grade} - ${verdict})\n- Cốt nền vệ tinh: +${elevationM}m so với mực nước biển\n- Khoảng cách tới rốn ngập lịch sử gần nhất: ${minDistM}m (${nearestFlood?.name || 'Không có'})\n- Bán kính 1.5km: ${evNearCount} Trạm sạc EV, ${sheltersNear.length} Điểm gửi xe cao ráo, ${foodNearCount} Tiện ích ẩm thực/TTTM.`;
+    this._lastPropertyReportText = `[PHIẾU KHẢO SÁT AN CƯ & MẶT BẰNG - MOVESAFE VN]\n- Địa điểm: ${targetName} (${targetLat.toFixed(5)}, ${targetLng.toFixed(5)})\n- Tổng điểm: ${totalScore}/100 (Hạng ${grade} - ${verdict})\n- Cốt nền vệ tinh: +${elevationM}m | Không khí TB 3 ngày: US AQI ${stableAqi} (${airCatProp.label})\n- Khoảng cách tới rốn ngập lịch sử gần nhất: ${minDistM}m (${nearestFlood?.name || 'Không có'})\n- Bán kính 1.5km: ${evNearCount} Trạm sạc EV, ${sheltersNear.length} Điểm gửi xe cao ráo, ${foodNearCount} Tiện ích ẩm thực/TTTM.`;
 
     bodyEl.innerHTML = `
       <div class="prop-score-hero">
@@ -6812,7 +7311,7 @@ class GoogleMapsApp {
         <div class="prop-metric-card">
           <div class="prop-metric-head">
             <span>1. An toàn Chống ngập & Cốt nền</span>
-            <span class="prop-metric-pts">${floodScore}/40 đ</span>
+            <span class="prop-metric-pts">${floodScore35}/35 đ</span>
           </div>
           <div class="prop-metric-desc">
             Độ cao địa hình đạt <strong>+${elevationM}m</strong>. Rốn ngập lịch sử gần nhất là <em>${nearestFlood ? nearestFlood.name : 'Không có'}</em> (cách <strong>${minDistM}m</strong>).
@@ -6822,7 +7321,7 @@ class GoogleMapsApp {
         <div class="prop-metric-card">
           <div class="prop-metric-head">
             <span>2. Độ Thông thoáng Giao thông</span>
-            <span class="prop-metric-pts">${mobilityScore}/25 đ</span>
+            <span class="prop-metric-pts">${mobilityScore}/20 đ</span>
           </div>
           <div class="prop-metric-desc">
             Quét bán kính 1.2km hiện có <strong>${jamsNear} điểm ùn tắc</strong> và <strong>${worksNear} công trường/rào chắn</strong>. Kết nối thuận lợi ra trục đường chính.
@@ -6832,10 +7331,10 @@ class GoogleMapsApp {
         <div class="prop-metric-card">
           <div class="prop-metric-head">
             <span>3. Hạ tầng Trạm sạc EV & Trú mưa</span>
-            <span class="prop-metric-pts">${infraScore}/20 đ</span>
+            <span class="prop-metric-pts">${infraScore}/15 đ</span>
           </div>
           <div class="prop-metric-desc">
-            Bán kính 1.5km có <strong>${evNearCount} trạm sạc/đổi pin xe điện</strong> (thuận tiện nếu nhà trọ cấm sạc tầng 1) và <strong>${sheltersNear.length} bãi đỗ xe cao ráo</strong>.
+            Bán kính 1.5km có <strong>${evNearCount} trạm sạc/đổi pin xe điện</strong> và <strong>${sheltersNear.length} bãi đỗ xe cao ráo</strong>.
           </div>
         </div>
 
@@ -6846,6 +7345,16 @@ class GoogleMapsApp {
           </div>
           <div class="prop-metric-desc">
             Ghi nhận <strong>${foodNearCount} điểm ẩm thực, TTTM, giải trí</strong> lân cận. Đáp ứng tốt nhu cầu sinh hoạt hoặc lưu lượng khách vãng lai.
+          </div>
+        </div>
+
+        <div class="prop-metric-card" style="grid-column: 1 / -1;">
+          <div class="prop-metric-head">
+            <span>5. Chất lượng Không khí & Độ thoáng (TB 3 ngày)</span>
+            <span class="prop-metric-pts" style="color:${airCatProp.color};">${airScore}/15 đ</span>
+          </div>
+          <div class="prop-metric-desc">
+            Chỉ số không khí nền 3 ngày đạt <strong style="color:${airCatProp.color};">US AQI ${stableAqi} (${airCatProp.label})</strong>, PM2.5 trung bình <strong>${stablePm25} µg/m³</strong>${jamsNear > 0 ? `, có điều chỉnh giảm nhẹ do ${jamsNear} điểm ùn ứ lân cận` : ''}.
           </div>
         </div>
       </div>
@@ -7321,8 +7830,12 @@ class GoogleMapsApp {
       if (instr && this.routeLocations?.destination) {
         instr.textContent = `Đang dẫn đường tới: ${this.routeLocations.destination.title || 'Điểm đến'}`;
       }
-      if (meta && this.currentViaWaypoint) {
-        meta.textContent = `Có ghé qua: ${this.currentViaWaypoint.title} • Giám sát ngập 24/7`;
+      if (meta) {
+        const hudAq = this._getEffectiveDisplayedAqi(this.latestCityAirQuality);
+        const aqHudStr = (hudAq && hudAq.aqi >= 101) ? ` • AQI ${Math.round(hudAq.aqi)}` : '';
+        meta.textContent = this.currentViaWaypoint
+          ? `Có ghé qua: ${this.currentViaWaypoint.title} • Giám sát ngập 24/7${aqHudStr}`
+          : `Giám sát ngập & an toàn 24/7${aqHudStr}`;
       }
       this.showToast('Đã bật Chế độ Di chuyển Rảnh tay (HUD) cho Smartphone', 'info', 2500);
     }
@@ -7390,7 +7903,7 @@ class GoogleMapsApp {
           this.openEVLocationRequiredModal('denied');
           return false;
         }
-      } catch (_e) {}
+      } catch (_e) { }
     }
 
     if (!navigator.geolocation) {

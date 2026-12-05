@@ -28,7 +28,9 @@ class RoutingService {
         detourOffsets: [450, 750, 1100], // Các mức cự ly lệch tìm đường tránh (m)
         hazardRisk: 'Chết máy do nước vào ống xả và ướt bugi',
         allowAlleys: true,
-        speedFactor: 1.15
+        speedFactor: 1.15,
+        airExposureFactor: 1.0,
+        co2GramsPerKm: 62
       },
       ebike: {
         type: 'ebike',
@@ -40,7 +42,9 @@ class RoutingService {
         detourOffsets: [450, 750, 1100],
         hazardRisk: 'Chập mạch IC điều khiển & ngắt an toàn pin xe điện',
         allowAlleys: true,
-        speedFactor: 1.1
+        speedFactor: 1.1,
+        airExposureFactor: 1.0,
+        co2GramsPerKm: 0
       },
       car: {
         type: 'car',
@@ -52,7 +56,9 @@ class RoutingService {
         detourOffsets: [650, 1000, 1400],
         hazardRisk: 'Nguy cơ THỦY KÍCH phá hủy tay biên & vỡ lốc máy',
         allowAlleys: false,
-        speedFactor: 0.95
+        speedFactor: 0.95,
+        airExposureFactor: 0.25,
+        co2GramsPerKm: 165
       },
       ecar: {
         type: 'ecar',
@@ -64,7 +70,9 @@ class RoutingService {
         detourOffsets: [650, 1000, 1400],
         hazardRisk: 'Mất lái trôi xe do bồng bềnh & ngắt an toàn pin cao áp',
         allowAlleys: false,
-        speedFactor: 0.95
+        speedFactor: 0.95,
+        airExposureFactor: 0.25,
+        co2GramsPerKm: 0
       },
       scooter: {
         type: 'scooter',
@@ -76,7 +84,9 @@ class RoutingService {
         detourOffsets: [450, 750, 1100],
         hazardRisk: 'Ngập bộ nồi CVT & hút nước vào lọc gió gây chết máy',
         allowAlleys: true,
-        speedFactor: 1.12
+        speedFactor: 1.12,
+        airExposureFactor: 1.0,
+        co2GramsPerKm: 68
       },
       sedan: {
         type: 'sedan',
@@ -88,7 +98,9 @@ class RoutingService {
         detourOffsets: [650, 1000, 1400],
         hazardRisk: 'Nguy cơ THỦY KÍCH cao do cổ hút gió gầm thấp',
         allowAlleys: false,
-        speedFactor: 0.95
+        speedFactor: 0.95,
+        airExposureFactor: 0.25,
+        co2GramsPerKm: 155
       },
       suv: {
         type: 'suv',
@@ -100,7 +112,9 @@ class RoutingService {
         detourOffsets: [600, 950, 1300],
         hazardRisk: 'Ngập sâu quá 35cm gây mất bám đường & hư hại cảm biến gầm',
         allowAlleys: false,
-        speedFactor: 0.98
+        speedFactor: 0.98,
+        airExposureFactor: 0.25,
+        co2GramsPerKm: 195
       }
     };
 
@@ -139,8 +153,8 @@ class RoutingService {
     const Δλ = (lon2 - lon1) * Math.PI / 180;
 
     const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) +
-              Math.cos(φ1) * Math.cos(φ2) *
-              Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+      Math.cos(φ1) * Math.cos(φ2) *
+      Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
   }
@@ -225,10 +239,10 @@ class RoutingService {
         polyline: route.geometry.coordinates.map(c => [c[1], c[0]]),
         steps: Array.isArray(route.legs)
           ? route.legs.flatMap(leg => (leg.steps || []).map(s => ({
-              instruction: s.maneuver.type + ' ' + (s.name || ''),
-              distance: s.distance,
-              name: s.name || ''
-            })))
+            instruction: s.maneuver.type + ' ' + (s.name || ''),
+            distance: s.distance,
+            name: s.name || ''
+          })))
           : []
       }));
 
@@ -797,6 +811,94 @@ class RoutingService {
     };
   }
 
+  evaluateRouteAirExposure(route, specs, { airQuality = null, weatherStations = [], airHazards = [] } = {}) {
+    const expFactor = typeof specs?.airExposureFactor === 'number' ? specs.airExposureFactor : 1.0;
+    const distKm = parseFloat(route.distanceKm) || ((route.distanceMeters || 1000) / 1000);
+    const delayMin = Number(route.delayMin) || 0;
+    const co2Rate = typeof specs?.co2GramsPerKm === 'number' ? specs.co2GramsPerKm : 62;
+    const idleFactor = expFactor < 0.5 ? 18 : 6; // gam CO2/phút nổ máy chờ kẹt xe
+    const co2Grams = co2Rate > 0 ? Math.round(distKm * co2Rate + delayMin * idleFactor) : 0;
+
+    let routeAqi = airQuality && Number.isFinite(Number(airQuality.aqi)) ? Number(airQuality.aqi) : null;
+    const poly = Array.isArray(route.polyline) ? route.polyline : [];
+
+    if (Array.isArray(weatherStations) && weatherStations.length > 0 && poly.length > 0) {
+      const samplePts = [
+        poly[0],
+        poly[Math.floor(poly.length * 0.5)],
+        poly[poly.length - 1]
+      ].filter(p => Array.isArray(p) && p.length >= 2);
+
+      const sampledAqis = [];
+      for (const pt of samplePts) {
+        let bestSt = null;
+        let bestDist = Infinity;
+        for (const st of weatherStations) {
+          if (!Number.isFinite(Number(st?.aqi))) continue;
+          const d = this.getDistanceMeters(pt[0], pt[1], st.lat, st.lng);
+          if (d < bestDist) {
+            bestDist = d;
+            bestSt = st;
+          }
+        }
+        if (bestSt && Number.isFinite(Number(bestSt.aqi))) {
+          sampledAqis.push(Number(bestSt.aqi));
+        }
+      }
+      if (sampledAqis.length > 0) {
+        routeAqi = Math.round(sampledAqis.reduce((s, v) => s + v, 0) / sampledAqis.length);
+      }
+    }
+
+    let nearbyAirHazardCount = 0;
+    if (Array.isArray(airHazards) && airHazards.length > 0 && poly.length > 0) {
+      const step = Math.max(1, Math.floor(poly.length / 18));
+      for (const haz of airHazards) {
+        if (!Number.isFinite(Number(haz?.lat)) || !Number.isFinite(Number(haz?.lng))) continue;
+        let hit = false;
+        for (let i = 0; i < poly.length; i += step) {
+          if (this.getDistanceMeters(poly[i][0], poly[i][1], Number(haz.lat), Number(haz.lng)) <= 350) {
+            hit = true;
+            break;
+          }
+        }
+        if (hit) nearbyAirHazardCount++;
+      }
+    }
+
+    if (routeAqi === null && nearbyAirHazardCount === 0) {
+      return { airExposure: null, co2Grams };
+    }
+
+    const baseRouteAqi = routeAqi !== null ? routeAqi : 85;
+    const jamPct = Number(route.jamPercent) || 0;
+    const effectiveAqi = Math.min(500, Math.round(
+      baseRouteAqi * (1 + Math.min(0.28, jamPct / 350)) + Math.min(70, nearbyAirHazardCount * 35)
+    ));
+    const durMin = Math.max(1, Number(route.durationMin) || 15);
+    const exposureIndex = Math.round(effectiveAqi * (durMin / 20) * (1 + jamPct / 150) * expFactor);
+    const isHighExposure = effectiveAqi >= 151 || nearbyAirHazardCount > 0;
+    const advice = expFactor >= 0.8
+      ? (isHighExposure
+        ? 'Đeo khẩu trang lọc bụi N95/KF94, hạn chế dừng lâu tại ngã tư kẹt xe'
+        : 'Chất lượng không khí chấp nhận được cho xe máy')
+      : (isHighExposure
+        ? 'Bật chế độ lấy gió trong (Recirculate) & lọc gió điều hòa cabin'
+        : 'Khoang xe kín ít chịu ảnh hưởng bụi mịn ngoài đường');
+
+    return {
+      airExposure: {
+        aqi: effectiveAqi,
+        exposureIndex,
+        exposureFactor: expFactor,
+        nearbyAirHazardCount,
+        isHighExposure,
+        advice
+      },
+      co2Grams
+    };
+  }
+
   /**
    * Xây dựng 3 chế độ (Nhanh thực tế, An toàn hành lang lớn, Trục chính êm ái)
    * Bẻ gãy triệt để 3 nghịch lý giao thông đô thị:
@@ -900,16 +1002,21 @@ class RoutingService {
     }
 
     // 3. Tuyến 3 (Mức 2): Trục chính êm ái (Major Road & Eco-Smooth)
-    // Hàm mục tiêu kết hợp: EcoScore + Tỷ lệ trục chính - Phạt thời gian chậm - Phạt ngập & kẹt
+    // Hàm mục tiêu kết hợp: EcoScore + Tỷ lệ trục chính - Phạt thời gian chậm - Phạt ngập & kẹt (+ tie-breaker giảm phơi nhiễm bụi mịn khi AQI xấu)
     const minDur = fastestRoute.durationMin || 1;
-    const getBalancedUtility = (r) =>
-      r.ecoScore * 1.6 +
-      r.majorRatio * 0.25 -
-      Math.max(0, r.durationMin - minDur) * 2.5 -
-      r.cautionFloodCount * 18 -
-      r.matchedFloods.length * 8 -
-      r.congestionScore * 0.25 -
-      r.alleyRatio * 0.35;
+    const getBalancedUtility = (r) => {
+      const airPenalty = (r.airExposure && r.airExposure.aqi >= 151 && (specs.airExposureFactor || 0) >= 0.8 && r.matchedFloods.length === 0)
+        ? Math.min(6, (r.airExposure.exposureIndex || 0) * 0.02)
+        : 0;
+      return r.ecoScore * 1.6 +
+        r.majorRatio * 0.25 -
+        Math.max(0, r.durationMin - minDur) * 2.5 -
+        r.cautionFloodCount * 18 -
+        r.matchedFloods.length * 8 -
+        r.congestionScore * 0.25 -
+        r.alleyRatio * 0.35 -
+        airPenalty;
+    };
 
     const maxBalancedDur = Math.max(minDur * 1.35, minDur + 5);
     const sortedByBalanced = [...normalizedCandidates].sort((a, b) => getBalancedUtility(b) - getBalancedUtility(a));
@@ -1085,7 +1192,7 @@ class RoutingService {
       }
     }
 
-return {
+    return {
       noPassableRoute: false,
       avoidLevel: activeAvoidLevel,
       vehicleSpecs: specs,
@@ -1104,7 +1211,7 @@ return {
     const hasValidVia = Boolean(viaWaypoint && typeof viaWaypoint.lat === 'number' && typeof viaWaypoint.lng === 'number');
     const detourBaseDistMeters = hasValidVia
       ? (this.getDistanceMeters(origin.lat, origin.lng, viaWaypoint.lat, viaWaypoint.lng) +
-         this.getDistanceMeters(viaWaypoint.lat, viaWaypoint.lng, destination.lat, destination.lng))
+        this.getDistanceMeters(viaWaypoint.lat, viaWaypoint.lng, destination.lat, destination.lng))
       : directDistMeters;
     const stepsCount = Math.max(12, Math.min(30, Math.round(detourBaseDistMeters / 200)));
 
@@ -1194,7 +1301,7 @@ return {
    * Tìm kiếm lộ trình xét Đặc tính Kỹ thuật & Nguy cơ của Phương tiện
    * Hỗ trợ cấm đường / né đường giả định (avoidRoads) theo yêu cầu tự nhiên của người dùng
    */
-  async calculateMultiRoutes({ origin, destination, viaWaypoint = null, floodPoints = [], trafficIncidents = [], vehicleType = 'motorbike', avoidLevel = 1, avoidRoads = [], timeOffsetHours = null }) {
+  async calculateMultiRoutes({ origin, destination, viaWaypoint = null, floodPoints = [], trafficIncidents = [], vehicleType = 'motorbike', avoidLevel = 1, avoidRoads = [], timeOffsetHours = null, airQuality = null, weatherStations = [], airHazards = [] }) {
     const _routeStartMs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
     const { specs, blockedFloods, cautionFloods, safeFloods, blockedTraffics } =
       this.classifyHazards(floodPoints, trafficIncidents, vehicleType);
@@ -1203,7 +1310,7 @@ return {
     const hasValidVia = Boolean(viaWaypoint && typeof viaWaypoint.lat === 'number' && typeof viaWaypoint.lng === 'number');
     const detourBaseDistMeters = hasValidVia
       ? (this.getDistanceMeters(origin.lat, origin.lng, viaWaypoint.lat, viaWaypoint.lng) +
-         this.getDistanceMeters(viaWaypoint.lat, viaWaypoint.lng, destination.lat, destination.lng))
+        this.getDistanceMeters(viaWaypoint.lat, viaWaypoint.lng, destination.lat, destination.lng))
       : directDistMeters;
 
     // Chuẩn hóa danh sách các tuyến đường giả định cấm / cần né
@@ -1252,14 +1359,14 @@ return {
     // 2. Lấy tuyến trực tiếp từ OSRM (hỗ trợ chèn điểm dừng chân viaWaypoint)
     const osrmCoords = hasValidVia
       ? [
-          [origin.lng, origin.lat],
-          [viaWaypoint.lng, viaWaypoint.lat],
-          [destination.lng, destination.lat]
-        ]
+        [origin.lng, origin.lat],
+        [viaWaypoint.lng, viaWaypoint.lat],
+        [destination.lng, destination.lat]
+      ]
       : [
-          [origin.lng, origin.lat],
-          [destination.lng, destination.lat]
-        ];
+        [origin.lng, origin.lat],
+        [destination.lng, destination.lat]
+      ];
     const directRoutes = await this.fetchOsrmRoute(osrmCoords).catch(() => []);
 
     // Kiểm tra sơ bộ các tuyến trực tiếp xem có tuyến nào đi được an toàn & sạch hoàn toàn không
@@ -1493,10 +1600,16 @@ return {
       return blockedResult;
     }
 
-    // 7. Đánh giá chi tiết lưu thông & nước nông trên các tuyến ĐI ĐƯỢC
-    const analyzedPassableRoutes = passableCandidates.map(route =>
-      this.evaluatePassableRoute(route, cautionFloods, safeFloods, trafficIncidents, specs, timeOffsetHours)
-    );
+    // 7. Đánh giá chi tiết lưu thông & nước nông + phơi nhiễm không khí trên các tuyến ĐI ĐƯỢC
+    const analyzedPassableRoutes = passableCandidates.map(route => {
+      const evaluated = this.evaluatePassableRoute(route, cautionFloods, safeFloods, trafficIncidents, specs, timeOffsetHours);
+      const airMeta = this.evaluateRouteAirExposure(evaluated, specs, { airQuality, weatherStations, airHazards });
+      return {
+        ...evaluated,
+        airExposure: airMeta.airExposure,
+        co2Grams: airMeta.co2Grams
+      };
+    });
 
     // 8. Xây dựng 3 chế độ từ các tuyến ĐI ĐƯỢC
     const finalOutput = this.buildThreePassableModes(analyzedPassableRoutes, avoidLevel, specs, blockedRoutes, cleanAvoidRoads);

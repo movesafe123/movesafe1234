@@ -239,7 +239,7 @@ describe('Module TC-E2E: End-to-End User Experience & Browser Automation', { tim
     assert.strictEqual(opened.rectLeft, 0, 'Opened drawer must align flush with viewport left edge');
     assert.ok(opened.rectWidth >= 280 && opened.rectWidth <= 360, `Drawer width should stay compact (got ${opened.rectWidth}px)`);
     assert.ok(opened.rectHeight >= 800, `Drawer should span full viewport height (got ${opened.rectHeight}px)`);
-    assert.strictEqual(opened.itemCount, 10, 'All 10 drawer navigation/layer items must exist in #gm-chips-scroll');
+    assert.strictEqual(opened.itemCount, 11, 'All 11 drawer navigation/layer items (including Không khí AQI) must exist in #gm-chips-scroll');
     assert.strictEqual(opened.hasTramSacExact, true, 'EV item must preserve exact 2-word label "Trạm Sạc"');
 
     // Chuyển Dark Mode và kiểm tra lưu localStorage
@@ -343,5 +343,181 @@ describe('Module TC-E2E: End-to-End User Experience & Browser Automation', { tim
     assert.strictEqual(mobileAudit.commAboveNav, true, 'Mobile commuter bar must sit above bottom navigation bar');
     assert.strictEqual(mobileAudit.aiFootAboveNav, true, 'Mobile AI chat input footer must sit cleanly above bottom nav');
     assert.strictEqual(mobileAudit.insightsFitsViewport, true, 'Mobile modal footer must fit inside viewport');
+  });
+
+  // TC-E2E-008: Thời tiết phường hiển thị tức thì & không bị treo khi /api/config hoặc /api/live-data bị nghẽn (giả lập Render cold-start trên GitHub Pages)
+  it('[TC-E2E-008] Ward weather renders immediately when toggled even if /api/config and /api/live-data stall', async () => {
+    await page.setViewport({ width: 1440, height: 900, isMobile: false, hasTouch: false });
+    await page.setRequestInterception(true);
+    const pendingTimers = [];
+
+    const interceptHandler = (req) => {
+      const url = req.url();
+      if (url.includes('/api/config') || url.includes('/api/live-data')) {
+        const timer = setTimeout(() => {
+          try {
+            if (!req.isInterceptResolutionHandled()) req.abort('timedout');
+          } catch (_e) {}
+        }, 12000);
+        pendingTimers.push(timer);
+        return;
+      }
+      if (!req.isInterceptResolutionHandled()) req.continue();
+    };
+    page.on('request', interceptHandler);
+
+    try {
+      await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => window.mapEngine && window.appState && window.mapEngine.map, { timeout: 10000 });
+
+      const startMs = Date.now();
+      await page.evaluate(() => {
+        // Mô phỏng trạng thái lúc người dùng vừa mở web và trạm thời tiết chưa tải xong từ Open-Meteo
+        window.mapEngine.allWeatherStations = undefined;
+        window.appState.latestWeatherStations = [];
+        document.getElementById('chip-weather-toggle').click();
+      });
+
+      await page.waitForFunction(() => {
+        const lm = window.mapEngine?.layers?.weatherMarkers;
+        return Boolean(
+          window.mapEngine?.weatherVisible &&
+          lm &&
+          window.mapEngine.map?.hasLayer(lm) &&
+          lm.getLayers().length > 0
+        );
+      }, { timeout: 2500 });
+      const elapsedMs = Date.now() - startMs;
+
+      // Đồng bộ UI checkbox trong drawer & chip active
+      const uiState = await page.evaluate(() => ({
+        chipActive: document.getElementById('chip-weather-toggle')?.classList.contains('active'),
+        chkChecked: document.getElementById('chk-layer-weather')?.checked,
+        markerCount: window.mapEngine.layers.weatherMarkers.getLayers().length,
+        pillText: document.getElementById('weather-pill-text')?.textContent || ''
+      }));
+
+      assert.ok(elapsedMs < 2500, `Ward weather markers must appear promptly (< 2500ms), got ${elapsedMs}ms`);
+      assert.strictEqual(uiState.chipActive, true, '#chip-weather-toggle must be active');
+      assert.strictEqual(uiState.chkChecked, true, '#chk-layer-weather must stay in sync');
+      assert.ok(uiState.markerCount > 0, `Expected weather markers on map, got ${uiState.markerCount}`);
+
+      // Kiểm tra widget thời tiết tổng quan cũng không bị kẹt 12s sau /api/config
+      await page.waitForFunction(() => {
+        const txt = document.getElementById('weather-pill-text')?.textContent || '';
+        return txt.includes('°C') && !txt.includes('Đang tải thời tiết');
+      }, { timeout: 5000 });
+    } finally {
+      pendingTimers.forEach(clearTimeout);
+      page.off('request', interceptHandler);
+      await page.setRequestInterception(false);
+    }
+  });
+
+  // TC-E2E-009: Kiểm thử end-to-end Ô nhiễm không khí (AQI Demo, Commute Comfort, AQI Overlay & Responsive Mobile/Desktop)
+  it('[TC-E2E-009] Air pollution simulation updates AQI badge, Commute Comfort, AQI map overlay without horizontal overflow', async () => {
+    await page.setViewport({ width: 1440, height: 900, isMobile: false, hasTouch: false });
+    await page.goto(baseUrl, { waitUntil: 'networkidle2' });
+    await page.waitForFunction(() => window.mapEngine && window.appState && window.weatherService, { timeout: 15000 });
+
+    // 1. Bật kịch bản giả lập bụi mịn đỉnh điểm (AQI 215)
+    await page.evaluate(async () => {
+      await window.appState.setAqiSimulationMode(true, false);
+    });
+
+    const badgeCheck = await page.evaluate(() => {
+      const b = document.getElementById('weather-aqi-badge');
+      return {
+        display: b ? getComputedStyle(b).display : 'none',
+        text: b ? b.textContent.trim() : '',
+        overflowDesktop: document.documentElement.scrollWidth > window.innerWidth
+      };
+    });
+    assert.ok(badgeCheck.display !== 'none' && badgeCheck.text.includes('215'), `Expected AQI badge showing 215, got "${badgeCheck.text}"`);
+    assert.strictEqual(badgeCheck.overflowDesktop, false, 'Desktop must have zero horizontal overflow with AQI badge');
+
+    // 2. Mở Commute Comfort modal -> kiểm tra điểm bị chặn trần, khẩu trang N95 & gợi ý trong nhà
+    await page.evaluate(async () => {
+      await window.appState.openCommuteComfortModal();
+    });
+    await page.waitForFunction(() => {
+      const v = document.getElementById('cm-val-aqi')?.textContent || '';
+      return v.includes('215');
+    }, { timeout: 9000 });
+
+    const comfortAudit = await page.evaluate(() => ({
+      score: Number(document.getElementById('comfort-score-num')?.textContent || '99'),
+      aqiText: document.getElementById('cm-val-aqi')?.textContent || '',
+      gearText: document.getElementById('comfort-gear-container')?.textContent || '',
+      lifestyleText: document.getElementById('comfort-lifestyle-container')?.textContent || ''
+    }));
+    assert.ok(comfortAudit.score <= 45, `Expected capped comfort score <= 45 during AQI 215, got ${comfortAudit.score}`);
+    assert.ok(comfortAudit.gearText.includes('N95'), 'Expected N95 mask gear during AQI 215');
+    assert.ok(/phòng kín|TTTM|điều hòa/i.test(comfortAudit.lifestyleText), 'Expected indoor air-conditioned lifestyle venues during severe pollution');
+
+    // Đóng modal & bật lớp phủ bản đồ AQI
+    await page.evaluate(() => {
+      document.getElementById('modal-commute-comfort')?.classList.remove('open');
+      window.appState.setAqiLayerVisible(true, { showToast: false });
+    });
+
+    const mapAqiAudit = await page.evaluate(() => ({
+      aqiVisible: window.mapEngine.aqiVisible,
+      hasLayer: window.mapEngine.map?.hasLayer(window.mapEngine.layers.aqiOverlay),
+      circleCount: window.mapEngine.layers?.aqiOverlay?.getLayers().length || 0,
+      legendDisplay: getComputedStyle(document.getElementById('gm-aqi-legend')).display
+    }));
+    assert.strictEqual(mapAqiAudit.aqiVisible, true);
+    assert.strictEqual(mapAqiAudit.hasLayer, true);
+    assert.ok(mapAqiAudit.circleCount > 0, `Expected AQI overlay circles on map, got ${mapAqiAudit.circleCount}`);
+    assert.strictEqual(mapAqiAudit.legendDisplay, 'flex', 'Floating AQI legend must display when AQI layer is active');
+
+    // Kiểm tra báo cáo cộng đồng air_hazard (nhánh offline/fallback) tách biệt khỏi floodPoints & trafficIncidents
+    const airRepAudit = await page.evaluate(async () => {
+      const beforeTraffic = (window.appState.liveData.trafficIncidents || []).length;
+      const beforeFlood = (window.appState.liveData.floodPoints || []).length;
+      const origFetch = window.fetch;
+      window.fetch = async (url, opts) => {
+        if (String(url).includes('/api/crowdsource/report')) {
+          throw new Error('Simulated offline submit');
+        }
+        return origFetch(url, opts);
+      };
+      try {
+        await window.crowdsourceService.submitReport({
+          type: 'air_hazard',
+          locationName: 'Công trường Vành Đai Test',
+          city: 'hanoi',
+          lat: 21.0285,
+          lng: 105.8542
+        });
+      } finally {
+        window.fetch = origFetch;
+      }
+      const airCount = (window.appState.liveData.airHazards || []).filter(a => a.name === 'Công trường Vành Đai Test').length;
+      const afterTraffic = (window.appState.liveData.trafficIncidents || []).length;
+      const afterFlood = (window.appState.liveData.floodPoints || []).length;
+      // Dọn sạch báo cáo test khỏi state & localStorage
+      window.appState.liveData.airHazards = (window.appState.liveData.airHazards || []).filter(a => a.name !== 'Công trường Vành Đai Test');
+      try { localStorage.removeItem('movesafe_crowdsource_reports'); } catch (_e) {}
+      return { airCount, afterTraffic, afterFlood, beforeTraffic, beforeFlood };
+    });
+    assert.ok(airRepAudit.airCount >= 1, 'air_hazard report must be added to liveData.airHazards');
+    assert.strictEqual(airRepAudit.afterTraffic, airRepAudit.beforeTraffic, 'air_hazard must NOT leak into trafficIncidents');
+    assert.strictEqual(airRepAudit.afterFlood, airRepAudit.beforeFlood, 'air_hazard must NOT leak into floodPoints');
+
+    // 3. Kiểm tra không tràn ngang trên Mobile 390x844 khi có AQI badge & legend
+    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await page.waitForFunction(() => Boolean(document.getElementById('gm-weather-pill')), { timeout: 5000 });
+    const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert.strictEqual(mobileOverflow, false, 'Mobile 390px must not horizontally overflow when AQI badge and legend are visible');
+
+    // Khôi phục trạng thái sạch
+    await page.evaluate(async () => {
+      window.appState.setAqiLayerVisible(false, { showToast: false });
+      await window.appState.setAqiSimulationMode(false, false);
+    });
+    const legendHidden = await page.evaluate(() => getComputedStyle(document.getElementById('gm-aqi-legend')).display);
+    assert.strictEqual(legendHidden, 'none', 'Floating AQI legend must hide when AQI layer is toggled off');
   });
 });

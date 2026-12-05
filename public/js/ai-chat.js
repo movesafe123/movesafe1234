@@ -823,7 +823,9 @@ class AIChat {
       rain1h: w.rain1h,
       forecastRain: Array.isArray(w.forecastRain) ? w.forecastRain.slice(0, 3) : undefined,
       description: w.description || w.weatherDesc || '',
-      aqi: w.aqi
+      aqi: w.aqi,
+      pm25: w.pm25,
+      aqiLabel: w.aqiLabel
     }));
 
     // 4. Lộ trình thực tế đang hiển thị trên bản đồ
@@ -929,6 +931,9 @@ class AIChat {
       visibleTraffics,
       vovNews,
       weatherStations,
+      cityAirQuality: app.latestCityAirQuality || null,
+      airHazards: (app.liveData?.airHazards || []).filter(h => !h.city || h.city === currentCity),
+      sensitiveGroupMode: window.weatherService?.isSensitiveGroupMode?.() || false,
       activeRoute,
       mapCenter,
       currentTimeText,
@@ -1139,8 +1144,13 @@ class AIChat {
       executedResults.sosShelters = (app._sortedSheltersCache || []).slice(0, 4);
     }
 
-    // Chỉ số thoải mái 15P
+    // Chỉ số thoải mái 15P & Chất lượng không khí AQI
     if (/(?:chỉ\s+số\s+thoải\s+mái|nhiệt\s+độ\s+mặt\s+đường|tia\s+uv|dự\s+báo\s+15p|sắp\s+mưa\s+chưa)/i.test(lower)) {
+      app.openCommuteComfortModal();
+    }
+    if (/(?:bản\s+đồ\s+ô\s+nhiễm|lớp\s+aqi|xem\s+ô\s+nhiễm|bật\s+aqi)/i.test(lower)) {
+      app.setAqiLayerVisible?.(true, { showToast: true });
+    } else if (/(?:ô\s*nhiễm|aqi|bụi\s*mịn|pm2\.?5|không\s*khí|khẩu\s*trang|chạy\s*bộ)/i.test(lower) && !/(?:quán|ăn|uống|cafe)/i.test(lower)) {
       app.openCommuteComfortModal();
     }
 
@@ -1780,8 +1790,13 @@ class AIChat {
       ? `Người dùng yêu cầu tránh/loại trừ: ${ragInfo.excludedKeywords.join(', ')}`
       : 'Không có';
 
+    const cityAq = webState.cityAirQuality;
+    const airQualitySummaryText = cityAq && Number.isFinite(Number(cityAq.aqi))
+      ? `US AQI ${Math.round(cityAq.aqi)} (${cityAq.category?.label || ''}), PM2.5 ${cityAq.pm25 || '--'} µg/m³ (${cityAq.whoRatio || '--'}x ngưỡng WHO)${webState.sensitiveGroupMode ? ' [Đang bật Hồ sơ Nhóm Nhạy Cảm]' : ''}${(webState.airHazards || []).length > 0 ? ` | ${(webState.airHazards || []).length} điểm khói bụi cộng đồng` : ''}`
+      : 'Chưa có dữ liệu AQI';
+
     const prompt = `Bạn là Trợ lý AI Đô thị & Giao thông MoveSafe VN tại ${cityName}.
-Bạn vừa am hiểu giao thông, ngập lụt, vừa tư vấn nhiệt tình về rạp chiếu phim, quán ăn, cà phê, trạm sạc, cây xăng, nhà thuốc và tiện ích đời sống.
+Bạn vừa am hiểu giao thông, ngập lụt, chất lượng không khí (AQI/PM2.5), vừa tư vấn nhiệt tình về rạp chiếu phim, quán ăn, cà phê, trạm sạc, cây xăng, nhà thuốc và tiện ích đời sống.
 
 DỮ LIỆU HỆ THỐNG ĐÃ ĐO ĐẠC CHÍNH XÁC (DO CODE TÍNH SẴN - KHÔNG ĐƯỢC BỊA KHÁC ĐI):
 - Thời gian hiện tại: ${webState.currentTimeText || 'Thời gian thực'}
@@ -1789,6 +1804,7 @@ DỮ LIỆU HỆ THỐNG ĐÃ ĐO ĐẠC CHÍNH XÁC (DO CODE TÍNH SẴN - KHÔ
 - Chế độ bản đồ: ${webState.isSimulationMode ? 'GIẢ LẬP MƯA BÃO (Mô phỏng kiểm thử)' : 'DỮ LIỆU THỰC TẾ'}
 - Điểm ngập trên màn hình: ${floodSummaryText}
 - Sự cố giao thông TomTom: ${trafficSummaryText}
+- Chất lượng không khí (US AQI): ${airQualitySummaryText}
 - Lộ trình đang mở: ${routeSummaryText}
 - Địa điểm xác thực gần vị trí người dùng:
 ${verifiedSpotsText}
@@ -1796,8 +1812,8 @@ ${verifiedSpotsText}
 ${recentHistoryText}
 
 QUY TẮC BẮT BUỘC (CẤU TRÚC 3 NHỊP TRỢ LÝ ĐỒNG HÀNH CO-PILOT):
-1. [Nhịp 1 - Phán quyết]: Mở đầu bằng 1 câu kết luận dứt khoát (An tâm lưu thông / Cần chuyển hướng vòng tránh / Nên tạm chờ 30 phút), so sánh trực diện độ sâu ngập với ngưỡng chịu nước an toàn của xe.
-2. [Nhịp 2 - Phương án & Con số thực địa]: Nêu rõ tên trục đường, số km, số phút di chuyển, độ sâu cm và chi phí bảo vệ ví tiền (tránh thủy kích). Nếu người dùng hỏi địa điểm (quán ăn, cafe, rạp phim, trạm sạc): ưu tiên chọn 3-4 điểm từ danh sách "Địa điểm xác thực" ở trên, gắn mã [POI_1], [POI_2]... ở đầu mỗi mục kèm khoảng cách km và tình trạng ngập quanh điểm đó.
+1. [Nhịp 1 - Phán quyết]: Mở đầu bằng 1 câu kết luận dứt khoát (An tâm lưu thông / Cần chuyển hướng vòng tránh / Nên tạm chờ 30 phút), so sánh trực diện độ sâu ngập với ngưỡng chịu nước an toàn của xe và lưu ý sức khỏe hô hấp nếu US AQI xấu.
+2. [Nhịp 2 - Phương án & Con số thực địa]: Nêu rõ tên trục đường, số km, số phút di chuyển, độ sâu cm, US AQI/PM2.5 (khi liên quan) và chi phí bảo vệ ví tiền (tránh thủy kích). Nếu người dùng hỏi địa điểm (quán ăn, cafe, rạp phim, trạm sạc): ưu tiên chọn 3-4 điểm từ danh sách "Địa điểm xác thực" ở trên, gắn mã [POI_1], [POI_2]... ở đầu mỗi mục kèm khoảng cách km và tình trạng ngập quanh điểm đó; khi AQI xấu (>=151) ưu tiên không gian kín có điều hòa lọc khí.
 3. [Nhịp 3 - Đồng hành chủ động]: Kết thúc bằng 1 câu hỏi mở hoặc gợi ý bước tiếp theo (xem trạm sạc, xem dự báo 15P, tìm điểm dừng chân).
 4. Nếu người dùng có yêu cầu loại trừ (${excludedText}), tuyệt đối không gợi ý địa điểm bị loại trừ.
 5. Về tên hành chính tại Hà Nội: Ưu tiên dùng tên Phường/Xã mới sau sáp nhập (ví dụ: P. Xuân Phương, P. Phương Canh, P. Cầu Giấy, P. Dịch Vọng Hậu).
@@ -1900,6 +1916,8 @@ ${query}
         mapEng.toggleWeather(true);
         const chk = document.getElementById('chk-layer-weather');
         if (chk) chk.checked = true;
+      } else if (act.type === 'SHOW_AQI_LAYER') {
+        app.setAqiLayerVisible?.(true, { showToast: false });
       } else if (act.type === 'SHOW_EV_LAYER') {
         if (mapEng.toggleEV) mapEng.toggleEV(true);
         const chk = document.getElementById('chk-layer-ev');
@@ -1974,6 +1992,19 @@ ${query}
     }
   }
 
+  triggerProactiveAirHazardAlert(routeResult, airHazard) {
+    if (!routeResult || !routeResult.routes || routeResult.routes.length === 0 || !airHazard) return;
+    this.open();
+    const alertText =
+      `**CẢNH BÁO KHÓI BỤI CỤC BỘ TỪ CỘNG ĐỒNG**\n\n` +
+      `Ghi nhận sự cố khói bụi / ô nhiễm không khí tại **${airHazard.name || 'khu vực trên tuyến'}**.\n` +
+      `Khuyến nghị: Xe máy đeo khẩu trang lọc bụi N95; ô tô bật chế độ lấy gió trong cabin khi qua đoạn này.`;
+    this.addBotMessage(alertText, {
+      isProactiveAlert: true,
+      spatialCitations: [{ label: `Khói bụi: ${airHazard.name}`, lat: Number(airHazard.lat), lng: Number(airHazard.lng), type: 'traffic' }]
+    });
+  }
+
   // =========================================================================
   // ĐỘT PHÁ 6.5: CHẾ ĐỘ "CHẤM BẢN ĐỒ — HỎI AI NGAY" (1-CLICK SPATIAL RADAR LENS)
   // =========================================================================
@@ -2036,15 +2067,15 @@ ${query}
     this.sessionMemory.lastInspectedPlace = { name: placeTitle, lat, lng };
     this.updateMemoryBarUI();
 
-    // Gửi câu hỏi tự động phân tích thực địa
-    this.sendMessage(`Phân tích chi tiết thực địa, cốt nền, nguy cơ ngập và tiện ích xung quanh vị trí: ${placeTitle}`);
+    // Gửi câu hỏi tự động phân tích thực địa 4 chiều
+    this.sendMessage(`Phân tích chi tiết thực địa, cốt nền, nguy cơ ngập, chất lượng không khí (AQI/PM2.5) và tiện ích xung quanh vị trí: ${placeTitle}`);
   }
 
   analyzeSpecificPlace(lat, lng, name, address) {
     this.sessionMemory.lastInspectedPlace = { name, lat, lng, address };
     this.updateMemoryBarUI();
     this.open();
-    this.sendMessage(`Tình hình giao thông, ngập úng và tiện ích xung quanh địa điểm ${name} (${address}) hiện nay thế nào?`);
+    this.sendMessage(`Tình hình giao thông, ngập úng, chất lượng không khí (AQI/PM2.5) và tiện ích xung quanh địa điểm ${name} (${address}) hiện nay thế nào?`);
   }
 
   expandUrbanAbbreviations(query) {
@@ -2376,10 +2407,13 @@ ${query}
     const isRushHour = (currentHour >= 7 && currentHour <= 9) || (currentHour >= 17 && currentHour <= 19);
     const nowMin = webState.activeRoute?.recommended?.durationMin || 22;
     const plus1Min = isRushHour ? Math.max(12, Math.round(nowMin * 0.65)) : Math.max(10, Math.round(nowMin * 0.9));
+    const aq = webState.cityAirQuality;
+    const aqiNow = aq && Number.isFinite(Number(aq.aqi)) ? Math.round(aq.aqi) : null;
+    const aqiPlus1h = (aq && Array.isArray(aq.forecastAqi) && Number.isFinite(Number(aq.forecastAqi[0]))) ? Math.round(aq.forecastAqi[0]) : aqiNow;
 
     return {
-      now: { durationMin: nowMin },
-      plus1h: { durationMin: plus1Min }
+      now: { durationMin: nowMin, aqi: aqiNow },
+      plus1h: { durationMin: plus1Min, aqi: aqiPlus1h }
     };
   }
 
@@ -2864,6 +2898,10 @@ ${query}
           if (sp.rating) text += `   - Đánh giá: ${sp.rating} sao (${sp.reviewsCount || 450} nhận xét)\n`;
           if (sp.feature) text += `   - Đặc sắc: ${sp.feature}\n\n`;
         });
+        const cityAq = webState.cityAirQuality;
+        if (cityAq && Number(cityAq.aqi) >= 151) {
+          text += `**Lưu ý không khí (US AQI ${Math.round(cityAq.aqi)}):** Chất lượng không khí đang ở mức xấu, bạn nên ưu tiên ngồi khu vực phòng kín điều hòa có lọc khí thay vì ngồi vỉa hè.\n\n`;
+        }
         text += `Các vị trí đã được ghim trực quan lên bản đồ để bạn bấm vào xem đường đi và đánh giá chi tiết.`;
 
         return {
@@ -2882,7 +2920,33 @@ ${query}
       }
     }
 
-    // 3. Phân loại Thời tiết, Mưa gió, Ngập lụt
+    // 3. Phân loại Chất lượng Không khí, Ô nhiễm, Bụi mịn PM2.5 & Thời tiết, Mưa gió, Ngập lụt
+    if (/(ô nhiễm|aqi|bụi mịn|pm2\.?5|không khí|khẩu trang|chạy bộ)/i.test(q)) {
+      const aq = webState.cityAirQuality || {};
+      const aqiVal = Number.isFinite(Number(aq.aqi)) ? Math.round(aq.aqi) : 78;
+      const pm25Val = aq.pm25 || 24;
+      const whoRatio = aq.whoRatio || Number((pm25Val / 15).toFixed(1));
+      const cat = aq.category || { label: aqiVal >= 151 ? 'Xấu' : (aqiVal >= 101 ? 'Kém' : 'Trung bình'), maskAdvice: 'Đeo khẩu trang lọc bụi khi đi đường' };
+      const isSens = Boolean(webState.sensitiveGroupMode);
+      const isBad = isSens ? aqiVal >= 101 : aqiVal >= 151;
+      const runAdvice = isBad
+        ? 'Không nên chạy bộ hoặc vận động mạnh ngoài trời lúc này; hãy chuyển vào phòng gym/không gian kín.'
+        : 'Có thể chạy bộ nhẹ ngoài trời, ưu tiên công viên nhiều cây xanh.';
+
+      return {
+        text: `**Báo cáo Chất lượng Không khí tại ${cityName}:**\n\n` +
+          `- **Chỉ số US AQI:** **${aqiVal}** (${cat.label})${isSens ? ' *[Đang bật chế độ Nhóm nhạy cảm]*' : ''}\n` +
+          `- **Bụi mịn PM2.5:** **${pm25Val} µg/m³** (gấp **${whoRatio} lần** ngưỡng khuyến cáo 24h của WHO)\n` +
+          `- **Khuyến nghị di chuyển:** ${cat.maskAdvice}\n` +
+          `- **Hoạt động ngoài trời:** ${runAdvice}`,
+        followUps: [
+          'Bật lớp phủ bản đồ ô nhiễm AQI',
+          'Mở Chỉ số Thoải mái & Dự báo 15P',
+          'Gợi ý quán cafe phòng kín điều hòa gần đây'
+        ]
+      };
+    }
+
     if (/(thời tiết|mưa|ngập|lụt|nước ngập|mưa to|dự báo)/i.test(q)) {
       const activeFloods = (webState.visibleFloods || []).filter(f => f.depth_cm > 0);
       let text = `**Báo cáo Thủy văn & Thời tiết tại ${cityName}:**\n\n`;

@@ -825,6 +825,17 @@
           <span class="chip-text">Thời tiết phường</span>
         </button>
 
+        <button class="gm-chip" id="chip-aqi-toggle" type="button"
+          title="Bật/Tắt lớp phủ vùng ô nhiễm không khí US AQI & bụi mịn PM2.5 theo quận">
+          <svg class="chip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+            <path d="M10.59 19.41A2 2 0 1 0 12 16H2"></path>
+            <path d="M15.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
+          </svg>
+          <span class="chip-text">Không khí AQI</span>
+        </button>
+
         <div class="gm-drawer-divider"></div>
 
         <div class="gm-ev-menu-group" id="ev-drawer-group">
@@ -1031,6 +1042,7 @@
       </svg>
       <span class="gm-risk-dot" id="weather-risk-dot"></span>
       <span id="weather-pill-text">Đang tải thời tiết...</span>
+      <span class="gm-aqi-inline-badge" id="weather-aqi-badge" style="display: none;">AQI --</span>
       <span class="weather-pill-cta" title="Mở bảng dự báo chi tiết">
         <span>Dự báo 15P</span>
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1049,6 +1061,16 @@
       </svg>
       <span>Báo ngập / Tắc đường</span>
     </button>
+  </div>
+
+  <!-- Chú giải thang màu Ô nhiễm Không khí US AQI (Chỉ hiện khi bật lớp AQI) -->
+  <div class="gm-aqi-legend" id="gm-aqi-legend" style="display: none;" aria-label="Thang màu US AQI">
+    <span class="aqi-leg-title">US AQI:</span>
+    <span class="aqi-leg-chip"><i style="background:#10b981;"></i>Tốt</span>
+    <span class="aqi-leg-chip"><i style="background:#eab308;"></i>TB</span>
+    <span class="aqi-leg-chip"><i style="background:#f97316;"></i>Kém</span>
+    <span class="aqi-leg-chip"><i style="background:#dc2626;"></i>Xấu</span>
+    <span class="aqi-leg-chip"><i style="background:#7e22ce;"></i>Rất xấu</span>
   </div>
 
   <!-- ==================== 5. CỤM PHÍM ĐIỀU KHIỂN BẢN ĐỒ (GÓC DƯỚI PHẢI) ==================== -->
@@ -1103,6 +1125,18 @@
         </span>
         <input type="checkbox" id="chk-layer-weather" aria-label="Hiển thị trạm thời tiết các phường">
       </label>
+      <label class="gm-layer-item">
+        <span class="layer-item-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+            <path d="M10.59 19.41A2 2 0 1 0 12 16H2"></path>
+            <path d="M15.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
+          </svg>
+          <span>Ô nhiễm không khí (AQI)</span>
+        </span>
+        <input type="checkbox" id="chk-layer-aqi" aria-label="Hiển thị lớp phủ ô nhiễm không khí AQI">
+      </label>
       <label class="gm-layer-item" id="layer-item-ev" style="display: none;">
         <span class="layer-item-label">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1136,6 +1170,18 @@
           <span>Kịch bản ngập giả lập</span>
         </span>
         <input type="checkbox" id="chk-layer-simulation" aria-label="Bật kịch bản ngập giả lập">
+      </label>
+      <label class="gm-layer-item gm-layer-sim" title="Mô phỏng đợt ô nhiễm bụi mịn PM2.5 đỉnh điểm (US AQI 215 - Rất xấu) để kiểm thử cảnh báo">
+        <span class="layer-item-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>Giả lập Bụi mịn đỉnh điểm</span>
+        </span>
+        <input type="checkbox" id="chk-layer-aqi-sim" aria-label="Bật kịch bản giả lập bụi mịn AQI cao">
       </label>
     </div>
 
@@ -1369,6 +1415,7 @@
             <select class="form-control" id="report-type">
               <option value="flood">Điểm ngập úng nước sâu</option>
               <option value="traffic_jam">Điểm ùn tắc giao thông nghiêm trọng</option>
+              <option value="air_hazard">Khói bụi công trường / Đốt rác - Khói cháy</option>
               <option value="hazard">Sự cố mặt đường / Cây đổ</option>
             </select>
           </div>
@@ -1462,6 +1509,9 @@
             style="background: #f8f9fa; border: 1px solid #dadce0; border-radius: 8px; padding: 12px; font-size: 13px; max-height: 180px; overflow-y: auto;">
             Đang tải bản tin phát thanh mới nhất...
           </div>
+        </div>
+        <div id="urban-aqi-summary" class="urban-aqi-summary-card" style="margin-bottom: 14px;">
+          Đang tổng hợp chỉ số không khí US AQI & bụi mịn PM2.5...
         </div>
         <div>
           <h4
@@ -1681,6 +1731,43 @@
               <div class="cm-val" id="cm-val-wind">-- km/h</div>
               <div class="cm-sub" id="cm-sub-wind">Gió giật: -- km/h</div>
             </div>
+          </div>
+        </div>
+
+        <!-- Thẻ Chất lượng Không khí & Bụi mịn PM2.5 + Hồ sơ Nhóm Nhạy Cảm -->
+        <div class="comfort-aqi-panel" id="comfort-aqi-panel">
+          <div class="aqi-panel-top">
+            <div class="aqi-panel-main">
+              <span class="aqi-score-badge" id="cm-val-aqi">AQI --</span>
+              <div class="aqi-label-wrap">
+                <div class="aqi-status-text" id="cm-sub-aqi">Đang đo không khí...</div>
+                <div class="aqi-sub-metrics">
+                  <span>PM2.5: <strong id="cm-val-pm25">--</strong></span>
+                  <span>• NO₂: <strong id="cm-val-no2">--</strong></span>
+                  <span class="aqi-inversion-tag" id="cm-aqi-inversion-tag" style="display: none;">Nghịch nhiệt giữ bụi</span>
+                </div>
+              </div>
+            </div>
+            <label class="aqi-sensitive-toggle" title="Giảm ngưỡng cảnh báo xuống 1 bậc cho trẻ nhỏ, người cao tuổi, hen suyễn hoặc người tập thể thao ngoài trời">
+              <input type="checkbox" id="chk-sensitive-group">
+              <span>Nhóm nhạy cảm</span>
+            </label>
+          </div>
+          <div class="aqi-scale-track" aria-hidden="true">
+            <span class="aqi-seg seg-1"></span>
+            <span class="aqi-seg seg-2"></span>
+            <span class="aqi-seg seg-3"></span>
+            <span class="aqi-seg seg-4"></span>
+            <span class="aqi-seg seg-5"></span>
+            <span class="aqi-seg seg-6"></span>
+            <span class="aqi-scale-thumb" id="cm-aqi-thumb" style="left: 12%;"></span>
+          </div>
+          <div class="aqi-scale-labels">
+            <span>Tốt (0-50)</span>
+            <span>TB (51-100)</span>
+            <span>Kém (101-150)</span>
+            <span>Xấu (151-200)</span>
+            <span>Rất xấu (201+)</span>
           </div>
         </div>
 

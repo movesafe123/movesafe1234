@@ -455,6 +455,8 @@ class LocalUrbanBot extends EventEmitter {
       lastUpdated: new Date().toISOString(),
       weatherAlerts: [],
       weatherStations: {},
+      airQuality: {},
+      airHazards: [],
       vovTrafficNews: [],
       floodPoints: LOCAL_FLOOD_STATIONS.map(s => ({ ...s, base_depth_cm: s.depth_cm, depth_cm: 0, danger_level: 'safe', passable_motorbike: true, passable_car: true })),
       trafficIncidents: [],
@@ -540,7 +542,7 @@ class LocalUrbanBot extends EventEmitter {
     const content = JSON.stringify(dataObj, null, 2);
     await fs.promises.writeFile(CACHE_FILE, content, 'utf-8');
     if (fs.existsSync(PUBLIC_DATA_DIR)) {
-      await fs.promises.writeFile(PUBLIC_CACHE_FILE, content, 'utf-8').catch(() => {});
+      await fs.promises.writeFile(PUBLIC_CACHE_FILE, content, 'utf-8').catch(() => { });
     }
   }
 
@@ -558,6 +560,9 @@ class LocalUrbanBot extends EventEmitter {
           this.crawlWeatherStations('hanoi'),
           this.crawlWeatherStations('hcm'),
           this.crawlWeatherStations('danang'),
+          this.crawlAirQuality('hanoi'),
+          this.crawlAirQuality('hcm'),
+          this.crawlAirQuality('danang'),
           (async () => {
             for (const cityKey of ['hanoi', 'hcm', 'danang']) {
               await this.fetchTomTomIncidents(cityKey);
@@ -573,7 +578,7 @@ class LocalUrbanBot extends EventEmitter {
         if (fs.existsSync(CROWDSOURCE_FILE)) {
           try {
             crowdsourced = JSON.parse(await fs.promises.readFile(CROWDSOURCE_FILE, 'utf-8')) || [];
-          } catch (e) {}
+          } catch (e) { }
         }
 
         const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
@@ -585,11 +590,13 @@ class LocalUrbanBot extends EventEmitter {
         // Ghi lại tệp đã dọn dẹp
         try {
           await fs.promises.writeFile(CROWDSOURCE_FILE, JSON.stringify(activeCrowdsourced, null, 2), 'utf-8');
-        } catch (e) {}
+        } catch (e) { }
 
-        // Phân tách báo cáo cộng đồng theo đúng bản chất: ngập lụt vs giao thông/sự cố
+        // Phân tách báo cáo cộng đồng theo đúng bản chất: ngập lụt vs khói bụi/ô nhiễm vs giao thông/sự cố
         const crowdFloods = activeCrowdsourced.filter(c => !c.type || c.type === 'flood');
-        const crowdTraffics = activeCrowdsourced.filter(c => c.type && c.type !== 'flood');
+        const crowdAirHazards = activeCrowdsourced.filter(c => c.type === 'air_hazard');
+        const crowdTraffics = activeCrowdsourced.filter(c => c.type && c.type !== 'flood' && c.type !== 'air_hazard');
+        this.cachedData.airHazards = crowdAirHazards;
 
         // Gộp tin VOV có địa điểm thành sự cố trên bản đồ (chỉ map khi thuộc nút giao trọng điểm và đúng ngữ cảnh giao thông)
         const vovIncidents = [];
@@ -633,6 +640,31 @@ class LocalUrbanBot extends EventEmitter {
 
         const actualJams = this.cachedData.trafficIncidents.filter(t => t.isJam === true);
         const roadworks = this.cachedData.trafficIncidents.filter(t => t.type === 'roadwork' || t.type === 'road_closure');
+
+        // Gắn chỉ số không khí AQI/PM2.5 vào từng trạm thời tiết để live_urban_cache.json sẵn sàng 24/7 cho GitHub Pages
+        ['hanoi', 'hcm', 'danang'].forEach(ck => {
+          const aqCity = (this.cachedData.airQuality || {})[ck];
+          const stList = (this.cachedData.weatherStations || {})[ck];
+          if (aqCity && Array.isArray(stList) && stList.length > 0) {
+            const jams = (this.cachedData.trafficIncidents || []).filter(t => t.isJam && (!t.city || t.city === ck));
+            const hazards = (this.cachedData.airHazards || []).filter(h => !h.city || h.city === ck);
+            this.cachedData.weatherStations[ck] = stList.map(st => {
+              const rain1h = Number(st.rain1h || 0);
+              const rainFactor = rain1h >= 10 ? 0.78 : (rain1h >= 3 ? 0.86 : (rain1h >= 1 ? 0.93 : 1.0));
+              const jamNear = jams.filter(j => Math.hypot((st.lat - j.lat) * 111, (st.lng - j.lng) * 103) <= 1.5).length;
+              const hazNear = hazards.filter(h => Math.hypot((st.lat - h.lat) * 111, (st.lng - h.lng) * 103) <= 1.2).length;
+              const effAqi = Math.max(10, Math.min(500, Math.round(aqCity.aqi * rainFactor + Math.min(28, jamNear * 9) + Math.min(60, hazNear * 35))));
+              const ratio = aqCity.aqi > 0 ? (effAqi / aqCity.aqi) : 1;
+              const effPm25 = Number((aqCity.pm25 * Math.max(0.65, Math.min(1.85, ratio))).toFixed(1));
+              return {
+                ...st,
+                aqi: effAqi,
+                pm25: effPm25,
+                forecastAqi: aqCity.forecastAqi || [effAqi, effAqi, effAqi]
+              };
+            });
+          }
+        });
 
         // Cập nhật thống kê & phiên bản schema sự cố giao thông
         this.cachedData._trafficSchemaVersion = 2;
@@ -706,7 +738,7 @@ class LocalUrbanBot extends EventEmitter {
               lastUpdated: this.cachedData.lastUpdated
             }
           });
-        } catch (_logErr) {}
+        } catch (_logErr) { }
 
         // Lưu vào đĩa cache thời gian thực
         try {
@@ -1207,40 +1239,40 @@ class LocalUrbanBot extends EventEmitter {
 
       const fallbackIncidents = isNightTime
         ? [
-            {
-              id: `incident-night-${cityKey}-1`,
-              city: cityKey,
-              lat: city.lat + 0.015,
-              lng: city.lng + 0.015,
-              type: 'roadwork',
-              categoryName: 'Công trường thi công ban đêm',
-              icon: '🚧',
-              isJam: false,
-              description: `🚧 Công trường trải thảm nhựa mặt đường ban đêm - Khu vực ${city.name}`,
-              delaySeconds: 60,
-              speedKmh: 40,
-              source: 'Giám sát hạ tầng đô thị ban đêm',
-              updated_at: new Date().toISOString()
-            }
-          ]
+          {
+            id: `incident-night-${cityKey}-1`,
+            city: cityKey,
+            lat: city.lat + 0.015,
+            lng: city.lng + 0.015,
+            type: 'roadwork',
+            categoryName: 'Công trường thi công ban đêm',
+            icon: '🚧',
+            isJam: false,
+            description: `🚧 Công trường trải thảm nhựa mặt đường ban đêm - Khu vực ${city.name}`,
+            delaySeconds: 60,
+            speedKmh: 40,
+            source: 'Giám sát hạ tầng đô thị ban đêm',
+            updated_at: new Date().toISOString()
+          }
+        ]
         : CORE_INTERSECTIONS_GEO
-            .filter(s => s.city === cityKey)
-            .slice(0, 3)
-            .map((s, idx) => ({
-              id: `incident-sim-${cityKey}-${idx}`,
-              city: cityKey,
-              lat: s.lat,
-              lng: s.lng,
-              type: 'traffic_jam',
-              categoryName: 'Ùn ứ phương tiện',
-              icon: '🚗',
-              isJam: true,
-              description: `🚗 Lưu lượng xe tăng cao tại ${s.name} (${s.area})`,
-              delaySeconds: 300,
-              speedKmh: 12,
-              source: 'Phân tích dữ liệu VOV & Cảm biến giao thông',
-              updated_at: new Date().toISOString()
-            }));
+          .filter(s => s.city === cityKey)
+          .slice(0, 3)
+          .map((s, idx) => ({
+            id: `incident-sim-${cityKey}-${idx}`,
+            city: cityKey,
+            lat: s.lat,
+            lng: s.lng,
+            type: 'traffic_jam',
+            categoryName: 'Ùn ứ phương tiện',
+            icon: '🚗',
+            isJam: true,
+            description: `🚗 Lưu lượng xe tăng cao tại ${s.name} (${s.area})`,
+            delaySeconds: 300,
+            speedKmh: 12,
+            source: 'Phân tích dữ liệu VOV & Cảm biến giao thông',
+            updated_at: new Date().toISOString()
+          }));
 
       this.cachedData.trafficIncidents = [
         ...this.cachedData.trafficIncidents.filter(item => item.city !== cityKey || String(item.id || '').startsWith('crowd-')),
@@ -1255,7 +1287,7 @@ class LocalUrbanBot extends EventEmitter {
     if (fs.existsSync(CROWDSOURCE_FILE)) {
       try {
         reports = JSON.parse(fs.readFileSync(CROWDSOURCE_FILE, 'utf-8')) || [];
-      } catch (e) {}
+      } catch (e) { }
     }
 
     const rType = report.type || 'flood';
@@ -1263,6 +1295,7 @@ class LocalUrbanBot extends EventEmitter {
     const rawLocName = report.locationName || 'Điểm do cộng đồng báo cáo';
     const locName = String(rawLocName).replace(/[<>]/g, '').slice(0, 150);
     const isJamReport = rType === 'traffic_jam';
+    const isAirHazard = rType === 'air_hazard';
 
     const newReport = {
       id: `crowd-${Date.now()}`,
@@ -1276,29 +1309,37 @@ class LocalUrbanBot extends EventEmitter {
       passable_motorbike: rType === 'flood' ? (depthVal < 20) : true,
       passable_car: rType === 'flood' ? (depthVal < 35) : (rType !== 'road_closure'),
       isJam: isJamReport,
+      aqiBoost: isAirHazard ? 45 : 0,
       confirmations: 1,
       clearVotes: 0,
       isVerified: false,
-      categoryName: isJamReport ? 'Báo cáo ùn tắc cộng đồng' : (rType === 'hazard' ? 'Cảnh báo vật cản cộng đồng' : 'Điểm ngập cộng đồng'),
-      icon: rType === 'flood' ? '🌊' : (isJamReport ? '🚗' : '⚠️'),
-      description: isJamReport
-        ? `🚗 Cộng đồng báo kẹt xe tại ${locName}`
-        : (rType === 'hazard' ? `⚠️ Cộng đồng báo sự cố/vật cản tại ${locName}` : `🌊 Cộng đồng báo ngập ${depthVal}cm tại ${locName}`),
-      delaySeconds: isJamReport ? 450 : 180,
+      categoryName: isAirHazard
+        ? 'Cảnh báo khói bụi / ô nhiễm cục bộ'
+        : (isJamReport ? 'Báo cáo ùn tắc cộng đồng' : (rType === 'hazard' ? 'Cảnh báo vật cản cộng đồng' : 'Điểm ngập cộng đồng')),
+      icon: isAirHazard ? '' : (rType === 'flood' ? '🌊' : (isJamReport ? '🚗' : '⚠️')),
+      description: isAirHazard
+        ? `Cộng đồng báo khói bụi / ô nhiễm không khí nặng tại ${locName}`
+        : (isJamReport
+          ? `🚗 Cộng đồng báo kẹt xe tại ${locName}`
+          : (rType === 'hazard' ? `⚠️ Cộng đồng báo sự cố/vật cản tại ${locName}` : `🌊 Cộng đồng báo ngập ${depthVal}cm tại ${locName}`)),
+      delaySeconds: isJamReport ? 450 : (isAirHazard ? 0 : 180),
       speedKmh: isJamReport ? 10 : 25,
       source: 'Cộng đồng MoveSafe',
-      pump_status: String(report.note || 'Người dân đang hỗ trợ cảnh báo').replace(/[<>]/g, ''),
-      advice: String(report.advice || 'Chú ý giảm tốc độ khi di chuyển qua đây.').replace(/[<>]/g, ''),
+      pump_status: String(report.note || (isAirHazard ? 'Phát sinh khói bụi cục bộ' : 'Người dân đang hỗ trợ cảnh báo')).replace(/[<>]/g, ''),
+      advice: String(report.advice || (isAirHazard ? 'Đeo khẩu trang lọc bụi N95 và giảm thời gian dừng chờ qua khu vực này.' : 'Chú ý giảm tốc độ khi di chuyển qua đây.')).replace(/[<>]/g, ''),
       user_name: String(report.userName || 'Tài xế ẩn danh').replace(/[<>]/g, '').slice(0, 50),
       photo_url: report.photoUrl || '',
       updated_at: new Date().toISOString()
     };
 
     reports.unshift(newReport);
-    fs.promises.writeFile(CROWDSOURCE_FILE, JSON.stringify(reports, null, 2), 'utf-8').catch(() => {});
+    fs.promises.writeFile(CROWDSOURCE_FILE, JSON.stringify(reports, null, 2), 'utf-8').catch(() => { });
 
     if (newReport.type === 'flood') {
       this.cachedData.floodPoints.unshift(newReport);
+    } else if (newReport.type === 'air_hazard') {
+      if (!Array.isArray(this.cachedData.airHazards)) this.cachedData.airHazards = [];
+      this.cachedData.airHazards.unshift(newReport);
     } else {
       this.cachedData.trafficIncidents.unshift(newReport);
     }
@@ -1315,7 +1356,7 @@ class LocalUrbanBot extends EventEmitter {
       trafficAlerts: this.cachedData.trafficIncidents.length + (this.cachedData.vovTrafficNews || []).length
     };
 
-    this.saveCacheFiles(this.cachedData).catch(() => {});
+    this.saveCacheFiles(this.cachedData).catch(() => { });
     this.emit('data:updated', this.cachedData);
     return newReport;
   }
@@ -1326,7 +1367,7 @@ class LocalUrbanBot extends EventEmitter {
     if (fs.existsSync(CROWDSOURCE_FILE)) {
       try {
         reports = JSON.parse(fs.readFileSync(CROWDSOURCE_FILE, 'utf-8')) || [];
-      } catch (e) {}
+      } catch (e) { }
     }
 
     const report = reports.find(r => String(r.id) === String(id));
@@ -1344,6 +1385,9 @@ class LocalUrbanBot extends EventEmitter {
       reports = reports.filter(r => String(r.id) !== String(id));
       this.cachedData.floodPoints = this.cachedData.floodPoints.filter(f => String(f.id) !== String(id));
       this.cachedData.trafficIncidents = this.cachedData.trafficIncidents.filter(t => String(t.id) !== String(id));
+      if (Array.isArray(this.cachedData.airHazards)) {
+        this.cachedData.airHazards = this.cachedData.airHazards.filter(a => String(a.id) !== String(id));
+      }
     } else {
       // Cập nhật lại trong mảng in-memory
       const inFlood = this.cachedData.floodPoints.find(f => String(f.id) === String(id));
@@ -1358,10 +1402,18 @@ class LocalUrbanBot extends EventEmitter {
         inTraffic.clearVotes = report.clearVotes;
         inTraffic.isVerified = report.isVerified;
       }
+      const inAir = Array.isArray(this.cachedData.airHazards)
+        ? this.cachedData.airHazards.find(a => String(a.id) === String(id))
+        : null;
+      if (inAir) {
+        inAir.confirmations = report.confirmations;
+        inAir.clearVotes = report.clearVotes;
+        inAir.isVerified = report.isVerified;
+      }
     }
 
-    fs.promises.writeFile(CROWDSOURCE_FILE, JSON.stringify(reports, null, 2), 'utf-8').catch(() => {});
-    this.saveCacheFiles(this.cachedData).catch(() => {});
+    fs.promises.writeFile(CROWDSOURCE_FILE, JSON.stringify(reports, null, 2), 'utf-8').catch(() => { });
+    this.saveCacheFiles(this.cachedData).catch(() => { });
     this.emit('data:updated', this.cachedData);
     return report;
   }
@@ -1492,6 +1544,69 @@ class LocalUrbanBot extends EventEmitter {
       console.log(`[Bot] ✓ Đã nạp thời tiết cho ${mapped.length} trạm quận tại ${cityKey.toUpperCase()}`);
     } catch (err) {
       console.warn(`[Bot] Không thể cào thời tiết trạm ${cityKey}:`, err.message);
+    }
+  }
+
+  // Cào dữ liệu chất lượng không khí (US AQI, PM2.5, PM10, NO2, dự báo +3h) từ Open-Meteo Air Quality API
+  async crawlAirQuality(cityKey = 'hanoi') {
+    const cityCenters = {
+      hanoi: { lat: 21.0285, lng: 105.8542 },
+      hcm: { lat: 10.7769, lng: 106.7008 },
+      danang: { lat: 16.0544, lng: 108.2022 }
+    };
+    const center = cityCenters[cityKey];
+    if (!center) return;
+
+    try {
+      const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${center.lat}&longitude=${center.lng}&current=us_aqi,pm2_5,pm10,nitrogen_dioxide,ozone&hourly=us_aqi,pm2_5&past_days=3&forecast_hours=6&timezone=Asia%2FBangkok`;
+      let response = null;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          response = await axios.get(url, { timeout: 10000 });
+          break;
+        } catch (retryErr) {
+          if (attempt === 2) throw retryErr;
+          await new Promise(r => setTimeout(r, 1000));
+        }
+      }
+
+      const data = response.data || {};
+      const curr = data.current || {};
+      const hTimes = Array.isArray(data.hourly?.time) ? data.hourly.time : [];
+      const hAqi = Array.isArray(data.hourly?.us_aqi) ? data.hourly.us_aqi : [];
+      const hPm25 = Array.isArray(data.hourly?.pm2_5) ? data.hourly.pm2_5 : [];
+
+      const currPrefix = typeof curr.time === 'string' ? curr.time.slice(0, 13) : '';
+      let currIdx = currPrefix ? hTimes.findIndex(t => String(t).startsWith(currPrefix)) : -1;
+      if (currIdx < 0 && hTimes.length > 0) currIdx = Math.max(0, hTimes.length - 6);
+
+      const histAqi = hAqi.slice(0, Math.max(1, currIdx)).filter(v => typeof v === 'number' && Number.isFinite(v));
+      const histPm = hPm25.slice(0, Math.max(1, currIdx)).filter(v => typeof v === 'number' && Number.isFinite(v));
+
+      const aqi = Math.max(0, Math.round(Number(curr.us_aqi) || 55));
+      const pm25 = Number((Number(curr.pm2_5) || 16).toFixed(1));
+      const pm10 = Number((Number(curr.pm10) || pm25 * 1.45).toFixed(1));
+      const no2 = Number((Number(curr.nitrogen_dioxide) || 18).toFixed(1));
+      const ozone = Number((Number(curr.ozone) || 35).toFixed(1));
+
+      if (!this.cachedData.airQuality) this.cachedData.airQuality = {};
+      this.cachedData.airQuality[cityKey] = {
+        city: cityKey,
+        aqi,
+        pm25,
+        pm10,
+        no2,
+        ozone,
+        whoRatio: Number((pm25 / 15).toFixed(1)),
+        avg3dAqi: histAqi.length > 0 ? Math.round(histAqi.reduce((s, v) => s + v, 0) / histAqi.length) : aqi,
+        avg3dPm25: histPm.length > 0 ? Number((histPm.reduce((s, v) => s + v, 0) / histPm.length).toFixed(1)) : pm25,
+        forecastAqi: [1, 2, 3].map(off => (typeof hAqi[currIdx + off] === 'number' ? Math.round(hAqi[currIdx + off]) : aqi)),
+        forecastPm25: [1, 2, 3].map(off => (typeof hPm25[currIdx + off] === 'number' ? Number(hPm25[currIdx + off].toFixed(1)) : pm25)),
+        updated_at: new Date().toISOString()
+      };
+      console.log(`[Bot] ✓ Đã nạp chất lượng không khí ${cityKey.toUpperCase()}: US AQI ${aqi}, PM2.5 ${pm25} µg/m³`);
+    } catch (err) {
+      console.warn(`[Bot] Không thể cào AQI ${cityKey}:`, err.message);
     }
   }
 
@@ -1657,8 +1772,8 @@ class LocalUrbanBot extends EventEmitter {
 
         const nearestThree = (geoStations.length > 0 && Number.isFinite(st.lat) && Number.isFinite(st.lng))
           ? [...geoStations]
-              .sort((a, b) => Math.hypot(a.lat - st.lat, a.lng - st.lng) - Math.hypot(b.lat - st.lat, b.lng - st.lng))
-              .slice(0, 3)
+            .sort((a, b) => Math.hypot(a.lat - st.lat, a.lng - st.lng) - Math.hypot(b.lat - st.lat, b.lng - st.lng))
+            .slice(0, 3)
           : [];
 
         for (let step = 1; step <= offsetHours; step++) {
@@ -1871,7 +1986,7 @@ class LocalUrbanBot extends EventEmitter {
           sampleTraffic: predictedTraffic.slice(0, 4).map(t => ({ roadName: t.roadName, level: t.level, speedKmh: t.speedKmh, delaySeconds: t.delaySeconds, confidence: t.confidence }))
         }
       });
-    } catch (_logErr) {}
+    } catch (_logErr) { }
 
     return resultPayload;
   }

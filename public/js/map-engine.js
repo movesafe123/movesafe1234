@@ -14,6 +14,8 @@ class MapEngine {
       floodMarkers: null,
       trafficMarkers: null,
       weatherMarkers: null,
+      aqiOverlay: null,
+      airHazards: null,
       routeSafeOutline: null,
       routeSafe: null,
       routeDanger: null,
@@ -21,6 +23,7 @@ class MapEngine {
     };
     this.currentBase = 'standard';
     this.weatherVisible = false; // Mặc định tắt để bản đồ sạch thoáng, chỉ bật khi người dùng bấm nút Thời tiết phường
+    this.aqiVisible = false;
     this.trafficVisible = true;
     this.floodVisible = true;
     this.evVisible = false; // Mặc định tắt, chỉ bật khi chọn xe điện hoặc bấm chip trạm sạc
@@ -71,7 +74,9 @@ class MapEngine {
     // Nhóm layer rốn ngập, kẹt xe và trạm thời tiết các quận
     this.layers.floodMarkers = L.layerGroup().addTo(this.map);
     this.layers.trafficMarkers = L.layerGroup().addTo(this.map);
+    this.layers.airHazards = L.layerGroup().addTo(this.map);
     this.layers.weatherMarkers = L.layerGroup(); // Không addTo ngay từ đầu vì mặc định ẩn để bản đồ thoáng
+    this.layers.aqiOverlay = L.layerGroup(); // Lớp phủ ô nhiễm không khí AQI (tùy chọn bật)
     this.layers.evLayer = L.layerGroup(); // Không addTo(this.map) ngay từ đầu
 
     // Tự động kiểm soát hiển thị theo mức Zoom (Chỉ chạy khi kết thúc zoom để giữ 60fps mượt mà)
@@ -387,14 +392,15 @@ class MapEngine {
       const customIcon = L.divIcon({
         className: 'gm-weather-pin-container',
         html: `
-          <div class="gm-weather-pin ${riskClass}" title="${st.name}: ${st.temp}°C, ${st.description}">
+          <div class="gm-weather-pin ${riskClass}" title="${st.name}: ${st.temp}°C, ${st.description}${Number.isFinite(Number(st.aqi)) ? `, US AQI ${st.aqi}` : ''}">
+            ${st.aqiColor ? `<span class="gm-wp-aqi-dot" style="background:${st.aqiColor};" title="US AQI ${st.aqi} (${st.aqiLabel || ''})"></span>` : ''}
             <span class="gm-wp-name">${wardName}</span>
             <span class="gm-wp-temp">${st.temp}°</span>
             <span class="gm-wp-rain">${rainText}</span>
           </div>
         `,
-        iconSize: [115, 26],
-        iconAnchor: [58, 13]
+        iconSize: [122, 26],
+        iconAnchor: [61, 13]
       });
 
       const marker = L.marker([st.lat, st.lng], { icon: customIcon });
@@ -470,7 +476,8 @@ class MapEngine {
           <div><strong>Lượng mưa 1h:</strong> ${st.rain1h} mm</div>
           <div><strong>Độ ẩm:</strong> ${st.humidity}%</div>
           <div><strong>Tốc độ gió:</strong> ${st.windSpeed} km/h</div>
-          <div><strong>Cập nhật:</strong> Trực tuyến 24/7</div>
+          <div><strong>Không khí:</strong> ${Number.isFinite(Number(st.aqi)) ? `<span style="color:${st.aqiColor || '#0f172a'}; font-weight:700;">AQI ${st.aqi} (${st.aqiLabel || ''})</span>` : 'Đang cập nhật'}</div>
+          ${Number.isFinite(Number(st.pm25)) ? `<div style="grid-column: 1 / -1; color:#475569;"><strong>Bụi mịn PM2.5:</strong> ${st.pm25} µg/m³ ${st.whoRatio ? `(Gấp ${st.whoRatio}x ngưỡng WHO)` : ''}</div>` : ''}
         </div>
 
         ${extraInfoHtml}
@@ -845,6 +852,128 @@ class MapEngine {
     if (!this.map) return;
     this.weatherVisible = show;
     this.handleZoomLevel(true);
+  }
+
+  toggleAqiOverlay(show) {
+    if (!this.map || !this.layers.aqiOverlay) return;
+    this.aqiVisible = Boolean(show);
+    const legendEl = typeof document !== 'undefined' ? document.getElementById('gm-aqi-legend') : null;
+    if (legendEl) legendEl.style.display = this.aqiVisible ? 'flex' : 'none';
+    if (this.aqiVisible) {
+      if (!this.map.hasLayer(this.layers.aqiOverlay)) {
+        this.map.addLayer(this.layers.aqiOverlay);
+      }
+      if (this._lastAqiStations && this._lastAqiStations.length > 0) {
+        this.renderAqiOverlay(this._lastAqiStations, this._lastCityAirQuality);
+      }
+    } else if (this.map.hasLayer(this.layers.aqiOverlay)) {
+      this.map.removeLayer(this.layers.aqiOverlay);
+    }
+  }
+
+  renderAqiOverlay(stations = [], cityAirQuality = null) {
+    if (!this.layers.aqiOverlay) return;
+    this._lastAqiStations = Array.isArray(stations) ? stations : [];
+    this._lastCityAirQuality = cityAirQuality;
+    this.layers.aqiOverlay.clearLayers();
+
+    const list = this._lastAqiStations;
+    if (!list.length && cityAirQuality && Number.isFinite(Number(cityAirQuality.aqi))) {
+      return;
+    }
+
+    // Lấy tối đa 1 trạm đại diện cho mỗi quận/khu vực để vòng phủ AQI mịn thoáng, không chồng đè rối mắt
+    const seenDistricts = new Set();
+    const zoneStations = [];
+    for (const st of list) {
+      const key = st.district || st.ward || st.id;
+      if (!seenDistricts.has(key)) {
+        seenDistricts.add(key);
+        zoneStations.push(st);
+      }
+    }
+
+    zoneStations.forEach(st => {
+      const aqi = Number.isFinite(Number(st.aqi)) ? Number(st.aqi) : Number(cityAirQuality?.aqi || 68);
+      const pm25 = Number.isFinite(Number(st.pm25)) ? Number(st.pm25) : Number(cityAirQuality?.pm25 || 20);
+      const cat = (typeof window !== 'undefined' && window.weatherService && typeof window.weatherService.classifyAqi === 'function')
+        ? window.weatherService.classifyAqi(aqi)
+        : { color: '#eab308', label: 'Trung bình', maskAdvice: 'Đeo khẩu trang chống bụi đường' };
+      const whoRatio = st.whoRatio || Number((pm25 / 15).toFixed(1));
+
+      const circle = L.circle([st.lat, st.lng], {
+        radius: 1750,
+        color: cat.color,
+        weight: 1.2,
+        opacity: 0.5,
+        fillColor: cat.color,
+        fillOpacity: 0.16
+      });
+
+      const safeName = (st.name || st.ward || 'Khu vực').replace(/'/g, "\\'");
+      circle.bindPopup(`
+        <div style="font-family: var(--font-family); min-width: 235px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+            <span style="font-size:11px; font-weight:700; color:${cat.color}; text-transform:uppercase;">Chất lượng không khí</span>
+            <span style="background:${cat.color}; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px;">AQI ${aqi}</span>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:#0f172a; margin-bottom:4px;">${st.name || st.ward}</div>
+          <div style="font-size:12px; color:#334155; margin-bottom:6px;">
+            Mức độ: <strong style="color:${cat.color};">${cat.label}</strong> • PM2.5: <strong>${pm25} µg/m³</strong> (${whoRatio}x WHO)
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">${cat.maskAdvice}</div>
+          <button type="button" style="width:100%; background:#1a73e8; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:11.5px; font-weight:600; cursor:pointer;"
+            onclick="window.appState && window.appState.openCommuteComfortModal(${st.lat}, ${st.lng}, '${safeName}')">
+            Xem chi tiết sức khỏe & 15P
+          </button>
+        </div>
+      `);
+
+      this.layers.aqiOverlay.addLayer(circle);
+    });
+
+    if (this.aqiVisible && this.map && !this.map.hasLayer(this.layers.aqiOverlay)) {
+      this.map.addLayer(this.layers.aqiOverlay);
+    }
+  }
+
+  renderAirHazards(hazards = []) {
+    if (!this.layers.airHazards) return;
+    this.layers.airHazards.clearLayers();
+    if (!Array.isArray(hazards) || hazards.length === 0) return;
+
+    hazards.forEach(h => {
+      if (!Number.isFinite(Number(h.lat)) || !Number.isFinite(Number(h.lng))) return;
+      const icon = L.divIcon({
+        className: 'gm-air-hazard-pin-container',
+        html: `
+          <div class="gm-air-hazard-pin" title="${h.name || 'Điểm khói bụi cục bộ'}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+            </svg>
+          </div>
+        `,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      const marker = L.marker([Number(h.lat), Number(h.lng)], { icon });
+      marker.bindPopup(`
+        <div style="font-family: var(--font-family); min-width: 225px;">
+          <div style="font-size:11px; font-weight:700; color:#7e22ce; text-transform:uppercase; margin-bottom:4px;">Cảnh báo khói bụi cộng đồng</div>
+          <div style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:4px;">${h.name || 'Điểm phát sinh khói bụi'}</div>
+          <div style="font-size:12px; color:#475569; margin-bottom:6px;">${h.description || 'Khu vực có khói bụi công trường / đốt rác cục bộ.'}</div>
+          <div style="font-size:11px; color:#64748b; margin-bottom:8px;">Xác nhận: <strong>${h.confirmations || 1}</strong> • Báo hết khói: <strong>${h.clearVotes || 0}</strong></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" style="flex:1; background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; border-radius:6px; padding:5px 8px; font-size:11px; font-weight:600; cursor:pointer;"
+              onclick="window.crowdsourceService && window.crowdsourceService.voteReport('${h.id}', 'up')">Còn khói bụi</button>
+            <button type="button" style="flex:1; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:6px; padding:5px 8px; font-size:11px; font-weight:600; cursor:pointer;"
+              onclick="window.crowdsourceService && window.crowdsourceService.voteReport('${h.id}', 'down')">Đã thoáng</button>
+          </div>
+        </div>
+      `);
+      this.layers.airHazards.addLayer(marker);
+    });
   }
 
   switchBaseMap(type) {

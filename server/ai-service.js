@@ -272,7 +272,15 @@ class AIAssistantService {
       recommendedVerdict = `GIẢI THÍCH SỰ KIỆN: Khu vực ${liveEvents.venue || 'Mỹ Đình'} đông đúc do diễn ra đại nhạc hội / sự kiện giải trí lớn theo ghi nhận từ báo chí chính thống (${sources || 'VOV.VN, VietNamNet'}).`;
     } else 
     if (activeFloods.length === 0 || maxFloodCm === 0) {
-      recommendedVerdict = `AN TÂM LƯU THÔNG: Toàn bộ các trục đường và trạm đo hiện khô ráo 100% (0cm ngập). ${vehicleDisplayName} lưu thông an toàn tuyệt đối, không có rủi ro chết máy hay ngập nước.`;
+      const aqObj = mergedData.cityAirQuality;
+      const aqVal = aqObj && Number.isFinite(Number(aqObj.aqi)) ? Math.round(aqObj.aqi) : null;
+      const isAirBad = Boolean(aqVal !== null && (mergedData.sensitiveGroupMode ? aqVal >= 101 : aqVal >= 151));
+      const isTwoWheelerVerdict = vKey === 'motorbike' || vKey === 'ebike' || subType === 'scooter';
+      if (isAirBad) {
+        recommendedVerdict = `MẶT ĐƯỜNG KHÔ RÁO — CẢNH BÁO KHÔNG KHÍ XẤU (US AQI ${aqVal}): Đường sá khô ráo 0cm ngập (an toàn động cơ cho ${vehicleDisplayName}), nhưng bụi mịn PM2.5 đang ở mức cao. ${isTwoWheelerVerdict ? 'Bắt buộc đeo khẩu trang N95/KF94 khi đi xe máy.' : 'Nên bật lấy gió trong trong cabin ô tô.'}`;
+      } else {
+        recommendedVerdict = `AN TÂM LƯU THÔNG: Toàn bộ các trục đường và trạm đo hiện khô ráo 100% (0cm ngập). ${vehicleDisplayName} lưu thông an toàn tuyệt đối, không có rủi ro chết máy hay ngập nước.`;
+      }
     } else if (isSafe) {
       recommendedVerdict = `LƯU THÔNG CẨN TRỌNG: Ghi nhận ngập nông nhẹ ~${maxFloodCm}cm tại ${worstFlood?.name || 'một số điểm'}, vẫn trong ngưỡng an toàn (${safeLimit}cm) của ${vehicleDisplayName}.`;
     } else {
@@ -465,8 +473,12 @@ class AIAssistantService {
       ? webState.weatherStations
       : serverStations;
 
-    // 5. Cảnh báo KTTV
+    // 5. Cảnh báo KTTV & Chất lượng không khí AQI
     const weatherAlerts = serverData.weatherAlerts || [];
+    const cityAirQuality = webState.cityAirQuality || (serverData.airQuality || {})[city] || null;
+    const airHazards = Array.isArray(webState.airHazards) && webState.airHazards.length > 0
+      ? webState.airHazards
+      : (serverData.airHazards || []).filter(h => !h.city || h.city === city);
 
     return {
       allFloods,
@@ -475,6 +487,9 @@ class AIAssistantService {
       vovNews,
       cityStations,
       weatherAlerts,
+      cityAirQuality,
+      airHazards,
+      sensitiveGroupMode: Boolean(webState.sensitiveGroupMode),
       isSimulationMode: Boolean(webState.isSimulationMode),
       predictionOffsetHours: Number(webState.predictionOffsetHours) || 0,
       currentVehicle: webState.currentVehicle || 'motorbike',
@@ -732,6 +747,13 @@ class AIAssistantService {
     }
     if (weatherAlerts.length > 0) {
       lines.push(`  - Cảnh báo KTTV: ${weatherAlerts.slice(0, 2).map(a => a.content || a.title).join(' | ')}`);
+    }
+    if (mergedData.cityAirQuality && Number.isFinite(Number(mergedData.cityAirQuality.aqi))) {
+      const aq = mergedData.cityAirQuality;
+      lines.push(`  - Chất lượng Không khí (${cityName}): US AQI ${Math.round(aq.aqi)} (${aq.category?.label || ''}), PM2.5 ${aq.pm25 || '--'} µg/m³ (${aq.whoRatio || '--'}x WHO)${mergedData.sensitiveGroupMode ? ' [Nhóm nhạy cảm đang bật]' : ''}.`);
+    }
+    if (Array.isArray(mergedData.airHazards) && mergedData.airHazards.length > 0) {
+      lines.push(`  - Điểm khói bụi cục bộ cộng đồng báo cáo: ${mergedData.airHazards.slice(0, 3).map(h => h.name).join(', ')}.`);
     }
 
     // 5. Hồ sơ Địa phương Phường/Xã Hà Nội (nếu khớp)
@@ -1593,6 +1615,28 @@ QUY TẮC CẤM:
           lng: matchedWard.lng,
           name: matchedWard.name
         },
+        followUps
+      });
+    }
+
+    // 2c. Hỏi về Ô nhiễm không khí, AQI, bụi mịn PM2.5, khẩu trang, chạy bộ ngoài trời
+    if (/(?:ô nhiễm|aqi|bụi mịn|pm2\.?5|không khí|khẩu trang|chạy bộ)/i.test(lower) && !lower.includes('từ ') && !lower.includes('đến ')) {
+      const aq = mergedData.cityAirQuality || {};
+      const aqiVal = Number.isFinite(Number(aq.aqi)) ? Math.round(aq.aqi) : 78;
+      const pm25Val = aq.pm25 || 24;
+      const whoRatio = aq.whoRatio || Number((pm25Val / 15).toFixed(1));
+      const isSens = Boolean(mergedData.sensitiveGroupMode);
+      const isBad = isSens ? aqiVal >= 101 : aqiVal >= 151;
+      const forecastText = Array.isArray(aq.forecastAqi) && aq.forecastAqi.length >= 3
+        ? `\n• **Dự báo 3 giờ tới**: +1h AQI ${aq.forecastAqi[0]} → +2h AQI ${aq.forecastAqi[1]} → +3h AQI ${aq.forecastAqi[2]}.`
+        : '';
+
+      return formatLocalResult({
+        text: `**Chất lượng Không khí & Sức khỏe Di chuyển (${cityName})**:\n\n` +
+              `• **US AQI hiện tại**: **${aqiVal}** — Mức **${aqiVal >= 201 ? 'Rất xấu' : (aqiVal >= 151 ? 'Xấu' : (aqiVal >= 101 ? 'Kém' : (aqiVal >= 51 ? 'Trung bình' : 'Tốt')))}**${isSens ? ' *(Chế độ Nhóm nhạy cảm)*' : ''}.\n` +
+              `• **Bụi mịn PM2.5**: **${pm25Val} µg/m³** (cao gấp **${whoRatio} lần** khuyến cáo 24h của WHO).${forecastText}\n` +
+              `• **Khuyến nghị**: ${isBad ? 'Xe máy nên đeo khẩu trang lọc bụi N95/KF94, hạn chế tập thể dục ngoài trời; ô tô bật chế độ lấy gió trong.' : 'Không khí ở mức chấp nhận được, có thể di chuyển bình thường.'}`,
+        action: { type: 'SHOW_AQI_LAYER' },
         followUps
       });
     }
