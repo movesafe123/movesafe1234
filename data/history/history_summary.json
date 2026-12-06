@@ -3,62 +3,8 @@
   "retentionDays": 7,
   "totalSnapshots": 8,
   "createdAt": "2026-10-14T10:38:30.530Z",
-  "updatedAt": "2026-12-06T02:38:28.584Z",
+  "updatedAt": "2026-12-06T11:35:19.095Z",
   "snapshots": [
-    {
-      "timestamp": "2026-11-29T06:34:09.269Z",
-      "date": "2026-11-29",
-      "hour": 13,
-      "hanoi": {
-        "avgSpeedKmh": 14,
-        "congestionIndex": 4.2,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 16,
-        "congestionIndex": 5,
-        "maxRainMm": 5,
-        "activeFloodSpots": [
-          {
-            "id": "udi-02",
-            "name": "Đường Quốc Hương - Thảo Điền (TP. Thủ Đức)",
-            "depth_cm": 12,
-            "danger_level": "medium"
-          },
-          {
-            "id": "udi-04",
-            "name": "Đường Nguyễn Văn Quá (Quận 12)",
-            "depth_cm": 10,
-            "danger_level": "medium"
-          },
-          {
-            "id": "udi-05",
-            "name": "Đường Ung Văn Khiêm (Quận Bình Thạnh)",
-            "depth_cm": 10,
-            "danger_level": "medium"
-          },
-          {
-            "id": "udi-07",
-            "name": "Đường Kha Vạn Cân - Tô Ngọc Vân (Chợ Thủ Đức)",
-            "depth_cm": 13,
-            "danger_level": "medium"
-          },
-          {
-            "id": "udi-08",
-            "name": "Đường Phan Huy Ích (Gò Vấp - Tân Bình)",
-            "depth_cm": 11,
-            "danger_level": "medium"
-          }
-        ]
-      },
-      "danang": {
-        "avgSpeedKmh": 17,
-        "congestionIndex": 2.6,
-        "maxRainMm": 0.1,
-        "activeFloodSpots": []
-      }
-    },
     {
       "timestamp": "2026-11-29T16:05:27.412Z",
       "date": "2026-11-29",
@@ -209,6 +155,29 @@
       },
       "hcm": {
         "avgSpeedKmh": 17,
+        "congestionIndex": 5,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "danang": {
+        "avgSpeedKmh": 19,
+        "congestionIndex": 3.8,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      }
+    },
+    {
+      "timestamp": "2026-12-06T11:35:19.095Z",
+      "date": "2026-12-06",
+      "hour": 18,
+      "hanoi": {
+        "avgSpeedKmh": 18,
+        "congestionIndex": 3.4,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "hcm": {
+        "avgSpeedKmh": 14,
         "congestionIndex": 5,
         "maxRainMm": 0,
         "activeFloodSpots": []
