@@ -2358,7 +2358,7 @@
     ],
     "accessComments": "Tầng hầm B2 & B3 tháp Landmark 81",
     "tomtomId": "tt-jPbGLf24RYcdo475sqbhfQ",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "vehicleTypes": [
       "ecar"
     ],
@@ -2405,7 +2405,7 @@
     ],
     "accessComments": "Tầng hầm B3 sảnh thương mại",
     "tomtomId": "tt-leJkaNT00SLa6QGnxDwu6A",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "vehicleTypes": [
       "ecar"
     ],
@@ -6169,7 +6169,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:26.974Z",
+    "lastUpdated": "2026-12-07T23:25:47.034Z",
     "tomtomId": "tt-0th4I_UuA9r-9WOcRBOq9w",
     "verifiedSources": [
       "TomTom EV"
@@ -6207,7 +6207,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:26.974Z",
+    "lastUpdated": "2026-12-07T23:25:47.034Z",
     "tomtomId": "tt-9UkZuPUAoMWcxeFe67avGw",
     "verifiedSources": [
       "TomTom EV"
@@ -6245,7 +6245,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:26.974Z",
+    "lastUpdated": "2026-12-07T23:25:47.034Z",
     "tomtomId": "tt-4p-IxsNwM2ap-oS4OS083A",
     "verifiedSources": [
       "TomTom EV"
@@ -6283,7 +6283,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-23T08:13:01.650Z",
+    "lastUpdated": "2026-12-07T23:25:47.034Z",
     "tomtomId": "tt-F0gl74ZSr_QqMOyQZM6G_Q",
     "verifiedSources": [
       "TomTom EV",
@@ -6324,7 +6324,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội VinFast EV)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.268Z",
+    "lastUpdated": "2026-12-07T23:25:47.342Z",
     "tomtomId": "tt-pOGjJBZbuaLG1SKJepECiA",
     "verifiedSources": [
       "TomTom EV"
@@ -6362,7 +6362,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội VinFast EV)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.269Z",
+    "lastUpdated": "2026-12-07T23:25:47.342Z",
     "tomtomId": "tt-K07tVtLCfnUP-mlADOAh2w",
     "verifiedSources": [
       "TomTom EV"
@@ -6400,7 +6400,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội VinFast EV)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.269Z",
+    "lastUpdated": "2026-12-07T23:25:47.342Z",
     "tomtomId": "tt-hip-rk-YgCfHDtyI-USNUQ",
     "verifiedSources": [
       "TomTom EV"
@@ -6438,7 +6438,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-UFjLvn6elJuY_C3Upqrwcw",
     "verifiedSources": [
       "TomTom EV"
@@ -6474,7 +6474,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-CkKPdz77IA2dpybmZoYUPQ",
     "verifiedSources": [
       "TomTom EV"
@@ -6510,7 +6510,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-oTA2xQ352FNRAd67MGXL3w",
     "verifiedSources": [
       "TomTom EV"
@@ -6546,7 +6546,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-BqCCzrBBvFUnXBocJ5pDBg",
     "verifiedSources": [
       "TomTom EV"
@@ -6582,7 +6582,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-6spALtx4x5FWlukQBrIXCg",
     "verifiedSources": [
       "TomTom EV"
@@ -6618,7 +6618,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-kiNgQNinA41PqX2rtw0i0A",
     "verifiedSources": [
       "TomTom EV"
@@ -6654,7 +6654,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt--0eKiX313LxbTcampar-gA",
     "verifiedSources": [
       "TomTom EV"
@@ -6690,7 +6690,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-dY_AO0jLLl3_Td_HsBbnuA",
     "verifiedSources": [
       "TomTom EV"
@@ -6726,7 +6726,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-S-WTiP065GRRMnI9qlOPWA",
     "verifiedSources": [
       "TomTom EV"
@@ -6762,7 +6762,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-H18BTSLHqFkNI0pC-lioqw",
     "verifiedSources": [
       "TomTom EV"
@@ -6798,7 +6798,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.831Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-tbzuoWM52s7OUNWS22__FA",
     "verifiedSources": [
       "TomTom EV"
@@ -6834,7 +6834,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.288Z",
     "tomtomId": "tt-aWbgnd3d5NYd7hoyNqJ8UA",
     "verifiedSources": [
       "TomTom EV"
@@ -6870,7 +6870,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-lWqjIoLkyI4akg1fN9i91A",
     "verifiedSources": [
       "TomTom EV"
@@ -6907,7 +6907,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-9XXAKTCUeY9eepoa8BzSEA",
     "verifiedSources": [
       "TomTom EV"
@@ -6943,7 +6943,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-GqTdCtHz43UJieesyMFOcQ",
     "verifiedSources": [
       "TomTom EV"
@@ -6979,7 +6979,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-Mlpehg9MHJgMjyS7IXivWg",
     "verifiedSources": [
       "TomTom EV"
@@ -7015,7 +7015,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-BQHDvYQp9tvf2mN3Tizh2Q",
     "verifiedSources": [
       "TomTom EV"
@@ -7051,7 +7051,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-ynGpndZyNJhEU4scE6lpxA",
     "verifiedSources": [
       "TomTom EV"
@@ -7087,7 +7087,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-NB9R2qHG274J5M22xgKgkg",
     "verifiedSources": [
       "TomTom EV"
@@ -7123,7 +7123,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-aYzEK-D-GuIvbYwPDQHkvw",
     "verifiedSources": [
       "TomTom EV"
@@ -7159,7 +7159,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.289Z",
     "tomtomId": "tt-fCkwb-dCauzZsIHgElSo8g",
     "verifiedSources": [
       "TomTom EV"
@@ -7195,7 +7195,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.290Z",
     "tomtomId": "tt-GHF8CZVrsqH71OHE8OOZ1w",
     "verifiedSources": [
       "TomTom EV"
@@ -7231,7 +7231,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.290Z",
     "tomtomId": "tt--OKqbYQe1LTFdHi7g3wWgA",
     "verifiedSources": [
       "TomTom EV"
@@ -7267,7 +7267,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.290Z",
     "tomtomId": "tt-XEe79pMgFtEHLFeYdZDiSA",
     "verifiedSources": [
       "TomTom EV"
@@ -7303,7 +7303,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.290Z",
     "tomtomId": "tt-1VoI9eb6LGngCItwG76m2Q",
     "verifiedSources": [
       "TomTom EV"
@@ -7339,7 +7339,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.290Z",
     "tomtomId": "tt-IVZLT5GfwVPXnJRvHlwmtw",
     "verifiedSources": [
       "TomTom EV"
@@ -7375,7 +7375,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:27.832Z",
+    "lastUpdated": "2026-12-07T23:25:48.291Z",
     "tomtomId": "tt-axa_pI8fsFJn6Zohrzn0xQ",
     "verifiedSources": [
       "TomTom EV"
@@ -7519,7 +7519,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:28.056Z",
+    "lastUpdated": "2026-12-07T23:25:48.505Z",
     "tomtomId": "tt-AoKDQGX6Xp3v45MI0nOnQA",
     "verifiedSources": [
       "TomTom EV"
@@ -7555,7 +7555,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:28.056Z",
+    "lastUpdated": "2026-12-07T23:25:48.505Z",
     "tomtomId": "tt-rjEE6xJY653fMZTqXHmicw",
     "verifiedSources": [
       "TomTom EV"
@@ -7591,7 +7591,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:28.056Z",
+    "lastUpdated": "2026-12-07T23:25:48.505Z",
     "tomtomId": "tt-evWyIqUrozA98Me8a8EBkA",
     "verifiedSources": [
       "TomTom EV"
@@ -7627,7 +7627,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:28.056Z",
+    "lastUpdated": "2026-12-07T23:25:48.505Z",
     "tomtomId": "tt-wq9yKXzTRU1NUfUYPFxQqw",
     "verifiedSources": [
       "TomTom EV"
@@ -7663,7 +7663,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-25T18:16:28.056Z",
+    "lastUpdated": "2026-12-07T23:25:48.505Z",
     "tomtomId": "tt-YLKHOtD_RZP9WOPX0qoeYA",
     "verifiedSources": [
       "TomTom EV"
@@ -7701,7 +7701,7 @@
     ],
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-11-23T08:13:01.640Z",
+    "lastUpdated": "2026-12-07T23:25:55.257Z",
     "verifiedSources": [
       "OpenStreetMap",
       "EVCS.VN"
@@ -7743,7 +7743,7 @@
     ],
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-11-23T08:13:01.647Z",
+    "lastUpdated": "2026-12-07T23:25:55.257Z",
     "verifiedSources": [
       "OpenStreetMap",
       "EVCS.VN"
@@ -7782,7 +7782,7 @@
     ],
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-11-25T18:16:42.174Z",
+    "lastUpdated": "2026-12-07T23:25:56.431Z",
     "verifiedSources": [
       "OpenStreetMap"
     ],
@@ -7818,7 +7818,7 @@
     ],
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-11-25T18:16:42.174Z",
+    "lastUpdated": "2026-12-07T23:25:56.431Z",
     "verifiedSources": [
       "OpenStreetMap"
     ],
@@ -7856,7 +7856,7 @@
     "openingHours": "24/7",
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-11-25T18:16:38.777Z",
+    "lastUpdated": "2026-12-07T23:25:54.082Z",
     "verifiedSources": [
       "OpenStreetMap"
     ],

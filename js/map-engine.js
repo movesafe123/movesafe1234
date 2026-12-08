@@ -30,6 +30,11 @@ class MapEngine {
     this.evDisplayMode = 'default'; // 'default' | 'nearby' | 'all'
     this._evNearbyFilter = null;
     this._loadedEvCity = null;
+    this._evPreparedStations = [];
+    this._evMarkerCache = new Map();
+    this._evCanvasDotCache = new Map();
+    this._evCanvasRenderer = null;
+    this._evViewportTimer = null;
   }
 
   init(containerId = 'map-container', initialCoords = [21.0285, 105.8542], zoom = 14.2) {
@@ -77,6 +82,9 @@ class MapEngine {
     this.layers.airHazards = L.layerGroup().addTo(this.map);
     this.layers.weatherMarkers = L.layerGroup(); // Không addTo ngay từ đầu vì mặc định ẩn để bản đồ thoáng
     this.layers.aqiOverlay = L.layerGroup(); // Lớp phủ ô nhiễm không khí AQI (tùy chọn bật)
+    this._evCanvasRenderer = (typeof L !== 'undefined' && typeof L.canvas === 'function')
+      ? L.canvas({ padding: 0.35 })
+      : null;
     this.layers.evLayer = L.layerGroup(); // Không addTo(this.map) ngay từ đầu
 
     // Tự động kiểm soát hiển thị theo mức Zoom (Chỉ chạy khi kết thúc zoom để giữ 60fps mượt mà)
@@ -87,6 +95,9 @@ class MapEngine {
     this.map.on('moveend', () => {
       if (this.map && this.map.getZoom() >= 15 && this.weatherVisible) {
         this.handleZoomLevel(true);
+      }
+      if (this.evVisible && this.map) {
+        this._scheduleEvViewportRender();
       }
     });
 
@@ -182,57 +193,265 @@ class MapEngine {
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  // Điều tiết hiển thị trạm sạc xe điện theo mức Zoom & Chế độ hiển thị ('default' | 'nearby' | 'all')
+  _scheduleEvViewportRender() {
+    if (this._evViewportTimer) clearTimeout(this._evViewportTimer);
+    this._evViewportTimer = setTimeout(() => {
+      this._evViewportTimer = null;
+      if (this.map && this.evVisible) {
+        this.updateEVMarkersByZoom(Math.round(this.map.getZoom()));
+      }
+    }, 90);
+  }
+
+  _prepareEvStations(stations) {
+    const coordSlotCount = new Map();
+    const prepared = [];
+    (stations || []).forEach(st => {
+      if (!st || typeof st.lat !== 'number' || typeof st.lng !== 'number') return;
+      const role = this.resolveEVStationRole(st);
+      const ck = `${st.lat.toFixed(5)},${st.lng.toFixed(5)}`;
+      const slot = coordSlotCount.get(ck) || 0;
+      coordSlotCount.set(ck, slot + 1);
+      let displayLat = st.lat;
+      let displayLng = st.lng;
+      if (slot > 0) {
+        const dir = slot % 2 === 1 ? 1 : -1;
+        const step = Math.ceil(slot / 2);
+        displayLng += dir * step * 0.000035;
+      }
+      const priority = st.geoQuality === 'needs_review'
+        ? 0
+        : (role.isSuperFast ? 4 : (role.isSwapOnly ? 3 : (role.isFast ? 2 : 1)));
+      const color = role.isSwapOnly
+        ? '#d97706'
+        : (role.isSuperFast ? '#0284c7' : (role.isFast ? '#2563eb' : '#10b981'));
+
+      prepared.push({
+        ...st,
+        _displayLat: displayLat,
+        _displayLng: displayLng,
+        _evRole: role,
+        _evPriority: priority,
+        _evColor: color
+      });
+    });
+    return prepared;
+  }
+
+  _getOrCreateEvMarker(st) {
+    const cacheKey = st.id || `${st._displayLat.toFixed(5)},${st._displayLng.toFixed(5)},${st.name || ''}`;
+    if (this._evMarkerCache.has(cacheKey)) {
+      return this._evMarkerCache.get(cacheKey);
+    }
+
+    const role = st._evRole || this.resolveEVStationRole(st);
+    const isFast = role.isFast;
+    const isSuperFast = role.isSuperFast;
+    const isSwap = role.isSwapOnly;
+    const pinClass = isSwap ? 'ev-swap' : (isSuperFast ? 'ev-super-fast' : (isFast ? 'ev-fast' : 'ev-standard'));
+
+    let primaryLabel = 'Trạm sạc';
+    let subLabel = '22kW';
+    let iconSvg = '';
+
+    if (isSwap) {
+      primaryLabel = 'Đổi pin';
+      subLabel = (st.operator || 'e-Scooter').split(/[\s(/]/)[0];
+      iconSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 21h5v-5"></path></svg>`;
+    } else {
+      primaryLabel = isSuperFast ? 'Siêu sạc' : 'Trạm sạc';
+      subLabel = st.maxPowerKw ? `${st.maxPowerKw}kW` : (isFast ? 'DC Fast' : '22kW');
+      if (role.hasSwapAlso) subLabel += ' + Pin';
+      iconSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`;
+    }
+
+    const safeTitle = String(st.name || 'Trạm sạc xe điện').replace(/"/g, '&quot;');
+    const pinHtml = `
+      <div class="gm-ev-marker ${pinClass}" title="${safeTitle} - ${subLabel}">
+        <div class="ev-marker-pill">
+          <div class="ev-marker-icon-wrap">
+            ${iconSvg}
+          </div>
+          <div class="ev-marker-content">
+            <span class="ev-marker-label">${primaryLabel}</span>
+            <span class="ev-marker-sub">${subLabel}</span>
+          </div>
+        </div>
+        <div class="ev-marker-tip"></div>
+      </div>
+    `;
+
+    const icon = L.divIcon({
+      className: 'gm-ev-pin-container',
+      html: pinHtml,
+      iconSize: [110, 36],
+      iconAnchor: [55, 34],
+      popupAnchor: [0, -32]
+    });
+
+    const marker = L.marker([st._displayLat, st._displayLng], { icon });
+    marker.bindPopup(() => this.generateEVPopupHtml(st), {
+      maxWidth: 340,
+      autoPanPadding: [20, 20]
+    });
+    marker._evStation = st;
+    this._evMarkerCache.set(cacheKey, marker);
+    return marker;
+  }
+
+  _getOrCreateEvCanvasDot(st) {
+    const cacheKey = st.id || `${st._displayLat.toFixed(5)},${st._displayLng.toFixed(5)},${st.name || ''}`;
+    if (this._evCanvasDotCache.has(cacheKey)) {
+      return this._evCanvasDotCache.get(cacheKey);
+    }
+    const color = st._evColor || '#10b981';
+    const dot = L.circleMarker([st._displayLat, st._displayLng], {
+      renderer: this._evCanvasRenderer || undefined,
+      radius: st._evPriority >= 4 ? 6.5 : 5,
+      color: '#ffffff',
+      weight: 1.5,
+      opacity: 0.95,
+      fillColor: color,
+      fillOpacity: 0.9
+    });
+    dot.bindPopup(() => this.generateEVPopupHtml(st), {
+      maxWidth: 340,
+      autoPanPadding: [20, 20]
+    });
+    dot._evStation = st;
+    this._evCanvasDotCache.set(cacheKey, dot);
+    return dot;
+  }
+
+  _buildEvClusterMarker(stationsInCell, centerLat, centerLng, currentZoom) {
+    const count = stationsInCell.length;
+    const sizeClass = count >= 30 ? 'cluster-lg' : (count >= 10 ? 'cluster-md' : 'cluster-sm');
+    const icon = L.divIcon({
+      className: 'gm-ev-cluster-wrap',
+      html: `<div class="gm-ev-cluster ${sizeClass}" title="Có ${count} trạm sạc & đổi pin — Bấm để phóng to khu vực"><span>${count}</span></div>`,
+      iconSize: [38, 38],
+      iconAnchor: [19, 19]
+    });
+    const marker = L.marker([centerLat, centerLng], { icon });
+    marker.on('click', () => {
+      if (this.map) {
+        const nextZoom = Math.min(16, Math.max(14, currentZoom + 2));
+        this.map.flyTo([centerLat, centerLng], nextZoom, { animate: true, duration: 0.45 });
+      }
+    });
+    return marker;
+  }
+
+  // Tính toán danh sách layer tối ưu cho khung nhìn hiện tại (Viewport Culling + Grid Cluster + Canvas Dots)
+  _computeVisibleEvPlan(currentZoom) {
+    const list = this._evPreparedStations || [];
+    if (!this.evVisible || list.length === 0) {
+      return { hideLayer: true, detailedPills: [], canvasDots: [], clusters: [] };
+    }
+
+    if (this.evDisplayMode === 'nearby' && this._evNearbyFilter) {
+      const { lat, lng, radiusKm, maxMarkers } = this._evNearbyFilter;
+      const allRanked = list.map(st => ({ st, dKm: this._calcEvDistKm(lat, lng, st.lat, st.lng) }));
+      allRanked.sort((a, b) => a.dKm - b.dKm);
+      const trusted = allRanked.filter(r => r.st.geoQuality !== 'needs_review');
+      const pool = trusted.filter(r => r.dKm <= Math.max(radiusKm, 6)).length >= 5 ? trusted : allRanked;
+      const inRadius = pool.filter(r => r.dKm <= radiusKm);
+      const picked = (inRadius.length >= 5
+        ? inRadius.slice(0, maxMarkers)
+        : pool.filter(r => r.dKm <= Math.max(radiusKm, 6)).slice(0, Math.min(15, maxMarkers))
+      ).map(r => r.st);
+      return { hideLayer: false, detailedPills: picked, canvasDots: [], clusters: [] };
+    }
+
+    if (currentZoom < 13 && this.evDisplayMode !== 'all') {
+      return { hideLayer: true, detailedPills: [], canvasDots: [], clusters: [] };
+    }
+
+    const bounds = this.map && typeof this.map.getBounds === 'function' ? this.map.getBounds().pad(0.2) : null;
+    const visibleStations = list.filter(st => {
+      if (this.evDisplayMode === 'default' && st.geoQuality === 'needs_review' && currentZoom < 15) return false;
+      if (!bounds) return true;
+      return bounds.contains([st._displayLat, st._displayLng]);
+    });
+
+    // Zoom < 14 (bao quát quận/thành phố hoặc bật "Hiển thị tất cả" khi zoom xa): tự động chia ô theo tỷ lệ khung nhìn (~20-45 cụm)
+    if (currentZoom < 14) {
+      const latSpan = bounds ? Math.max(0.04, bounds.getNorth() - bounds.getSouth()) : 0.18;
+      const cellDeg = Math.max(0.014, latSpan / 6);
+      const cells = new Map();
+      visibleStations.forEach(st => {
+        const gy = Math.floor(st._displayLat / cellDeg);
+        const gx = Math.floor(st._displayLng / cellDeg);
+        const key = `${gy}:${gx}`;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(st);
+      });
+
+      const clusters = [];
+      const singles = [];
+      cells.forEach(group => {
+        if (group.length >= 2) {
+          let sumLat = 0;
+          let sumLng = 0;
+          for (const s of group) {
+            sumLat += s._displayLat;
+            sumLng += s._displayLng;
+          }
+          clusters.push({
+            stations: group,
+            lat: sumLat / group.length,
+            lng: sumLng / group.length
+          });
+        } else if (group.length === 1) {
+          singles.push(group[0]);
+        }
+      });
+
+      const detailedPills = [];
+      const canvasDots = [];
+      singles.forEach(st => {
+        if (currentZoom >= 13 && st._evPriority >= 3 && detailedPills.length < 24) {
+          detailedPills.push(st);
+        } else {
+          canvasDots.push(st);
+        }
+      });
+      return { hideLayer: false, detailedPills, canvasDots, clusters };
+    }
+
+    // Zoom >= 14 (Chi tiết phố/phường): Tối đa 40-65 pill DOM theo độ ưu tiên, phần vượt ngưỡng vẽ bằng 1 lớp Canvas
+    const sorted = [...visibleStations].sort((a, b) => b._evPriority - a._evPriority);
+    const maxPills = currentZoom >= 16 ? 65 : (currentZoom === 15 ? 52 : 38);
+    const detailedPills = sorted.slice(0, maxPills);
+    const canvasDots = sorted.slice(maxPills, maxPills + 240);
+    return { hideLayer: false, detailedPills, canvasDots, clusters: [] };
+  }
+
+  // Điều tiết hiển thị trạm sạc xe điện mượt 60fps bằng Viewport Culling + Grid Cluster + Canvas Dots
   updateEVMarkersByZoom(currentZoom) {
     if (!this.layers.evLayer) return;
-    const keepVisibleOut = this.evDisplayMode === 'all' || this.evDisplayMode === 'nearby';
-    if (!this.evVisible || (currentZoom < 13 && !keepVisibleOut)) {
+    const plan = this._computeVisibleEvPlan(currentZoom);
+
+    if (plan.hideLayer) {
       if (this.map && this.map.hasLayer(this.layers.evLayer)) {
         this.map.removeLayer(this.layers.evLayer);
       }
       return;
     }
 
-    if (this.evDisplayMode === 'nearby' && this._evNearbyFilter) {
-      const { lat, lng, radiusKm, maxMarkers } = this._evNearbyFilter;
-      const allRanked = [];
-      this.layers.evLayer.eachLayer(marker => {
-        const st = marker._evStation;
-        if (!st) return;
-        const dKm = this._calcEvDistKm(lat, lng, st.lat, st.lng);
-        allRanked.push({ marker, st, dKm });
-      });
-      allRanked.sort((a, b) => a.dKm - b.dKm);
-      const trusted = allRanked.filter(r => r.st.geoQuality !== 'needs_review');
-      const pool = trusted.filter(r => r.dKm <= Math.max(radiusKm, 6)).length >= 5 ? trusted : allRanked;
-      const inRadius = pool.filter(r => r.dKm <= radiusKm);
-      const picked = inRadius.length >= 5
-        ? inRadius.slice(0, maxMarkers)
-        : pool.filter(r => r.dKm <= Math.max(radiusKm, 6)).slice(0, Math.min(15, maxMarkers));
-      const allowedSet = new Set(picked.map(r => r.marker));
-      for (const { marker } of allRanked) {
-        const el = marker.getElement();
-        if (el) el.style.display = allowedSet.has(marker) ? 'inline-flex' : 'none';
-      }
-      return;
+    if (this.map && !this.map.hasLayer(this.layers.evLayer)) {
+      this.map.addLayer(this.layers.evLayer);
     }
 
-    this.layers.evLayer.eachLayer(marker => {
-      const st = marker._evStation;
-      const el = marker.getElement();
-      if (!el || !st) return;
-
-      if (this.evDisplayMode === 'all') {
-        el.style.display = 'inline-flex';
-      } else if (st.geoQuality === 'needs_review') {
-        el.style.display = 'none';
-      } else if (currentZoom === 13) {
-        const role = this.resolveEVStationRole(st);
-        const isSuperOrSwap = (st.maxPowerKw && st.maxPowerKw >= 120) || role.isSwapOnly || (st.operator && st.operator.toLowerCase().includes('selex'));
-        el.style.display = isSuperOrSwap ? 'inline-flex' : 'none';
-      } else {
-        el.style.display = 'inline-flex';
-      }
+    this.layers.evLayer.clearLayers();
+    plan.canvasDots.forEach(st => {
+      this.layers.evLayer.addLayer(this._getOrCreateEvCanvasDot(st));
+    });
+    plan.clusters.forEach(c => {
+      this.layers.evLayer.addLayer(this._buildEvClusterMarker(c.stations, c.lat, c.lng, currentZoom));
+    });
+    plan.detailedPills.forEach(st => {
+      this.layers.evLayer.addLayer(this._getOrCreateEvMarker(st));
     });
   }
 
@@ -902,12 +1121,12 @@ class MapEngine {
       const whoRatio = st.whoRatio || Number((pm25 / 15).toFixed(1));
 
       const circle = L.circle([st.lat, st.lng], {
-        radius: 1750,
+        radius: 1150,
         color: cat.color,
-        weight: 1.2,
-        opacity: 0.5,
+        weight: 1,
+        opacity: 0.45,
         fillColor: cat.color,
-        fillOpacity: 0.16
+        fillOpacity: 0.14
       });
 
       const safeName = (st.name || st.ward || 'Khu vực').replace(/'/g, "\\'");
@@ -1030,87 +1249,18 @@ class MapEngine {
 
     if (show) {
       const currentCity = window.appState ? window.appState.currentCity : 'hanoi';
-      const needsLoad = forceReload || this._loadedEvCity !== currentCity || this.layers.evLayer.getLayers().length === 0;
+      const needsLoad = forceReload || this._loadedEvCity !== currentCity || this._evPreparedStations.length === 0;
 
       if (needsLoad && !this._evLoading && window.supabaseService) {
         this._evLoading = true;
         try {
           this.layers.evLayer.clearLayers();
+          this._evMarkerCache.clear();
+          this._evCanvasDotCache.clear();
           const stations = await window.supabaseService.getEVStations(currentCity);
           if (Array.isArray(stations)) {
             this._evStationsData = stations;
-
-            const coordSlotCount = new Map();
-            stations.forEach(st => {
-              if (typeof st.lat !== 'number' || typeof st.lng !== 'number') return;
-
-              const role = this.resolveEVStationRole(st);
-              const isFast = role.isFast;
-              const isSuperFast = role.isSuperFast;
-              const isSwap = role.isSwapOnly;
-              const pinClass = isSwap ? 'ev-swap' : (isSuperFast ? 'ev-super-fast' : (isFast ? 'ev-fast' : 'ev-standard'));
-
-              let primaryLabel = 'Trạm sạc';
-              let subLabel = '22kW';
-              let iconSvg = '';
-
-              if (isSwap) {
-                primaryLabel = 'Đổi pin';
-                subLabel = (st.operator || 'e-Scooter').split(/[\s(/]/)[0];
-                iconSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 21h5v-5"></path></svg>`;
-              } else {
-                primaryLabel = isSuperFast ? 'Siêu sạc' : 'Trạm sạc';
-                subLabel = st.maxPowerKw ? `${st.maxPowerKw}kW` : (isFast ? 'DC Fast' : '22kW');
-                if (role.hasSwapAlso) subLabel += ' + Pin';
-                iconSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`;
-              }
-
-              const safeTitle = String(st.name || 'Trạm sạc xe điện').replace(/"/g, '&quot;');
-              const pinHtml = `
-                <div class="gm-ev-marker ${pinClass}" title="${safeTitle} - ${subLabel}">
-                  <div class="ev-marker-pill">
-                    <div class="ev-marker-icon-wrap">
-                      ${iconSvg}
-                    </div>
-                    <div class="ev-marker-content">
-                      <span class="ev-marker-label">${primaryLabel}</span>
-                      <span class="ev-marker-sub">${subLabel}</span>
-                    </div>
-                  </div>
-                  <div class="ev-marker-tip"></div>
-                </div>
-              `;
-
-              const icon = L.divIcon({
-                className: 'gm-ev-pin-container',
-                html: pinHtml,
-                iconSize: [110, 36],
-                iconAnchor: [55, 34],
-                popupAnchor: [0, -32]
-              });
-
-              // Tách nhẹ theo phương ngang (~3.5m) nếu Trạm sạc & Tủ đổi pin dùng chung 1 tọa độ, tránh đẩy lệch vào nhà dân
-              const ck = `${st.lat.toFixed(5)},${st.lng.toFixed(5)}`;
-              const slot = coordSlotCount.get(ck) || 0;
-              coordSlotCount.set(ck, slot + 1);
-              let displayLat = st.lat;
-              let displayLng = st.lng;
-              if (slot > 0) {
-                const dir = slot % 2 === 1 ? 1 : -1;
-                const step = Math.ceil(slot / 2);
-                displayLng += dir * step * 0.000035;
-              }
-
-              const marker = L.marker([displayLat, displayLng], { icon: icon });
-              marker.bindPopup(() => this.generateEVPopupHtml(st), {
-                maxWidth: 340,
-                autoPanPadding: [20, 20]
-              });
-              
-              // Gắn thông tin để tìm kiếm nhanh
-              marker._evStation = st;
-              this.layers.evLayer.addLayer(marker);
-            });
+            this._evPreparedStations = this._prepareEvStations(stations);
             this._loadedEvCity = currentCity;
           }
         } catch (err) {
@@ -1120,20 +1270,14 @@ class MapEngine {
         }
       }
 
-      const keepVisibleOut = this.evDisplayMode === 'all' || this.evDisplayMode === 'nearby';
-      if (currentZoom >= 13 || keepVisibleOut) {
-        if (!this.map.hasLayer(this.layers.evLayer)) {
-          this.layers.evLayer.addTo(this.map);
-        }
-        this.updateEVMarkersByZoom(currentZoom);
-      } else {
-        if (this.map.hasLayer(this.layers.evLayer)) {
-          this.map.removeLayer(this.layers.evLayer);
-        }
-      }
+      this.updateEVMarkersByZoom(currentZoom);
     } else {
       this.evDisplayMode = 'default';
       this._evNearbyFilter = null;
+      if (this._evViewportTimer) {
+        clearTimeout(this._evViewportTimer);
+        this._evViewportTimer = null;
+      }
       if (this.map.hasLayer(this.layers.evLayer)) {
         this.map.removeLayer(this.layers.evLayer);
       }
@@ -1205,7 +1349,7 @@ class MapEngine {
     const role = this.resolveEVStationRole(st);
     const isFast = role.isFast;
     const isSwap = role.isSwapOnly;
-    
+
     const safeName = String(st.name || 'Trạm sạc xe điện').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const safeAddress = String(st.address || st.town || 'Việt Nam').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const safeOperator = String(st.operator || st.provider || 'Hệ thống đối tác').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1213,7 +1357,7 @@ class MapEngine {
     const portAvail = this.estimateEVPortAvailability(st);
     const statusText = st.isOperational !== false ? 'Đang hoạt động 24/7' : 'Đang bảo trì';
     const statusColor = st.isOperational !== false ? '#10b981' : '#f59e0b';
-    
+
     // Thẻ cổng kết nối
     let connectorsHtml = '';
     if (Array.isArray(st.connectors) && st.connectors.length > 0) {
@@ -1222,11 +1366,11 @@ class MapEngine {
           <div style="font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px;">Cổng kết nối khả dụng:</div>
           <div style="display: flex; flex-wrap: wrap; gap: 4px;">
             ${st.connectors.map(c => {
-              const isDc = (c.current === 'DC') || (c.powerKw && c.powerKw >= 50);
-              const tagClass = isDc ? 'tag-dc' : 'tag-ac';
-              const pLabel = c.powerKw ? `${c.powerKw}kW` : '';
-              return `<span class="ev-connector-tag ${tagClass}">${c.type || 'Tiêu chuẩn'} ${pLabel}</span>`;
-            }).join('')}
+        const isDc = (c.current === 'DC') || (c.powerKw && c.powerKw >= 50);
+        const tagClass = isDc ? 'tag-dc' : 'tag-ac';
+        const pLabel = c.powerKw ? `${c.powerKw}kW` : '';
+        return `<span class="ev-connector-tag ${tagClass}">${c.type || 'Tiêu chuẩn'} ${pLabel}</span>`;
+      }).join('')}
           </div>
         </div>
       `;
@@ -1315,25 +1459,29 @@ class MapEngine {
 
   async focusEVStation(stationIdOrName) {
     if (!this.layers.evLayer) return false;
-    if (!this.map.hasLayer(this.layers.evLayer)) {
+    if (!this.evVisible || this._evPreparedStations.length === 0) {
       await this.toggleEV(true);
     }
     const term = String(stationIdOrName || '').toLowerCase().trim();
-    let foundMarker = null;
+    const targetSt = (this._evPreparedStations || []).find(st =>
+      st && (String(st.id || '').toLowerCase() === term ||
+        (st.name && st.name.toLowerCase().includes(term)) ||
+        (st.address && st.address.toLowerCase().includes(term)))
+    );
 
-    this.layers.evLayer.eachLayer(marker => {
-      const st = marker._evStation;
-      if (st && (st.id === term || st.name.toLowerCase().includes(term) || (st.address && st.address.toLowerCase().includes(term)))) {
-        foundMarker = marker;
-      }
-    });
-
-    if (foundMarker) {
-      const latlng = foundMarker.getLatLng();
-      this.map.flyTo(latlng, 16, { animate: true, duration: 0.8 });
+    if (targetSt) {
+      this.map.flyTo([targetSt._displayLat, targetSt._displayLng], 16, { animate: true, duration: 0.7 });
       setTimeout(() => {
-        foundMarker.openPopup();
-      }, 900);
+        if (!this.map.hasLayer(this.layers.evLayer)) {
+          this.layers.evLayer.addTo(this.map);
+        }
+        this.updateEVMarkersByZoom(16);
+        const marker = this._getOrCreateEvMarker(targetSt);
+        if (!this.layers.evLayer.hasLayer(marker)) {
+          this.layers.evLayer.addLayer(marker);
+        }
+        marker.openPopup();
+      }, 780);
       return true;
     }
     return false;

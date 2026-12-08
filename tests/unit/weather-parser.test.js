@@ -376,4 +376,117 @@ describe('Module TC-WTH: Weather Parser & Meteorological Services', () => {
     assert.ok(Number.isFinite(Number(snapEnriched[0].aqi)), 'Legacy cached station lacking .aqi must be enriched immediately');
     delete weather.stationCache.danang;
   });
+
+  // TC-WTH-011: Ưu tiên Hà Nội (5p/lần qua 13 trạm đại diện quận -> phủ đủ 87 phường) & bảo vệ cooldown HTTP 429
+  it('[TC-WTH-011] Hanoi-priority district anchor batching cuts Open-Meteo calls while keeping all 87 wards and honoring 429 cooldown', async () => {
+    const hanoiStations = weather.stationPresets.hanoi;
+    assert.strictEqual(hanoiStations.length, 87, 'Hà Nội phải giữ nguyên 87 phường');
+    const clientAnchors = weather._selectRepresentativeStations(hanoiStations);
+    assert.strictEqual(clientAnchors.length, 13, 'Chỉ gọi 13 trạm đại diện quận cho Hà Nội thay vì 87');
+
+    // Mock fetch để kiểm chứng URL chỉ gửi 13 tọa độ nhưng trả về đủ 87 phường
+    const origFetch = global.fetch;
+    let capturedUrl = '';
+    try {
+      global.fetch = async (url) => {
+        capturedUrl = String(url);
+        return {
+          ok: true,
+          status: 200,
+          json: async () => clientAnchors.map((_, i) => ({
+            current: {
+              time: '2026-12-08T10:00',
+              temperature_2m: 25 + (i % 2),
+              apparent_temperature: 26,
+              relative_humidity_2m: 70,
+              precipitation: 0,
+              rain: 0,
+              showers: 0,
+              weather_code: 1,
+              wind_speed_10m: 9,
+              is_day: 1
+            }
+          }))
+        };
+      };
+      weather._station429CooldownUntil = 0;
+      const expanded = await weather.getMultiStationWeather('hanoi', { forceRefresh: true });
+      const latParam = new URL(capturedUrl).searchParams.get('latitude') || '';
+      assert.strictEqual(latParam.split(',').length, 13, 'Request Open-Meteo phía client chỉ được chứa 13 tọa độ đại diện');
+      assert.strictEqual(expanded.length, 87, 'Kết quả ánh xạ phải trả về đủ 87 phường Hà Nội');
+
+      // Kiểm chứng khi nhận HTTP 429 thì kích hoạt cooldown ngay lập tức
+      global.fetch = async () => ({ ok: false, status: 429, json: async () => ({}) });
+      await weather.getMultiStationWeather('hcm', { forceRefresh: true });
+      assert.ok(weather._station429CooldownUntil > Date.now(), 'HTTP 429 phải kích hoạt _station429CooldownUntil');
+    } finally {
+      weather._station429CooldownUntil = 0;
+      delete weather.stationCache.hanoi;
+      delete weather.stationCache.hcm;
+      global.fetch = origFetch;
+    }
+
+    // Kiểm chứng cấu hình ưu tiên Hà Nội & cooldown trên Server BotService
+    const config = require('../../server/config');
+    assert.strictEqual(config.BOT_CONFIG.WEATHER_HANOI_TTL_MS, 5 * 60 * 1000);
+    assert.ok(config.BOT_CONFIG.WEATHER_OTHER_TTL_MS >= 30 * 60 * 1000);
+
+    process.env.BOT_DISABLE_AUTO_INIT = '1';
+    const botService = require('../../server/bot-service');
+    const serverAnchors = botService._selectRepresentativeStations(hanoiStations);
+    assert.strictEqual(serverAnchors.length, 13, 'BotService cũng chỉ gọi 13 trạm đại diện quận cho Hà Nội');
+
+    // Kiểm chứng BotService TTL ưu tiên Hà Nội (5p) vs HCM (60p) và dừng retry khi dính 429
+    const axios = require('axios');
+    const origAxiosGet = axios.get;
+    const origWeatherStations = botService.cachedData.weatherStations;
+    const origCooldown = botService._weatherCooldownUntil;
+    let axiosCalls = 0;
+    try {
+      botService._weatherCooldownUntil = 0;
+      botService.cachedData.weatherStations = {
+        hanoi: new Array(87).fill(null).map((_, idx) => ({
+          id: `hn-${idx}`,
+          updated_at: new Date(Date.now() - 10 * 60 * 1000).toISOString() // 10 phút trước -> quá hạn 5p của HN
+        })),
+        hcm: new Array(10).fill(null).map((_, idx) => ({
+          id: `hcm-${idx}`,
+          updated_at: new Date(Date.now() - 10 * 60 * 1000).toISOString() // 10 phút trước -> còn hạn 60p của HCM
+        }))
+      };
+      axios.get = async (url) => {
+        axiosCalls++;
+        const latParam = new URL(url).searchParams.get('latitude') || '';
+        assert.strictEqual(latParam.split(',').length, 13, 'BotService crawl Hà Nội chỉ được gửi 13 tọa độ đại diện');
+        return {
+          data: serverAnchors.map(() => ({
+            current: { time: '2026-12-08T10:00', temperature_2m: 24, rain: 0, precipitation: 0, showers: 0, weather_code: 1, wind_speed_10m: 8, is_day: 1 },
+            hourly: { time: ['2026-12-08T10:00'], precipitation: [0], rain: [0], showers: [0], weather_code: [1] }
+          }))
+        };
+      };
+      const hanoiFetched = await botService.crawlWeatherStations('hanoi');
+      const hcmFetched = await botService.crawlWeatherStations('hcm');
+      assert.strictEqual(hanoiFetched, true, 'Hà Nội quá 5 phút phải được cập nhật lại ngay');
+      assert.strictEqual(hcmFetched, false, 'HCM mới 10 phút chưa tới chu kỳ 60 phút nên phải bỏ qua để nhường quota cho Hà Nội');
+      assert.strictEqual(botService.cachedData.weatherStations.hanoi.length, 87, 'BotService phải mở rộng kết quả đủ 87 phường Hà Nội');
+
+      // Kiểm chứng khi Open-Meteo trả 429 thì KHÔNG retry và bật cooldown 15 phút
+      axiosCalls = 0;
+      axios.get = async () => {
+        axiosCalls++;
+        const err = new Error('Request failed with status code 429');
+        err.response = { status: 429 };
+        throw err;
+      };
+      const rateLimited = await botService.crawlWeatherStations('hanoi', { force: true });
+      assert.strictEqual(rateLimited, false);
+      assert.strictEqual(axiosCalls, 1, 'Gặp 429 tuyệt đối không retry dồn dập');
+      assert.ok(botService._weatherCooldownUntil > Date.now(), 'Gặp 429 phải kích hoạt _weatherCooldownUntil');
+    } finally {
+      axios.get = origAxiosGet;
+      botService.cachedData.weatherStations = origWeatherStations;
+      botService._weatherCooldownUntil = origCooldown;
+    }
+  });
 });

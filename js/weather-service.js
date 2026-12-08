@@ -56,6 +56,9 @@ class WeatherService {
     this._aqiCacheTtlMs = 15 * 60 * 1000;
     this._owmCooldownMs = 30 * 60 * 1000;
     this._simulatedAqiOverride = null;
+    this._lastComfortWeatherPayload = new Map();
+    this._comfortPayloadTtlMs = 6 * 60 * 60 * 1000;
+    this._station429CooldownUntil = 0;
   }
 
   setApiKey(key) {
@@ -956,8 +959,14 @@ class WeatherService {
     try {
       const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,wind_speed_10m,is_day&timezone=Asia%2FBangkok`;
       const res = await this._fetchWithTimeout(omUrl, {}, 6000);
+      if (!res.ok) {
+        throw new Error(`Open-Meteo HTTP ${res.status}`);
+      }
       const data = await res.json();
-      const current = data.current;
+      const current = data && data.current;
+      if (!current) {
+        throw new Error('Open-Meteo trả về thiếu trường current');
+      }
       let rain = this.extractSafeRain(current);
 
       const isDay = current.is_day !== undefined ? (current.is_day === 1) : (this._getVietnamHour(current.time) >= 6 && this._getVietnamHour(current.time) < 18);
@@ -978,7 +987,15 @@ class WeatherService {
         raw: data
       };
     } catch (err) {
-      console.error('Không thể lấy dữ liệu thời tiết:', err);
+      console.warn('Không thể lấy dữ liệu thời tiết mới:', err?.message || err);
+      const cacheKey = this._getWeatherCacheKey(lat, lng);
+      const staleMem = this.weatherCache.get(cacheKey);
+      if (staleMem && staleMem.data) {
+        return staleMem.data;
+      }
+      if (this.latestCityWeather && (this.latestCityWeather.cityName === cityName || !cityName)) {
+        return this.latestCityWeather;
+      }
       const vnHour = this._getVietnamHour();
       const isDay = (vnHour >= 6 && vnHour < 18);
       return {
@@ -996,15 +1013,35 @@ class WeatherService {
     }
   }
 
-  // 2. Lấy dữ liệu thời tiết cho tất cả trạm/quận huyện trên bản đồ (Cache + Dedup + Timeout + Fallback tức thì)
+  // Nhóm các phường có chung quận về 1 trạm đại diện (ưu tiên isHub) để giảm lượng tọa độ gọi Open-Meteo từ 87 -> 13 điểm
+  _selectRepresentativeStations(stations) {
+    const anchors = [];
+    const seen = new Map();
+    stations.forEach((st, idx) => {
+      const groupKey = st.district ? `dist:${st.district}` : `id:${st.id || idx}`;
+      if (!seen.has(groupKey)) {
+        const picked = stations.find((cand, cIdx) => {
+          const candKey = cand.district ? `dist:${cand.district}` : `id:${cand.id || cIdx}`;
+          return candKey === groupKey && cand.isHub !== false;
+        }) || st;
+        seen.set(groupKey, picked);
+        anchors.push({ groupKey, station: picked });
+      }
+    });
+    return anchors;
+  }
+
+  // 2. Lấy dữ liệu thời tiết cho tất cả trạm/quận huyện trên bản đồ (Cache + Dedup + District Anchors + Fallback tức thì)
   async getMultiStationWeather(cityKey = 'hanoi', options = {}) {
     const stations = this.stationPresets[cityKey] || this.stationPresets.hanoi;
     if (!stations || stations.length === 0) return [];
 
     const forceRefresh = Boolean(options && options.forceRefresh);
-    const cacheMaxAge = this._stationCacheTtlMs || (5 * 60 * 1000);
+    const cacheMaxAge = cityKey === 'hanoi'
+      ? (this._stationCacheTtlMs || (5 * 60 * 1000))
+      : Math.max(this._stationCacheTtlMs || (5 * 60 * 1000), 20 * 60 * 1000);
 
-    // Ưu tiên 0: Bộ nhớ đệm RAM / localStorage (< 5 phút)
+    // Ưu tiên 0: Bộ nhớ đệm RAM / localStorage (< 5 phút cho Hà Nội, 20 phút cho TP khác)
     if (!forceRefresh) {
       const localCached = this._readStationCache(cityKey, cacheMaxAge);
       if (localCached) {
@@ -1012,7 +1049,7 @@ class WeatherService {
       }
     }
 
-    // Ưu tiên 1: Nếu liveData từ Server/SSE/Cloud JSON có dữ liệu trạm mới (< 5 phút), dùng ngay
+    // Ưu tiên 1: Nếu liveData từ Server/SSE/Cloud JSON có dữ liệu trạm mới, dùng ngay
     const serverStations = (typeof window !== 'undefined') ? window.appState?.liveData?.weatherStations?.[cityKey] : null;
     if (!forceRefresh && Array.isArray(serverStations) && serverStations.length >= stations.length) {
       const sampleTime = serverStations[0]?.updated_at ? new Date(serverStations[0].updated_at).getTime() : 0;
@@ -1022,26 +1059,40 @@ class WeatherService {
       }
     }
 
+    if (Date.now() < this._station429CooldownUntil) {
+      const staleCached = this._readStationCache(cityKey, 24 * 60 * 60 * 1000);
+      if (staleCached && staleCached.length > 0) return this.enrichStationsWithAqi(staleCached, cityKey);
+      if (Array.isArray(serverStations) && serverStations.length > 0) return this.enrichStationsWithAqi(serverStations, cityKey);
+      return this.enrichStationsWithAqi(this._buildBaselineStations(cityKey), cityKey);
+    }
+
     if (this._inflightStations.has(cityKey)) {
       return this._inflightStations.get(cityKey);
     }
 
     const fetchTask = (async () => {
       try {
-        const lats = stations.map(s => s.lat).join(',');
-        const lngs = stations.map(s => s.lng).join(',');
+        const anchors = this._selectRepresentativeStations(stations);
+        const lats = anchors.map(a => a.station.lat).join(',');
+        const lngs = anchors.map(a => a.station.lng).join(',');
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,wind_speed_10m,is_day&timezone=Asia%2FBangkok`;
 
         const res = await this._fetchWithTimeout(url, {}, 7000);
-        if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
+        if (!res.ok) {
+          if (res.status === 429) {
+            this._station429CooldownUntil = Date.now() + 15 * 60 * 1000;
+          }
+          throw new Error(`HTTP Error ${res.status}`);
+        }
 
         const data = await res.json();
         const resultsArray = Array.isArray(data) ? data : [data];
 
-        const mappedStations = stations.map((st, idx) => {
+        const anchorMap = new Map();
+        anchors.forEach((anchor, idx) => {
           const item = resultsArray[idx] || {};
           const curr = item.current || {};
-          let rain = this.extractSafeRain(curr);
+          const rain = this.extractSafeRain(curr);
 
           const temp = typeof curr.temperature_2m === 'number' ? Math.round(curr.temperature_2m) : 26;
           const feelsLike = typeof curr.apparent_temperature === 'number' ? Math.round(curr.apparent_temperature) : temp;
@@ -1051,9 +1102,22 @@ class WeatherService {
           const floodRisk = this.calculateFloodRisk(rain);
           const isDay = curr.is_day !== undefined ? (curr.is_day === 1) : (this._getVietnamHour(curr.time) >= 6 && this._getVietnamHour(curr.time) < 18);
 
-          let desc = this.getWmoDescription(wCode, isDay);
-          let icon = this.getWmoIcon(wCode, isDay);
+          anchorMap.set(anchor.groupKey, {
+            temp,
+            feelsLike,
+            rain1h: rain,
+            humidity,
+            windSpeed,
+            floodRisk,
+            description: this.getWmoDescription(wCode, isDay),
+            icon: this.getWmoIcon(wCode, isDay),
+            updated_at: new Date().toISOString()
+          });
+        });
 
+        const mappedStations = stations.map((st, idx) => {
+          const groupKey = st.district ? `dist:${st.district}` : `id:${st.id || idx}`;
+          const t = anchorMap.get(groupKey) || {};
           return {
             id: st.id,
             name: st.name,
@@ -1066,15 +1130,7 @@ class WeatherService {
             mainStreets: st.mainStreets || [],
             trafficHotspots: st.trafficHotspots || [],
             floodVulnerability: st.floodVulnerability || '',
-            temp,
-            feelsLike,
-            rain1h: rain,
-            humidity,
-            windSpeed,
-            floodRisk,
-            description: desc,
-            icon: icon,
-            updated_at: new Date().toISOString()
+            ...t
           };
         });
 
@@ -1171,15 +1227,29 @@ class WeatherService {
 
     try {
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,wind_speed_10m,wind_gusts_10m,uv_index,is_day&minutely_15=temperature_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m&hourly=uv_index&forecast_minutely_15=8&forecast_days=1&timezone=Asia%2FBangkok`;
+      const coordKey = `${Number(lat).toFixed(2)},${Number(lng).toFixed(2)}`;
       const [weatherSettled, aqSettled] = await Promise.allSettled([
         this._fetchWithTimeout(url, {}, 6500),
         this.getAirQuality(lat, lng, cityKey)
       ]);
-      if (weatherSettled.status !== 'fulfilled' || !weatherSettled.value.ok) {
+      let data = null;
+      if (weatherSettled.status === 'fulfilled' && weatherSettled.value.ok) {
+        const parsed = await weatherSettled.value.json();
+        if (parsed && parsed.current) {
+          data = parsed;
+          this._lastComfortWeatherPayload.set(coordKey, { ts: Date.now(), data });
+        }
+      }
+      if (!data) {
+        const cachedPayload = this._lastComfortWeatherPayload.get(coordKey);
+        if (cachedPayload && (Date.now() - cachedPayload.ts) < this._comfortPayloadTtlMs) {
+          data = cachedPayload.data;
+        }
+      }
+      if (!data) {
         const status = weatherSettled.status === 'fulfilled' ? weatherSettled.value.status : 'network';
         throw new Error(`Open-Meteo HTTP ${status}`);
       }
-      const data = await weatherSettled.value.json();
       const rawAq = aqSettled.status === 'fulfilled' && aqSettled.value
         ? aqSettled.value
         : { aqi: 68, pm25: 20, pm10: 29, no2: 18, avg3dAqi: 68, forecastAqi: [68, 68, 68] };
@@ -1581,7 +1651,18 @@ class WeatherService {
         humidity: 78,
         sensitiveMode
       });
-      const fallbackScore = adjFallback.aqi >= 201 ? 42 : (adjFallback.category.isPolluted ? 60 : 78);
+      const fallbackScore = adjFallback.aqi >= 201 ? 42 : (adjFallback.category.isPolluted ? 56 : (adjFallback.aqi >= 101 ? 66 : 78));
+      const fallbackStatus = adjFallback.aqi >= 201
+        ? `Ô nhiễm ${adjFallback.category.label} — Hạn chế ra ngoài`
+        : (adjFallback.category.isPolluted
+          ? `Không khí ${adjFallback.category.label} — Cảnh báo bụi mịn`
+          : (adjFallback.aqi >= 101
+            ? 'Không khí Kém — Lưu ý nhóm nhạy cảm'
+            : 'Dễ chịu & Thuận lợi di chuyển'));
+      const fallbackBadge = adjFallback.aqi >= 201
+        ? 'cci-danger'
+        : (adjFallback.category.isPolluted ? 'cci-warning' : (adjFallback.aqi >= 101 ? 'cci-moderate' : 'cci-good'));
+      const fallbackColor = (adjFallback.category.isPolluted || adjFallback.aqi >= 101) ? adjFallback.category.color : '#10b981';
       return {
         cityName,
         lat,
@@ -1597,12 +1678,12 @@ class WeatherService {
         isDay: true,
         airQuality: { ...fallbackSnap, ...adjFallback, sensitiveMode },
         comfortScore: fallbackScore,
-        comfortStatus: adjFallback.category.isPolluted ? `Không khí ${adjFallback.category.label}` : 'Dễ chịu & Thuận lợi di chuyển',
-        comfortBadgeClass: adjFallback.category.isPolluted ? 'cci-warning' : 'cci-good',
-        comfortThemeColor: adjFallback.category.isPolluted ? adjFallback.category.color : '#10b981',
+        comfortStatus: fallbackStatus,
+        comfortBadgeClass: fallbackBadge,
+        comfortThemeColor: fallbackColor,
         commuteAdvice: adjFallback.category.maskAdvice,
         gearList: [
-          { id: 'mask', name: adjFallback.category.isPolluted ? 'Khẩu trang lọc bụi mịn N95 / KF94' : 'Khẩu trang lọc khí nóng', needed: true, reason: `AQI ${adjFallback.aqi} (${adjFallback.category.label})` },
+          { id: 'mask', name: adjFallback.category.isPolluted ? 'Khẩu trang lọc bụi mịn N95 / KF94' : 'Khẩu trang lọc bụi PM2.5', needed: true, reason: `AQI ${adjFallback.aqi} (${adjFallback.category.label})` },
           { id: 'raincoat', name: 'Áo mưa trong cốp', needed: false, reason: 'Dự phòng mùa mưa' }
         ],
         timeline15: [],

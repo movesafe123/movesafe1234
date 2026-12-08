@@ -3101,6 +3101,29 @@ class GoogleMapsApp {
     }
   }
 
+  // Quy đổi chỉ số US AQI sang vị trí phần trăm tương ứng 6 phân khúc đều nhau trên thanh scale
+  _calcAqiScalePercent(aqi) {
+    const val = Math.max(0, Math.min(500, Number(aqi) || 0));
+    const segWidth = 100 / 6;
+    const brackets = [
+      [0, 50],
+      [51, 100],
+      [101, 150],
+      [151, 200],
+      [201, 300],
+      [301, 500]
+    ];
+    for (let i = 0; i < brackets.length; i++) {
+      const [lo, hi] = brackets[i];
+      if (val <= hi) {
+        const prevHi = i === 0 ? 0 : brackets[i - 1][1];
+        const ratio = Math.max(0, Math.min(1, (val - prevHi) / Math.max(1, hi - prevHi)));
+        return Math.max(2, Math.min(98, Number(((i + ratio) * segWidth).toFixed(1))));
+      }
+    }
+    return 98;
+  }
+
   // Mở modal Chỉ số Thoải Mái Khi Đi Đường (Commute Comfort & 15P Nowcasting)
   async openCommuteComfortModal(targetLat = null, targetLng = null, targetName = null) {
     const modal = document.getElementById('modal-commute-comfort');
@@ -3134,7 +3157,10 @@ class GoogleMapsApp {
       if (!data) return;
 
       // 1. Điểm số và trạng thái
-      if (scoreNum) scoreNum.textContent = data.comfortScore;
+      if (scoreNum) {
+        scoreNum.textContent = data.comfortScore;
+        scoreNum.style.color = data.comfortThemeColor || '#10b981';
+      }
       const scoreCircle = document.getElementById('comfort-score-circle');
       if (scoreCircle) {
         scoreCircle.style.borderColor = data.comfortThemeColor || '#10b981';
@@ -3143,6 +3169,7 @@ class GoogleMapsApp {
       if (statusBadge) {
         statusBadge.textContent = data.comfortStatus;
         statusBadge.className = `comfort-status-badge ${data.comfortBadgeClass || 'cci-good'}`;
+        statusBadge.style.background = data.comfortThemeColor || '#10b981';
       }
 
       if (adviceQuote) {
@@ -3206,7 +3233,7 @@ class GoogleMapsApp {
           elNo2.textContent = `${aq.no2 || '--'} µg/m³`;
         }
         if (elAqiThumb) {
-          const pct = Math.max(3, Math.min(97, Math.round((Math.min(300, aq.aqi) / 300) * 100)));
+          const pct = this._calcAqiScalePercent(aq.aqi);
           elAqiThumb.style.left = `${pct}%`;
         }
         if (elInvTag) {

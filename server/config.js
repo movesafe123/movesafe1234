@@ -58,9 +58,12 @@ const config = {
     }
   },
 
-  // Cấu hình Bot Crawler địa phương
+  // Cấu hình Bot Crawler địa phương (Ưu tiên Hà Nội 5 phút/lần qua trạm đại diện quận)
   BOT_CONFIG: {
-    CRAWL_INTERVAL_MS: Number(process.env.BOT_CRAWL_INTERVAL_MS) || 5 * 60 * 1000, // 5 phút quét thời tiết/VOV 1 lần
+    CRAWL_INTERVAL_MS: Number(process.env.BOT_CRAWL_INTERVAL_MS) || 5 * 60 * 1000, // 5 phút quét thời tiết Hà Nội/VOV 1 lần
+    WEATHER_HANOI_TTL_MS: Number(process.env.WEATHER_HANOI_TTL_MS) || 5 * 60 * 1000, // Hà Nội giữ tần suất cao 5 phút/lần
+    WEATHER_OTHER_TTL_MS: Number(process.env.WEATHER_OTHER_TTL_MS) || 60 * 60 * 1000, // HCM & Đà Nẵng giãn 60 phút/lần nền (vẫn refresh on-demand khi user chọn)
+    WEATHER_RATE_LIMIT_COOLDOWN_MS: Number(process.env.WEATHER_RATE_LIMIT_COOLDOWN_MS) || 15 * 60 * 1000, // Khi Open-Meteo 429 thì tạm nghỉ 15 phút
     TOMTOM_INCIDENTS_TTL_MS: Number(process.env.TOMTOM_INCIDENTS_TTL_MS) || 12 * 60 * 1000, // 12 phút mới gọi lại TomTom Incidents (giảm >58% quota/ngày)
     TIMEOUT_MS: 8000,
     ENDPOINTS: {

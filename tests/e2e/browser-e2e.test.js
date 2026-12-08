@@ -520,4 +520,46 @@ describe('Module TC-E2E: End-to-End User Experience & Browser Automation', { tim
     const legendHidden = await page.evaluate(() => getComputedStyle(document.getElementById('gm-aqi-legend')).display);
     assert.strictEqual(legendHidden, 'none', 'Floating AQI legend must hide when AQI layer is toggled off');
   });
+
+  // TC-E2E-011: Kiểm chứng tối ưu render trạm sạc EV (Viewport Culling + Grid Cluster + Canvas Dots + Focus tức thì)
+  it('[TC-E2E-011] EV layer uses Viewport Culling, Grid Clustering, and Canvas dots instead of rendering 1223+ DOM markers simultaneously', async () => {
+    await page.setViewport({ width: 1440, height: 900, isMobile: false, hasTouch: false });
+    await page.goto(baseUrl, { waitUntil: 'networkidle2' });
+    await page.waitForFunction(() => window.mapEngine && window.appState, { timeout: 15000 });
+
+    const evAudit = await page.evaluate(async () => {
+      window.mapEngine.setEVDisplayMode('default');
+      const t0 = performance.now();
+      await window.mapEngine.toggleEV(true);
+      const toggleMs = Math.round(performance.now() - t0);
+      await new Promise(r => setTimeout(r, 120));
+
+      const totalData = (window.mapEngine._evStationsData || []).length;
+      const domPinsZoom14 = document.querySelectorAll('.gm-ev-marker').length;
+
+      // Chuyển sang "Tất cả" và zoom ra 12 để xác nhận Grid Cluster hoạt động mà không tràn DOM
+      window.mapEngine.setEVDisplayMode('all');
+      window.mapEngine.map.setView([21.0285, 105.8542], 12, { animate: false });
+      window.mapEngine.updateEVMarkersByZoom(12);
+      await new Promise(r => setTimeout(r, 120));
+      const domClustersZoom12 = document.querySelectorAll('.gm-ev-cluster').length;
+      const domPinsZoom12 = document.querySelectorAll('.gm-ev-marker').length;
+
+      // Focus vào một trạm xa trung tâm (Đông Anh / Hà Đông / ngoại thành) -> phải tự bật marker & mở popup
+      const farStation = (window.mapEngine._evStationsData || []).find(s => Math.abs(s.lat - 21.0285) > 0.04) || window.mapEngine._evStationsData[0];
+      const focused = farStation ? await window.mapEngine.focusEVStation(farStation.id) : false;
+      await new Promise(r => setTimeout(r, 900));
+      const popupOpen = Boolean(document.querySelector('.leaflet-popup-content'));
+
+      await window.mapEngine.toggleEV(false);
+      return { totalData, toggleMs, domPinsZoom14, domClustersZoom12, domPinsZoom12, focused, popupOpen };
+    });
+
+    assert.ok(evAudit.totalData >= 200, `Expected full EV dataset loaded (got ${evAudit.totalData})`);
+    assert.ok(evAudit.domPinsZoom14 > 0 && evAudit.domPinsZoom14 <= 55, `Zoom 14 DOM EV pins must be viewport-capped <= 55 (got ${evAudit.domPinsZoom14})`);
+    assert.ok(evAudit.domClustersZoom12 >= 3 && evAudit.domClustersZoom12 <= 80, `Zoom 12 all-mode must group stations into crisp clusters (got ${evAudit.domClustersZoom12})`);
+    assert.strictEqual(evAudit.domPinsZoom12, 0, 'Zoom 12 cluster view must render 0 heavy DOM pill markers');
+    assert.strictEqual(evAudit.focused, true, 'focusEVStation must locate station from _evStationsData');
+    assert.strictEqual(evAudit.popupOpen, true, 'focusEVStation must mount marker and open station popup');
+  });
 });

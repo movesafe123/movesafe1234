@@ -472,6 +472,8 @@ class LocalUrbanBot extends EventEmitter {
     this.portalFloodOverrides = new Map();
     this.floodMemory = new Map(); // Lưu { depth_cm, updatedMs } cho từng trạm để tính toán rút nước
     this.lastTomTomSyncByCity = {};
+    this._weatherCooldownUntil = 0;
+    this._airQualityCooldownUntil = 0;
     this.init();
   }
 
@@ -528,13 +530,16 @@ class LocalUrbanBot extends EventEmitter {
 
   async ensureFreshWeather(cityKey = 'hanoi') {
     if (this._isTestOrManual) return;
+    if (Date.now() < this._weatherCooldownUntil) return;
     const stations = (this.cachedData.weatherStations || {})[cityKey];
     const sampleTs = Array.isArray(stations) && stations[0]?.updated_at
       ? new Date(stations[0].updated_at).getTime()
       : 0;
-    const WEATHER_MAX_AGE_MS = 15 * 60 * 1000;
-    if (!Array.isArray(stations) || stations.length === 0 || !sampleTs || (Date.now() - sampleTs) > WEATHER_MAX_AGE_MS) {
-      await this.crawlWeatherStations(cityKey);
+    const maxAgeMs = cityKey === 'hanoi'
+      ? (config.BOT_CONFIG.WEATHER_HANOI_TTL_MS || 5 * 60 * 1000)
+      : 20 * 60 * 1000;
+    if (!Array.isArray(stations) || stations.length === 0 || !sampleTs || (Date.now() - sampleTs) > maxAgeMs) {
+      await this.crawlWeatherStations(cityKey, { onDemand: true });
     }
   }
 
@@ -553,16 +558,31 @@ class LocalUrbanBot extends EventEmitter {
 
     this.crawlPromise = (async () => {
       try {
-        // 1. Quét song song nguồn miễn phí (VOV, HSDC/UDi, Open-Meteo) + TomTom tuần tự có TTL guard chống burst QPS
+        // 1. Quét song song theo từng nhóm nguồn độc lập; Open-Meteo chạy tuần tự ưu tiên Hà Nội trước (5p/lần), HCM & ĐN giãn 60p/lần để tránh burst 429
         await Promise.allSettled([
           this.crawlVOVTraffic(),
           this.crawlFloodPortals(),
-          this.crawlWeatherStations('hanoi'),
-          this.crawlWeatherStations('hcm'),
-          this.crawlWeatherStations('danang'),
-          this.crawlAirQuality('hanoi'),
-          this.crawlAirQuality('hcm'),
-          this.crawlAirQuality('danang'),
+          (async () => {
+            const citiesOrder = ['hanoi', 'hcm', 'danang'];
+            for (let i = 0; i < citiesOrder.length; i++) {
+              const cKey = citiesOrder[i];
+              const fetched = await this.crawlWeatherStations(cKey);
+              if (Date.now() < this._weatherCooldownUntil) break;
+              if (fetched && i < citiesOrder.length - 1) {
+                await new Promise(r => setTimeout(r, 1500));
+              }
+            }
+          })(),
+          (async () => {
+            const citiesOrder = ['hanoi', 'hcm', 'danang'];
+            for (let i = 0; i < citiesOrder.length; i++) {
+              await this.crawlAirQuality(citiesOrder[i]);
+              if (Date.now() < this._airQualityCooldownUntil) break;
+              if (i < citiesOrder.length - 1) {
+                await new Promise(r => setTimeout(r, 800));
+              }
+            }
+          })(),
           (async () => {
             for (const cityKey of ['hanoi', 'hcm', 'danang']) {
               await this.fetchTomTomIncidents(cityKey);
@@ -1437,14 +1457,52 @@ class LocalUrbanBot extends EventEmitter {
     return Math.round(maxRain * 10) / 10;
   }
 
-  // Cào thời tiết trạm các quận từ Open-Meteo Cloud Radar (Bao gồm is_day và dự báo mưa 3 giờ tới)
-  async crawlWeatherStations(cityKey = 'hanoi') {
+  // Chọn 1 trạm đại diện (ưu tiên Hub) cho mỗi quận/huyện có chung district để giảm ~6.7x số tọa độ gọi Open-Meteo mà vẫn phủ đủ mọi phường
+  _selectRepresentativeStations(stations) {
+    const anchors = [];
+    const byGroupKey = new Map();
+    stations.forEach((st, idx) => {
+      const groupKey = st.district ? `dist:${st.district}` : `id:${st.id || idx}`;
+      if (!byGroupKey.has(groupKey)) {
+        const pickedIdx = stations.findIndex((cand, cIdx) => {
+          const candKey = cand.district ? `dist:${cand.district}` : `id:${cand.id || cIdx}`;
+          return candKey === groupKey && cand.isHub !== false;
+        });
+        const chosen = pickedIdx >= 0 ? stations[pickedIdx] : st;
+        byGroupKey.set(groupKey, chosen);
+        anchors.push({ groupKey, station: chosen });
+      }
+    });
+    return anchors;
+  }
+
+  // Cào thời tiết trạm các quận từ Open-Meteo Cloud Radar (Ưu tiên Hà Nội 5p/lần qua trạm đại diện quận, ánh xạ xuống toàn bộ phường)
+  async crawlWeatherStations(cityKey = 'hanoi', options = {}) {
     const stations = WEATHER_STATION_PRESETS[cityKey];
-    if (!stations) return;
+    if (!stations || stations.length === 0) return false;
+
+    const now = Date.now();
+    if (now < this._weatherCooldownUntil) {
+      return false;
+    }
+
+    const ttlMs = cityKey === 'hanoi'
+      ? (config.BOT_CONFIG.WEATHER_HANOI_TTL_MS || 5 * 60 * 1000)
+      : (options.onDemand ? 20 * 60 * 1000 : (config.BOT_CONFIG.WEATHER_OTHER_TTL_MS || 60 * 60 * 1000));
+
+    const existingStations = (this.cachedData.weatherStations || {})[cityKey];
+    const lastSampleTs = Array.isArray(existingStations) && existingStations[0]?.updated_at
+      ? new Date(existingStations[0].updated_at).getTime()
+      : 0;
+    if (!options.force && Array.isArray(existingStations) && existingStations.length >= stations.length && lastSampleTs > 0 && (now - lastSampleTs) < ttlMs) {
+      return false;
+    }
+
+    const anchors = this._selectRepresentativeStations(stations);
 
     try {
-      const lats = stations.map(s => s.lat).join(',');
-      const lngs = stations.map(s => s.lng).join(',');
+      const lats = anchors.map(a => a.station.lat).join(',');
+      const lngs = anchors.map(a => a.station.lng).join(',');
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,wind_speed_10m,is_day&hourly=precipitation,rain,showers,weather_code&forecast_hours=6&timezone=Asia%2FBangkok`;
 
       let response = null;
@@ -1453,17 +1511,19 @@ class LocalUrbanBot extends EventEmitter {
           response = await axios.get(url, { timeout: 15000 });
           break;
         } catch (retryErr) {
-          if (attempt === 2) throw retryErr;
+          const status = retryErr?.response?.status;
+          if (status === 429 || attempt === 2) throw retryErr;
           await new Promise(r => setTimeout(r, 1200));
         }
       }
       const data = response.data;
       const resultsArray = Array.isArray(data) ? data : [data];
 
-      const mapped = stations.map((st, idx) => {
+      const anchorTelemetryByGroup = new Map();
+      anchors.forEach((anchor, idx) => {
         const item = resultsArray[idx] || {};
         const curr = item.current || {};
-        let rain = this.extractSafeRain(curr);
+        const rain = this.extractSafeRain(curr);
 
         const hTimes = item.hourly?.time || [];
         const hPrecip = item.hourly?.precipitation || [];
@@ -1513,6 +1573,24 @@ class LocalUrbanBot extends EventEmitter {
           icon = isDay ? '⛅' : '☁️'; description = 'Trời nhiều mây, tạnh ráo';
         }
 
+        anchorTelemetryByGroup.set(anchor.groupKey, {
+          temp,
+          feelsLike,
+          rain1h: rain,
+          forecastRain,
+          isDay,
+          humidity: curr.relative_humidity_2m || 75,
+          windSpeed: typeof curr.wind_speed_10m === 'number' ? Math.round(curr.wind_speed_10m) : 10,
+          floodRisk: { level: riskLevel, text: riskText, color: riskColor },
+          icon,
+          description,
+          updated_at: new Date().toISOString()
+        });
+      });
+
+      const mapped = stations.map((st, idx) => {
+        const groupKey = st.district ? `dist:${st.district}` : `id:${st.id || idx}`;
+        const t = anchorTelemetryByGroup.get(groupKey) || {};
         return {
           id: st.id,
           name: st.name,
@@ -1525,25 +1603,23 @@ class LocalUrbanBot extends EventEmitter {
           mainStreets: st.mainStreets || [],
           trafficHotspots: st.trafficHotspots || [],
           floodVulnerability: st.floodVulnerability || '',
-          temp,
-          feelsLike,
-          rain1h: rain,
-          forecastRain,
-          isDay,
-          humidity: curr.relative_humidity_2m || 75,
-          windSpeed: typeof curr.wind_speed_10m === 'number' ? Math.round(curr.wind_speed_10m) : 10,
-          floodRisk: { level: riskLevel, text: riskText, color: riskColor },
-          icon,
-          description,
-          updated_at: new Date().toISOString()
+          ...t
         };
       });
 
       if (!this.cachedData.weatherStations) this.cachedData.weatherStations = {};
       this.cachedData.weatherStations[cityKey] = mapped;
-      console.log(`[Bot] ✓ Đã nạp thời tiết cho ${mapped.length} trạm quận tại ${cityKey.toUpperCase()}`);
+      console.log(`[Bot] ✓ Đã nạp thời tiết ${anchors.length} trạm đại diện -> ${mapped.length} phường/điểm tại ${cityKey.toUpperCase()}`);
+      return true;
     } catch (err) {
-      console.warn(`[Bot] Không thể cào thời tiết trạm ${cityKey}:`, err.message);
+      if (err?.response?.status === 429) {
+        const cooldownMs = config.BOT_CONFIG.WEATHER_RATE_LIMIT_COOLDOWN_MS || 15 * 60 * 1000;
+        this._weatherCooldownUntil = Date.now() + cooldownMs;
+        console.warn(`[Bot] Open-Meteo đang giới hạn tần suất (429 khi cào ${cityKey}) — giữ nguyên cache trạm hiện có & tạm nghỉ ${Math.round(cooldownMs / 60000)} phút.`);
+      } else {
+        console.warn(`[Bot] Không thể cào thời tiết trạm ${cityKey}:`, err.message);
+      }
+      return false;
     }
   }
 
@@ -1556,6 +1632,7 @@ class LocalUrbanBot extends EventEmitter {
     };
     const center = cityCenters[cityKey];
     if (!center) return;
+    if (Date.now() < this._airQualityCooldownUntil) return;
 
     try {
       const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${center.lat}&longitude=${center.lng}&current=us_aqi,pm2_5,pm10,nitrogen_dioxide,ozone&hourly=us_aqi,pm2_5&past_days=3&forecast_hours=6&timezone=Asia%2FBangkok`;
@@ -1565,7 +1642,7 @@ class LocalUrbanBot extends EventEmitter {
           response = await axios.get(url, { timeout: 10000 });
           break;
         } catch (retryErr) {
-          if (attempt === 2) throw retryErr;
+          if (retryErr?.response?.status === 429 || attempt === 2) throw retryErr;
           await new Promise(r => setTimeout(r, 1000));
         }
       }
@@ -1606,7 +1683,12 @@ class LocalUrbanBot extends EventEmitter {
       };
       console.log(`[Bot] ✓ Đã nạp chất lượng không khí ${cityKey.toUpperCase()}: US AQI ${aqi}, PM2.5 ${pm25} µg/m³`);
     } catch (err) {
-      console.warn(`[Bot] Không thể cào AQI ${cityKey}:`, err.message);
+      if (err?.response?.status === 429) {
+        this._airQualityCooldownUntil = Date.now() + (config.BOT_CONFIG.WEATHER_RATE_LIMIT_COOLDOWN_MS || 15 * 60 * 1000);
+        console.warn(`[Bot] Open-Meteo AQI giới hạn 429 (${cityKey}) — giữ cache AQI hiện có.`);
+      } else {
+        console.warn(`[Bot] Không thể cào AQI ${cityKey}:`, err.message);
+      }
     }
   }
 

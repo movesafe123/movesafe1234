@@ -4378,7 +4378,7 @@ flex-shrink: 0;
     display: none;
   }
 
-  /* 2. Thu gọn Thanh Công Cụ (Top-Right Tools) thành dải Status Pill mỏng ngay dưới thanh tìm kiếm */
+  /* 2. Thu gọn Thanh Công Cụ (Top-Right Tools) thành dải Status Pill gọn gàng 2 hàng ngay dưới thanh tìm kiếm (luôn hiện cả Thời tiết & AQI) */
   .gm-top-right-tools {
     top: calc(max(8px, env(safe-area-inset-top)) + 50px);
     bottom: auto;
@@ -4388,11 +4388,11 @@ flex-shrink: 0;
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
-    flex-wrap: nowrap;
-    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 6px;
     max-width: calc(100vw - 16px);
-    overflow-x: auto;
-    scrollbar-width: none;
+    overflow: visible;
     pointer-events: auto;
   }
 
@@ -4945,16 +4945,14 @@ flex-shrink: 0;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
   cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
   user-select: none;
   pointer-events: auto;
 }
 
 .gm-ev-marker:hover {
-  transform: scale(1.12) translateY(-2px);
-  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.35));
+  transform: scale(1.1) translateY(-2px);
   z-index: 9999 !important;
 }
 
@@ -4967,8 +4965,47 @@ flex-shrink: 0;
   border-radius: 999px;
   border: 1.5px solid #059669;
   color: #065f46;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
   font-family: var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   white-space: nowrap;
+}
+
+.gm-ev-cluster-wrap {
+  background: transparent !important;
+  border: none !important;
+}
+
+.gm-ev-cluster {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.38);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.gm-ev-cluster.cluster-md {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.38);
+}
+
+.gm-ev-cluster.cluster-lg {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 3px 12px rgba(29, 78, 216, 0.42);
+}
+
+.gm-ev-cluster:hover {
+  transform: scale(1.1);
 }
 
 .ev-marker-icon-wrap {
@@ -5470,9 +5507,8 @@ flex-shrink: 0;
   color: #64748b;
   font-weight: 600;
   margin-bottom: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .cm-val {
@@ -8680,12 +8716,30 @@ body.dark-mode .modal-ev-loc-footer,
   height: 100%;
   border-radius: 999px;
 }
-.aqi-seg.seg-1 { background: #10b981; }
-.aqi-seg.seg-2 { background: #eab308; }
-.aqi-seg.seg-3 { background: #f97316; }
-.aqi-seg.seg-4 { background: #dc2626; }
-.aqi-seg.seg-5 { background: #7e22ce; }
-.aqi-seg.seg-6 { background: #7f1d1d; }
+
+.aqi-seg.seg-1 {
+  background: #10b981;
+}
+
+.aqi-seg.seg-2 {
+  background: #eab308;
+}
+
+.aqi-seg.seg-3 {
+  background: #f97316;
+}
+
+.aqi-seg.seg-4 {
+  background: #dc2626;
+}
+
+.aqi-seg.seg-5 {
+  background: #7e22ce;
+}
+
+.aqi-seg.seg-6 {
+  background: #7f1d1d;
+}
 
 .aqi-scale-thumb {
   position: absolute;
@@ -8701,11 +8755,14 @@ body.dark-mode .modal-ev-loc-footer,
 }
 
 .aqi-scale-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+  font-size: 9.5px;
+  line-height: 1.15;
   color: #64748b;
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
 .gm-route-air-banner {
@@ -8742,15 +8799,148 @@ body.dark-mode .modal-ev-loc-footer,
 
 @media (max-width: 768px) {
   .gm-top-right-tools #weather-pill-text {
-    max-width: 120px;
+    max-width: 175px;
   }
+
   .gm-aqi-inline-badge {
     padding: 1px 6px;
     font-size: 10px;
   }
-  .aqi-scale-labels span:nth-child(even) {
-    display: none;
+
+  .aqi-scale-labels {
+    font-size: 8.5px;
   }
+}
+
+body.dark-mode .modal-card,
+[data-theme="dark"] .modal-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer,
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+body.dark-mode .modal-card .modal-title,
+body.dark-mode .modal-card .modal-header h3,
+[data-theme="dark"] .modal-card .modal-title,
+[data-theme="dark"] .modal-card .modal-header h3 {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .modal-card .modal-subtitle,
+[data-theme="dark"] .modal-card .modal-subtitle {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .comfort-highlight-card,
+[data-theme="dark"] .comfort-highlight-card {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-color: #334155;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .comfort-score-circle,
+[data-theme="dark"] .comfort-score-circle {
+  background: #0f172a;
+}
+
+body.dark-mode .comfort-score-caption,
+[data-theme="dark"] .comfort-score-caption {
+  color: #94a3b8;
+}
+
+body.dark-mode .comfort-advice-quote,
+[data-theme="dark"] .comfort-advice-quote {
+  color: #cbd5e1;
+}
+
+body.dark-mode .comfort-metric-card,
+[data-theme="dark"] .comfort-metric-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .cm-label,
+body.dark-mode .cm-sub,
+[data-theme="dark"] .cm-label,
+[data-theme="dark"] .cm-sub {
+  color: #94a3b8;
+}
+
+body.dark-mode .cm-val,
+[data-theme="dark"] .cm-val {
+  color: #f8fafc;
+}
+
+body.dark-mode .comfort-timeline-section,
+body.dark-mode .comfort-gear-section,
+[data-theme="dark"] .comfort-timeline-section,
+[data-theme="dark"] .comfort-gear-section {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .comfort-section-title,
+[data-theme="dark"] .comfort-section-title {
+  color: #f1f5f9;
+}
+
+body.dark-mode .comfort-source-tag,
+[data-theme="dark"] .comfort-source-tag {
+  background: rgba(37, 99, 235, 0.22);
+  border-color: rgba(96, 165, 250, 0.38);
+  color: #93c5fd;
+}
+
+body.dark-mode .comfort-chart-col,
+[data-theme="dark"] .comfort-chart-col {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+body.dark-mode .col-hour,
+[data-theme="dark"] .col-hour {
+  color: #f1f5f9;
+}
+
+body.dark-mode .col-time,
+body.dark-mode .col-status,
+[data-theme="dark"] .col-time,
+[data-theme="dark"] .col-status {
+  color: #94a3b8;
+}
+
+body.dark-mode .gear-pill.gear-needed,
+[data-theme="dark"] .gear-pill.gear-needed {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+body.dark-mode .gear-pill.gear-optional,
+[data-theme="dark"] .gear-pill.gear-optional {
+  background: #0f172a;
+  color: #94a3b8;
+  border-color: #334155;
+}
+
+body.dark-mode .comfort-lifestyle-section,
+[data-theme="dark"] .comfort-lifestyle-section {
+  border-top-color: #334155 !important;
+}
+
+body.dark-mode .aqi-inversion-tag,
+[data-theme="dark"] .aqi-inversion-tag {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.4);
 }
 
 body.dark-mode .comfort-aqi-panel,
@@ -8800,8 +8990,9 @@ body.dark-mode .gm-route-air-banner.air-severe,
 
 .gm-aqi-legend {
   position: fixed;
-  left: 16px;
-  bottom: 20px;
+  right: 78px;
+  bottom: 24px;
+  left: auto;
   z-index: 950;
   display: flex;
   align-items: center;
@@ -8869,11 +9060,12 @@ body.dark-mode .urban-aqi-summary-card,
 @media (max-width: 768px) {
   .gm-aqi-legend {
     left: 10px;
+    right: auto;
     bottom: 132px;
     padding: 4px 9px;
     gap: 6px;
     font-size: 10px;
-    max-width: calc(100vw - 80px);
+    max-width: calc(100vw - 68px);
     overflow-x: auto;
   }
 }
