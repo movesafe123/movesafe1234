@@ -100,6 +100,19 @@ npm test
 > ```
 > Cổng kiểm toán luồng xử lý hệ thống truy cập tại: `http://localhost:3000/system-log` (hoặc `/pipeline-log.html`).
 
+### Bước 3: Triển khai Production lên Vercel (`vercel.json`)
+Dự án đã cấu hình sẵn Express Serverless trên Vercel qua [`vercel.json`](vercel.json) (entrypoint [`server/server.js`](server/server.js)) và [`.vercelignore`](.vercelignore), kèm xử lý an toàn môi trường read-only filesystem (`VERCEL=1`):
+- **Bản Production trực tuyến:** https://movesafe-vn.vercel.app
+- **Deploy lại từ máy cục bộ bằng Vercel CLI:**
+```bash
+# Đăng nhập (hoặc nạp biến môi trường VERCEL_TOKEN)
+npx vercel login
+
+# Đẩy bản Production lên Vercel
+npx vercel deploy --prod
+```
+- **Biến môi trường tùy chọn trên Vercel Dashboard** (*Project Settings → Environment Variables*): `GEMINI_KEY`, `TOMTOM_KEY`, `OPENWEATHER_KEY`, `SUPABASE_URL`, `SUPABASE_KEY`, `DEMO_FLOOD`.
+
 ---
 
 ## 4. Kiến trúc Thư mục Dự án
@@ -162,6 +175,7 @@ web du thi/
 ├── database.sql                         # Schema khởi tạo bảng & PostGIS trên Supabase
 ├── database_update_floods.sql           # Schema bảng flood_predictions trên Supabase
 ├── supabase_setup.sql                   # Script thiết lập lịch sử 7 ngày trên Supabase
+├── vercel.json / .vercelignore          # Cấu hình triển khai Express Serverless lên Vercel
 ├── render.yaml / Procfile               # Cấu hình triển khai Web Service trên Render / PaaS
 └── CONG_NGHE_SU_DUNG.md                 # Phân tích chi tiết tech stack & đối chiếu lựa chọn công nghệ
 ```

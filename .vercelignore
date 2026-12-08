@@ -1,0 +1,15 @@
+.git
+node_modules
+server-ai
+tests
+scripts
+*.md
+*.sql
+*.docx
+*.pptx
+*.pdf
+*.mp4
+Procfile
+render.yaml
+.env
+.env.local

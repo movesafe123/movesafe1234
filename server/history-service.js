@@ -5,10 +5,12 @@ const config = require('./config');
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const HISTORY_DIR = path.join(DATA_DIR, 'history');
 
-// Đảm bảo thư mục data/history tồn tại
-if (!fs.existsSync(HISTORY_DIR)) {
-  fs.mkdirSync(HISTORY_DIR, { recursive: true });
-}
+// Đảm bảo thư mục data/history tồn tại (an toàn với read-only filesystem trên serverless)
+try {
+  if (!fs.existsSync(HISTORY_DIR)) {
+    fs.mkdirSync(HISTORY_DIR, { recursive: true });
+  }
+} catch (_) { }
 
 // Helper lấy ngày (YYYY-MM-DD) và giờ (0-23) chuẩn múi giờ Việt Nam (UTC+7)
 function getVietnamDateParts(dateObj = new Date()) {
@@ -130,7 +132,9 @@ class HistoryService {
     };
 
     this._cachedHistoryData = payload;
-    fs.writeFileSync(this.historySummaryFile, JSON.stringify(payload, null, 2), 'utf-8');
+    try {
+      fs.writeFileSync(this.historySummaryFile, JSON.stringify(payload, null, 2), 'utf-8');
+    } catch (_) { }
     console.log(`[HistoryService] ✓ Đã tạo thành công ${records.length} mốc lịch sử 7 ngày qua.`);
   }
 

@@ -14,10 +14,12 @@ const CACHE_FILE = path.join(DATA_DIR, 'live_urban_cache.json');
 const PUBLIC_CACHE_FILE = path.join(PUBLIC_DATA_DIR, 'live_urban_cache.json');
 const CROWDSOURCE_FILE = path.join(DATA_DIR, 'crowdsource_reports.json');
 
-// Đảm bảo thư mục data tồn tại
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
+// Đảm bảo thư mục data tồn tại (bỏ qua lỗi trên môi trường read-only serverless như Vercel)
+try {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+} catch (_) { }
 
 const HANOI_WARDS_DATA = require('../js/hanoi-wards-streets');
 
@@ -508,12 +510,13 @@ class LocalUrbanBot extends EventEmitter {
       }
     }
 
-    // Chỉ tự động cào & lập lịch nền khi chạy server thực tế (bỏ qua trong unit/API test hoặc CLI runner)
+    // Chỉ tự động cào & lập lịch nền khi chạy server thực tế (bỏ qua trong unit/API test, CLI runner hoặc serverless)
+    this._isServerless = process.env.VERCEL === '1';
     this._isTestOrManual = process.env.NODE_ENV === 'test' ||
       process.env.BOT_DISABLE_AUTO_INIT === '1' ||
       process.execArgv.some(arg => arg.startsWith('--test'));
 
-    if (!this._isTestOrManual) {
+    if (!this._isTestOrManual && !this._isServerless) {
       // Nếu cache vừa được cập nhật (< CRAWL_INTERVAL_MS), bỏ qua quét ngay khi khởi động để tiết kiệm API quota
       if (cacheAgeMs > config.BOT_CONFIG.CRAWL_INTERVAL_MS) {
         this.crawlAll().catch(e => console.error('[Bot] Lỗi trong lần quét đầu tiên:', e.message));
@@ -545,7 +548,7 @@ class LocalUrbanBot extends EventEmitter {
 
   async saveCacheFiles(dataObj) {
     const content = JSON.stringify(dataObj, null, 2);
-    await fs.promises.writeFile(CACHE_FILE, content, 'utf-8');
+    await fs.promises.writeFile(CACHE_FILE, content, 'utf-8').catch(() => { });
     if (fs.existsSync(PUBLIC_DATA_DIR)) {
       await fs.promises.writeFile(PUBLIC_CACHE_FILE, content, 'utf-8').catch(() => { });
     }

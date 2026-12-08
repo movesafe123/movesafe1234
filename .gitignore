@@ -43,3 +43,6 @@ generate_full_doc.js
 skills-lock.json
 
 
+# Vercel local link & secrets
+.vercel
+.env.*.local
