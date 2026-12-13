@@ -607,19 +607,22 @@ class MapEngine {
       const rainText = st.rain1h > 0 ? `${st.rain1h}mm` : 'Khô';
       const riskClass = risk.level === 'danger' ? 'weather-danger' : (risk.level === 'warning' ? 'weather-warning' : (risk.level === 'caution' ? 'weather-caution' : 'weather-safe'));
       const wardName = st.ward || st.name.split('(')[0].trim();
+      const hasAqi = Number.isFinite(Number(st.aqi));
+      const aqiVal = hasAqi ? Math.round(Number(st.aqi)) : null;
+      const aqiColor = st.aqiColor || '#10b981';
 
       const customIcon = L.divIcon({
         className: 'gm-weather-pin-container',
         html: `
-          <div class="gm-weather-pin ${riskClass}" title="${st.name}: ${st.temp}°C, ${st.description}${Number.isFinite(Number(st.aqi)) ? `, US AQI ${st.aqi}` : ''}">
-            ${st.aqiColor ? `<span class="gm-wp-aqi-dot" style="background:${st.aqiColor};" title="US AQI ${st.aqi} (${st.aqiLabel || ''})"></span>` : ''}
+          <div class="gm-weather-pin ${riskClass}" title="${st.name}: ${st.temp}°C, ${st.description}${hasAqi ? `, US AQI ${aqiVal} (${st.aqiLabel || ''})` : ''}">
             <span class="gm-wp-name">${wardName}</span>
             <span class="gm-wp-temp">${st.temp}°</span>
             <span class="gm-wp-rain">${rainText}</span>
+            ${hasAqi ? `<span class="gm-wp-aqi-badge" style="background:${aqiColor};" title="US AQI ${aqiVal} (${st.aqiLabel || ''})">AQI ${aqiVal}</span>` : ''}
           </div>
         `,
-        iconSize: [122, 26],
-        iconAnchor: [61, 13]
+        iconSize: [hasAqi ? 168 : 122, 26],
+        iconAnchor: [hasAqi ? 84 : 61, 13]
       });
 
       const marker = L.marker([st.lat, st.lng], { icon: customIcon });
@@ -705,16 +708,21 @@ class MapEngine {
           Đánh giá: ${st.rain1h >= 20 ? 'Nguy cơ ngập dồn các tuyến đường trũng xung quanh.' : (st.rain1h > 0 ? 'Mặt đường ướt trơn trượt, giảm tốc độ.' : 'Thời tiết thuận lợi cho việc lưu thông trên các trục đường.')}
         </div>
 
-        <div style="display: flex; gap: 6px; margin-top: 8px;">
+        <div style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;">
           <button 
-            style="flex: 1; background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 7px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;"
-            onclick="window.aiChat.open(); window.aiChat.sendMessage('Tình hình thời tiết và các tuyến đường lớn tại ${st.name.replace(/'/g, "\\'")} thế nào?')">
+            style="flex: 1; min-width: 110px; background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 7px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;"
+            onclick="window.aiChat.open(); window.aiChat.sendMessage('Tình hình thời tiết, không khí AQI và các tuyến đường lớn tại ${st.name.replace(/'/g, "\\'")} thế nào?')">
             Hỏi trợ lý AI
+          </button>
+          <button 
+            style="background: #f0fdf4; color: #047857; border: 1px solid #bbf7d0; border-radius: 6px; padding: 7px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;"
+            onclick="window.appState && window.appState.openCommuteComfortModal(${st.lat}, ${st.lng}, '${st.name.replace(/'/g, "\\'")}')">
+            Chi tiết AQI &amp; 15P
           </button>
           <button 
             style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 6px; padding: 7px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;"
             onclick="window.appState && window.appState.routeToLocation(${st.lat}, ${st.lng}, '${st.name.replace(/'/g, "\\'")}')">
-            Chỉ đường đến đây
+            Chỉ đường
           </button>
         </div>
       </div>
@@ -1069,90 +1077,34 @@ class MapEngine {
 
   toggleWeather(show) {
     if (!this.map) return;
-    this.weatherVisible = show;
+    this.weatherVisible = Boolean(show);
+    this.aqiVisible = Boolean(show);
+    if (this.layers.aqiOverlay) {
+      this.layers.aqiOverlay.clearLayers();
+      if (this.map.hasLayer(this.layers.aqiOverlay)) {
+        this.map.removeLayer(this.layers.aqiOverlay);
+      }
+    }
     this.handleZoomLevel(true);
   }
 
   toggleAqiOverlay(show) {
-    if (!this.map || !this.layers.aqiOverlay) return;
+    if (!this.map) return;
     this.aqiVisible = Boolean(show);
-    const legendEl = typeof document !== 'undefined' ? document.getElementById('gm-aqi-legend') : null;
-    if (legendEl) legendEl.style.display = this.aqiVisible ? 'flex' : 'none';
-    if (this.aqiVisible) {
-      if (!this.map.hasLayer(this.layers.aqiOverlay)) {
-        this.map.addLayer(this.layers.aqiOverlay);
+    // Không vẽ hình tròn phủ vùng nữa — AQI được gộp trực tiếp lên ghim Thời tiết & Không khí từng phường
+    if (this.layers.aqiOverlay) {
+      this.layers.aqiOverlay.clearLayers();
+      if (this.map.hasLayer(this.layers.aqiOverlay)) {
+        this.map.removeLayer(this.layers.aqiOverlay);
       }
-      if (this._lastAqiStations && this._lastAqiStations.length > 0) {
-        this.renderAqiOverlay(this._lastAqiStations, this._lastCityAirQuality);
-      }
-    } else if (this.map.hasLayer(this.layers.aqiOverlay)) {
-      this.map.removeLayer(this.layers.aqiOverlay);
     }
   }
 
   renderAqiOverlay(stations = [], cityAirQuality = null) {
-    if (!this.layers.aqiOverlay) return;
     this._lastAqiStations = Array.isArray(stations) ? stations : [];
     this._lastCityAirQuality = cityAirQuality;
-    this.layers.aqiOverlay.clearLayers();
-
-    const list = this._lastAqiStations;
-    if (!list.length && cityAirQuality && Number.isFinite(Number(cityAirQuality.aqi))) {
-      return;
-    }
-
-    // Lấy tối đa 1 trạm đại diện cho mỗi quận/khu vực để vòng phủ AQI mịn thoáng, không chồng đè rối mắt
-    const seenDistricts = new Set();
-    const zoneStations = [];
-    for (const st of list) {
-      const key = st.district || st.ward || st.id;
-      if (!seenDistricts.has(key)) {
-        seenDistricts.add(key);
-        zoneStations.push(st);
-      }
-    }
-
-    zoneStations.forEach(st => {
-      const aqi = Number.isFinite(Number(st.aqi)) ? Number(st.aqi) : Number(cityAirQuality?.aqi || 68);
-      const pm25 = Number.isFinite(Number(st.pm25)) ? Number(st.pm25) : Number(cityAirQuality?.pm25 || 20);
-      const cat = (typeof window !== 'undefined' && window.weatherService && typeof window.weatherService.classifyAqi === 'function')
-        ? window.weatherService.classifyAqi(aqi)
-        : { color: '#eab308', label: 'Trung bình', maskAdvice: 'Đeo khẩu trang chống bụi đường' };
-      const whoRatio = st.whoRatio || Number((pm25 / 15).toFixed(1));
-
-      const circle = L.circle([st.lat, st.lng], {
-        radius: 1150,
-        color: cat.color,
-        weight: 1,
-        opacity: 0.45,
-        fillColor: cat.color,
-        fillOpacity: 0.14
-      });
-
-      const safeName = (st.name || st.ward || 'Khu vực').replace(/'/g, "\\'");
-      circle.bindPopup(`
-        <div style="font-family: var(--font-family); min-width: 235px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
-            <span style="font-size:11px; font-weight:700; color:${cat.color}; text-transform:uppercase;">Chất lượng không khí</span>
-            <span style="background:${cat.color}; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px;">AQI ${aqi}</span>
-          </div>
-          <div style="font-weight:700; font-size:14px; color:#0f172a; margin-bottom:4px;">${st.name || st.ward}</div>
-          <div style="font-size:12px; color:#334155; margin-bottom:6px;">
-            Mức độ: <strong style="color:${cat.color};">${cat.label}</strong> • PM2.5: <strong>${pm25} µg/m³</strong> (${whoRatio}x WHO)
-          </div>
-          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">${cat.maskAdvice}</div>
-          <button type="button" style="width:100%; background:#1a73e8; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:11.5px; font-weight:600; cursor:pointer;"
-            onclick="window.appState && window.appState.openCommuteComfortModal(${st.lat}, ${st.lng}, '${safeName}')">
-            Xem chi tiết sức khỏe & 15P
-          </button>
-        </div>
-      `);
-
-      this.layers.aqiOverlay.addLayer(circle);
-    });
-
-    if (this.aqiVisible && this.map && !this.map.hasLayer(this.layers.aqiOverlay)) {
-      this.map.addLayer(this.layers.aqiOverlay);
+    if (this.layers.aqiOverlay) {
+      this.layers.aqiOverlay.clearLayers();
     }
   }
 

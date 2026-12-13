@@ -239,7 +239,7 @@ describe('Module TC-E2E: End-to-End User Experience & Browser Automation', { tim
     assert.strictEqual(opened.rectLeft, 0, 'Opened drawer must align flush with viewport left edge');
     assert.ok(opened.rectWidth >= 280 && opened.rectWidth <= 360, `Drawer width should stay compact (got ${opened.rectWidth}px)`);
     assert.ok(opened.rectHeight >= 800, `Drawer should span full viewport height (got ${opened.rectHeight}px)`);
-    assert.strictEqual(opened.itemCount, 11, 'All 11 drawer navigation/layer items (including Không khí AQI) must exist in #gm-chips-scroll');
+    assert.strictEqual(opened.itemCount, 10, 'All 10 drawer navigation/layer items (with Weather & AQI merged) must exist in #gm-chips-scroll');
     assert.strictEqual(opened.hasTramSacExact, true, 'EV item must preserve exact 2-word label "Trạm Sạc"');
 
     // Chuyển Dark Mode và kiểm tra lưu localStorage
@@ -455,22 +455,27 @@ describe('Module TC-E2E: End-to-End User Experience & Browser Automation', { tim
     assert.ok(comfortAudit.gearText.includes('N95'), 'Expected N95 mask gear during AQI 215');
     assert.ok(/phòng kín|TTTM|điều hòa/i.test(comfortAudit.lifestyleText), 'Expected indoor air-conditioned lifestyle venues during severe pollution');
 
-    // Đóng modal & bật lớp phủ bản đồ AQI
+    // Đóng modal & bật lớp gộp Thời tiết & Không khí (AQI) — không vẽ hình tròn phủ vùng
     await page.evaluate(() => {
       document.getElementById('modal-commute-comfort')?.classList.remove('open');
+      window.mapEngine.map.setView([21.0285, 105.8542], 14, { animate: false });
       window.appState.setAqiLayerVisible(true, { showToast: false });
     });
 
     const mapAqiAudit = await page.evaluate(() => ({
+      weatherVisible: window.mapEngine.weatherVisible,
       aqiVisible: window.mapEngine.aqiVisible,
-      hasLayer: window.mapEngine.map?.hasLayer(window.mapEngine.layers.aqiOverlay),
+      hasWeatherLayer: window.mapEngine.map?.hasLayer(window.mapEngine.layers.weatherMarkers),
       circleCount: window.mapEngine.layers?.aqiOverlay?.getLayers().length || 0,
-      legendDisplay: getComputedStyle(document.getElementById('gm-aqi-legend')).display
+      aqiPinBadges: document.querySelectorAll('.gm-weather-pin .gm-wp-aqi-badge').length,
+      hasFloatingLegend: Boolean(document.getElementById('gm-aqi-legend'))
     }));
+    assert.strictEqual(mapAqiAudit.weatherVisible, true, 'Merged Weather & AQI toggle must enable weatherVisible');
     assert.strictEqual(mapAqiAudit.aqiVisible, true);
-    assert.strictEqual(mapAqiAudit.hasLayer, true);
-    assert.ok(mapAqiAudit.circleCount > 0, `Expected AQI overlay circles on map, got ${mapAqiAudit.circleCount}`);
-    assert.strictEqual(mapAqiAudit.legendDisplay, 'flex', 'Floating AQI legend must display when AQI layer is active');
+    assert.strictEqual(mapAqiAudit.hasWeatherLayer, true, 'Weather & AQI markers layer must be active on map');
+    assert.strictEqual(mapAqiAudit.circleCount, 0, 'AQI circle overlays must not be rendered on the map');
+    assert.ok(mapAqiAudit.aqiPinBadges > 0, `Expected inline AQI badges on ward weather pins, got ${mapAqiAudit.aqiPinBadges}`);
+    assert.strictEqual(mapAqiAudit.hasFloatingLegend, false, 'Floating AQI legend bar must be removed');
 
     // Kiểm tra báo cáo cộng đồng air_hazard (nhánh offline/fallback) tách biệt khỏi floodPoints & trafficIncidents
     const airRepAudit = await page.evaluate(async () => {
@@ -517,8 +522,12 @@ describe('Module TC-E2E: End-to-End User Experience & Browser Automation', { tim
       window.appState.setAqiLayerVisible(false, { showToast: false });
       await window.appState.setAqiSimulationMode(false, false);
     });
-    const legendHidden = await page.evaluate(() => getComputedStyle(document.getElementById('gm-aqi-legend')).display);
-    assert.strictEqual(legendHidden, 'none', 'Floating AQI legend must hide when AQI layer is toggled off');
+    const weatherOffCheck = await page.evaluate(() => ({
+      weatherVisible: window.mapEngine.weatherVisible,
+      pinCount: document.querySelectorAll('.gm-weather-pin').length
+    }));
+    assert.strictEqual(weatherOffCheck.weatherVisible, false, 'Weather & AQI layer must turn off cleanly');
+    assert.strictEqual(weatherOffCheck.pinCount, 0, 'Ward weather pins must hide when Weather & AQI layer is toggled off');
   });
 
   // TC-E2E-011: Kiểm chứng tối ưu render trạm sạc EV (Viewport Culling + Grid Cluster + Canvas Dots + Focus tức thì)

@@ -200,3 +200,11 @@ Hệ thống được bảo vệ bởi **9 bộ kiểm thử tự động (`104/
 | **Tổng cộng** | **`npm test` + `api-quota-guard.test.js`** | **`104 / 104 PASS (100%)`** |
 
 Ngoài ra, bài kiểm thử tích hợp 7 bước (`node scratch/verify_all_features.js`) xác nhận toàn bộ dữ liệu `228` trạm EV sạch lỗi Unicode NFD, độ chính xác tìm trạm theo ngữ cảnh đạt **`98.7%`**, hỗ trợ đủ `7` phương tiện và đồng bộ `100%` sang `public/`.
+
+---
+
+## 6. Bản quyền & Sở hữu trí tuệ (Copyright)
+
+© 2026 **Hà Mạnh Tiến & Nguyễn Hồng Phúc (MoveSafe VN)**. **All Rights Reserved (`UNLICENSED`)**.
+
+Mã nguồn, quy trình làm sạch/hợp nhất dữ liệu, thuật toán dẫn đường và tài liệu thuộc quyền sở hữu của nhóm tác giả (xem chi tiết tại tệp [LICENSE](LICENSE)). Nghiêm cấm sao chép, phân phối lại hoặc khai thác thương mại khi chưa có sự đồng ý bằng văn bản từ nhóm tác giả (ngoại trừ việc kiểm định phục vụ chấm thi Cuộc thi **Centric Data AI 2026**).

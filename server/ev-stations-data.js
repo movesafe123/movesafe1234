@@ -1253,8 +1253,8 @@
     "operator": "VinFast",
     "address": "Đường Nghiêm Xuân Yêm, Đại Kim, Hoàng Mai, Hà Nội",
     "city": "hanoi",
-    "lat": 20.9821,
-    "lng": 105.8198,
+    "lat": 20.972742,
+    "lng": 105.819305,
     "isOperational": true,
     "statusText": "Đang hoạt động 24/7",
     "maxPowerKw": 120,
@@ -1278,8 +1278,10 @@
     "stationKind": "charging",
     "stationKindLabel": "Trạm sạc xe điện",
     "supportsBatterySwap": false,
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH"
+    "geoQuality": "verified",
+    "geoIssue": "",
+    "coordSource": "arcgis-poi-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z"
   },
   {
     "id": "ev-hn-gamuda",
@@ -1758,8 +1760,9 @@
     "stationKind": "charging",
     "stationKindLabel": "Trạm sạc xe điện",
     "supportsBatterySwap": false,
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH"
+    "geoQuality": "verified",
+    "geoIssue": "",
+    "lastUpdated": "2026-12-13T08:41:38.997Z"
   },
   {
     "id": "ev-hn-pvoil-phapvan",
@@ -2358,7 +2361,7 @@
     ],
     "accessComments": "Tầng hầm B2 & B3 tháp Landmark 81",
     "tomtomId": "tt-jPbGLf24RYcdo475sqbhfQ",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "vehicleTypes": [
       "ecar"
     ],
@@ -2405,7 +2408,7 @@
     ],
     "accessComments": "Tầng hầm B3 sảnh thương mại",
     "tomtomId": "tt-leJkaNT00SLa6QGnxDwu6A",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.581Z",
     "vehicleTypes": [
       "ecar"
     ],
@@ -5182,7 +5185,7 @@
     "id": "ocm-494307",
     "name": "86 Chế Lan Viên, Tây Thạnh, TP.HCM, Việt Nam",
     "operator": "TomTom EV Network",
-    "address": "Đường D11 30, Quận Tân Phú, Ho Chi Minh City, 72009",
+    "address": "Số 80, Đường Chế Lan Viên, Quận Tân Phú, Ho Chi Minh City, 72009",
     "town": "Tay Thanh",
     "city": "hcm",
     "lat": 10.812103,
@@ -5219,7 +5222,7 @@
     "id": "ocm-492405",
     "name": "Hàm Nghi",
     "operator": "TomTom EV Network",
-    "address": "Đường Hàm Nghi, Quận 1, Ho Chi Minh City, 71010",
+    "address": "Số 134, Đường Hàm Nghi, Hồ Chí Minh, Ho Chi Minh City, 71010",
     "town": "",
     "city": "hcm",
     "lat": 10.771267,
@@ -5831,12 +5834,12 @@
     ],
     "accessComments": "Cạnh Đại học FPT & Viettel Hòa Lạc, cách Ngã tư Xuân Mai 14km theo QL21A",
     "source": "MoveSafe & VinFast Network Verified",
-    "lastUpdated": "2026-11-13T15:30:17.811Z",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
     "stationKind": "charging",
     "stationKindLabel": "Trạm sạc xe điện",
     "supportsBatterySwap": false,
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH"
+    "geoQuality": "verified",
+    "geoIssue": ""
   },
   {
     "id": "ev-hn-hoalac-12",
@@ -5967,8 +5970,8 @@
     "operator": "VinFast",
     "address": "Km19 Quốc lộ 1A, Thị trấn Thường Tín, Huyện Thường Tín, Hà Nội",
     "city": "hanoi",
-    "lat": 20.8712,
-    "lng": 105.8625,
+    "lat": 20.869103,
+    "lng": 105.865273,
     "isOperational": true,
     "statusText": "Đang hoạt động 24/7",
     "maxPowerKw": 60,
@@ -5995,7 +5998,7 @@
     ],
     "accessComments": "Khu vực Bưu điện Thường Tín mặt QL1A",
     "source": "MoveSafe & VinFast Network Verified",
-    "lastUpdated": "2026-11-25T19:04:20.458Z",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
     "stationKind": "charging",
     "stationKindLabel": "Trạm sạc xe điện",
     "supportsBatterySwap": false,
@@ -6003,8 +6006,9 @@
       "MoveSafe VN",
       "EVCS.VN"
     ],
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH"
+    "geoQuality": "verified",
+    "geoIssue": "",
+    "coordSource": "arcgis-poi-verified"
   },
   {
     "id": "ev-hn-hadong-16",
@@ -6169,7 +6173,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:47.034Z",
+    "lastUpdated": "2026-12-08T13:59:43.619Z",
     "tomtomId": "tt-0th4I_UuA9r-9WOcRBOq9w",
     "verifiedSources": [
       "TomTom EV"
@@ -6186,8 +6190,8 @@
     "operator": "TomTom EV Network",
     "address": "Đường Chùa Hà, Dịch Vọng, Quận Cầu Giấy, Hà Nội, 11311",
     "city": "hanoi",
-    "lat": 21.040856,
-    "lng": 105.791639,
+    "lat": 21.035073,
+    "lng": 105.792252,
     "isOperational": true,
     "statusText": "Đang hoạt động 24/7",
     "maxPowerKw": 60,
@@ -6207,7 +6211,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:47.034Z",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
     "tomtomId": "tt-9UkZuPUAoMWcxeFe67avGw",
     "verifiedSources": [
       "TomTom EV"
@@ -6215,8 +6219,9 @@
     "stationKind": "charging",
     "stationKindLabel": "Trạm sạc xe điện",
     "supportsBatterySwap": false,
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH"
+    "geoQuality": "verified",
+    "geoIssue": "",
+    "coordSource": "arcgis-poi-verified"
   },
   {
     "id": "tt-4p-IxsNwM2ap-oS4OS083A",
@@ -6245,7 +6250,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:47.034Z",
+    "lastUpdated": "2026-12-08T13:59:43.619Z",
     "tomtomId": "tt-4p-IxsNwM2ap-oS4OS083A",
     "verifiedSources": [
       "TomTom EV"
@@ -6283,7 +6288,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:47.034Z",
+    "lastUpdated": "2026-11-23T08:13:01.650Z",
     "tomtomId": "tt-F0gl74ZSr_QqMOyQZM6G_Q",
     "verifiedSources": [
       "TomTom EV",
@@ -6324,7 +6329,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội VinFast EV)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:47.342Z",
+    "lastUpdated": "2026-12-08T13:59:43.940Z",
     "tomtomId": "tt-pOGjJBZbuaLG1SKJepECiA",
     "verifiedSources": [
       "TomTom EV"
@@ -6362,7 +6367,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội VinFast EV)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:47.342Z",
+    "lastUpdated": "2026-12-08T13:59:43.940Z",
     "tomtomId": "tt-K07tVtLCfnUP-mlADOAh2w",
     "verifiedSources": [
       "TomTom EV"
@@ -6400,7 +6405,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội VinFast EV)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:47.342Z",
+    "lastUpdated": "2026-12-08T13:59:43.940Z",
     "tomtomId": "tt-hip-rk-YgCfHDtyI-USNUQ",
     "verifiedSources": [
       "TomTom EV"
@@ -6438,7 +6443,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.581Z",
     "tomtomId": "tt-UFjLvn6elJuY_C3Upqrwcw",
     "verifiedSources": [
       "TomTom EV"
@@ -6474,7 +6479,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.581Z",
     "tomtomId": "tt-CkKPdz77IA2dpybmZoYUPQ",
     "verifiedSources": [
       "TomTom EV"
@@ -6510,7 +6515,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.581Z",
     "tomtomId": "tt-oTA2xQ352FNRAd67MGXL3w",
     "verifiedSources": [
       "TomTom EV"
@@ -6546,7 +6551,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.581Z",
     "tomtomId": "tt-BqCCzrBBvFUnXBocJ5pDBg",
     "verifiedSources": [
       "TomTom EV"
@@ -6582,7 +6587,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-6spALtx4x5FWlukQBrIXCg",
     "verifiedSources": [
       "TomTom EV"
@@ -6618,7 +6623,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-kiNgQNinA41PqX2rtw0i0A",
     "verifiedSources": [
       "TomTom EV"
@@ -6654,7 +6659,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt--0eKiX313LxbTcampar-gA",
     "verifiedSources": [
       "TomTom EV"
@@ -6690,7 +6695,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-dY_AO0jLLl3_Td_HsBbnuA",
     "verifiedSources": [
       "TomTom EV"
@@ -6726,7 +6731,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-S-WTiP065GRRMnI9qlOPWA",
     "verifiedSources": [
       "TomTom EV"
@@ -6762,7 +6767,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-H18BTSLHqFkNI0pC-lioqw",
     "verifiedSources": [
       "TomTom EV"
@@ -6798,7 +6803,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-tbzuoWM52s7OUNWS22__FA",
     "verifiedSources": [
       "TomTom EV"
@@ -6834,7 +6839,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.288Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-aWbgnd3d5NYd7hoyNqJ8UA",
     "verifiedSources": [
       "TomTom EV"
@@ -6870,7 +6875,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-lWqjIoLkyI4akg1fN9i91A",
     "verifiedSources": [
       "TomTom EV"
@@ -6907,7 +6912,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-9XXAKTCUeY9eepoa8BzSEA",
     "verifiedSources": [
       "TomTom EV"
@@ -6943,7 +6948,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-GqTdCtHz43UJieesyMFOcQ",
     "verifiedSources": [
       "TomTom EV"
@@ -6979,7 +6984,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-Mlpehg9MHJgMjyS7IXivWg",
     "verifiedSources": [
       "TomTom EV"
@@ -7015,7 +7020,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-BQHDvYQp9tvf2mN3Tizh2Q",
     "verifiedSources": [
       "TomTom EV"
@@ -7051,7 +7056,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-ynGpndZyNJhEU4scE6lpxA",
     "verifiedSources": [
       "TomTom EV"
@@ -7087,7 +7092,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-NB9R2qHG274J5M22xgKgkg",
     "verifiedSources": [
       "TomTom EV"
@@ -7123,7 +7128,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-aYzEK-D-GuIvbYwPDQHkvw",
     "verifiedSources": [
       "TomTom EV"
@@ -7159,7 +7164,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.289Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-fCkwb-dCauzZsIHgElSo8g",
     "verifiedSources": [
       "TomTom EV"
@@ -7195,7 +7200,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.290Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-GHF8CZVrsqH71OHE8OOZ1w",
     "verifiedSources": [
       "TomTom EV"
@@ -7231,7 +7236,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.290Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt--OKqbYQe1LTFdHi7g3wWgA",
     "verifiedSources": [
       "TomTom EV"
@@ -7267,7 +7272,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.290Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-XEe79pMgFtEHLFeYdZDiSA",
     "verifiedSources": [
       "TomTom EV"
@@ -7303,7 +7308,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.290Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-1VoI9eb6LGngCItwG76m2Q",
     "verifiedSources": [
       "TomTom EV"
@@ -7339,7 +7344,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.290Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-IVZLT5GfwVPXnJRvHlwmtw",
     "verifiedSources": [
       "TomTom EV"
@@ -7375,7 +7380,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (TP.HCM EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.291Z",
+    "lastUpdated": "2026-12-08T13:59:44.582Z",
     "tomtomId": "tt-axa_pI8fsFJn6Zohrzn0xQ",
     "verifiedSources": [
       "TomTom EV"
@@ -7519,7 +7524,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.505Z",
+    "lastUpdated": "2026-12-08T13:59:44.860Z",
     "tomtomId": "tt-AoKDQGX6Xp3v45MI0nOnQA",
     "verifiedSources": [
       "TomTom EV"
@@ -7555,7 +7560,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.505Z",
+    "lastUpdated": "2026-12-08T13:59:44.860Z",
     "tomtomId": "tt-rjEE6xJY653fMZTqXHmicw",
     "verifiedSources": [
       "TomTom EV"
@@ -7591,7 +7596,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.505Z",
+    "lastUpdated": "2026-12-08T13:59:44.860Z",
     "tomtomId": "tt-evWyIqUrozA98Me8a8EBkA",
     "verifiedSources": [
       "TomTom EV"
@@ -7627,7 +7632,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.505Z",
+    "lastUpdated": "2026-12-08T13:59:44.860Z",
     "tomtomId": "tt-wq9yKXzTRU1NUfUYPFxQqw",
     "verifiedSources": [
       "TomTom EV"
@@ -7663,7 +7668,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Đà Nẵng EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-12-07T23:25:48.505Z",
+    "lastUpdated": "2026-12-08T13:59:44.860Z",
     "tomtomId": "tt-YLKHOtD_RZP9WOPX0qoeYA",
     "verifiedSources": [
       "TomTom EV"
@@ -7701,7 +7706,7 @@
     ],
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-12-07T23:25:55.257Z",
+    "lastUpdated": "2026-11-23T08:13:01.640Z",
     "verifiedSources": [
       "OpenStreetMap",
       "EVCS.VN"
@@ -7743,7 +7748,7 @@
     ],
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-12-07T23:25:55.257Z",
+    "lastUpdated": "2026-11-23T08:13:01.647Z",
     "verifiedSources": [
       "OpenStreetMap",
       "EVCS.VN"
@@ -7782,7 +7787,7 @@
     ],
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-12-07T23:25:56.431Z",
+    "lastUpdated": "2026-12-08T13:59:48.352Z",
     "verifiedSources": [
       "OpenStreetMap"
     ],
@@ -7818,7 +7823,7 @@
     ],
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-12-07T23:25:56.431Z",
+    "lastUpdated": "2026-12-08T13:59:48.352Z",
     "verifiedSources": [
       "OpenStreetMap"
     ],
@@ -7856,7 +7861,7 @@
     "openingHours": "24/7",
     "accessComments": "Đồng bộ từ OpenStreetMap theo giấy phép mở ODbL",
     "source": "OpenStreetMap (Overpass/Nominatim)",
-    "lastUpdated": "2026-12-07T23:25:54.082Z",
+    "lastUpdated": "2026-12-08T13:59:45.435Z",
     "verifiedSources": [
       "OpenStreetMap"
     ],
@@ -7929,7 +7934,7 @@
     ],
     "accessComments": "Đồng bộ tự động từ TomTom EV Search (Hà Nội EV Category)",
     "source": "TomTom EV Search API (Cached)",
-    "lastUpdated": "2026-11-15T07:30:58.999Z",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
     "tomtomId": "tt-UbZLmaIRXwjQReKp4oXSnQ",
     "verifiedSources": [
       "TomTom EV"
@@ -7937,8 +7942,8 @@
     "stationKind": "charging",
     "stationKindLabel": "Trạm sạc xe điện",
     "supportsBatterySwap": false,
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH"
+    "geoQuality": "verified",
+    "geoIssue": ""
   },
   {
     "id": "evcs-swap-fcd08ad637",
@@ -8230,8 +8235,8 @@
     "district": "Ba Vì",
     "address": "Huyện Ba Vì, Hà Nội",
     "city": "hanoi",
-    "lat": 21.0713032,
-    "lng": 105.3541013,
+    "lat": 21.215112,
+    "lng": 105.404875,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -8252,10 +8257,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-app-restored",
-    "lastUpdated": "2026-11-23T08:13:01.668Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -8563,8 +8568,8 @@
     "district": "Ba Vì",
     "address": "Đường Tỉnh 423, Xã Thụy An, Huyện Ba Vì, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.1363672,
-    "lng": 105.4413695,
+    "lat": 21.156818,
+    "lng": 105.412649,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -8598,10 +8603,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 4/4 cổng✧ 20kW trống 2/2 cổng✧ 3.5kW trống 2/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps",
-    "lastUpdated": "2026-11-23T08:13:01.663Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -8742,8 +8747,8 @@
     "district": "Ba Vì",
     "address": "ĐT.411B, Xã Vạn Thắng, Huyện Ba Vì, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.0660371,
-    "lng": 105.348246,
+    "lat": 21.241907,
+    "lng": 105.387272,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -8764,10 +8769,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 4/6 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-app-restored",
-    "lastUpdated": "2026-11-23T08:13:01.664Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL",
+    "coordSource": "tomtom-poi-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -8980,8 +8985,8 @@
     "district": "Ba Vì",
     "address": "627 Quốc Lộ 32, Xã Đông Quang, Huyện Ba Vì, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.1550401,
-    "lng": 105.4819626,
+    "lat": 21.189629,
+    "lng": 105.441393,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -9002,10 +9007,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 3/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps",
-    "lastUpdated": "2026-11-23T08:13:01.663Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -9612,8 +9617,8 @@
     "district": "Chương Mỹ",
     "address": "CÔNG TY CỔ PHẦN XÂY DỰNG GIAO THÔNG HÙNG ANH, Chương Mỹ, Xuân Mai, Hà Nội",
     "city": "hanoi",
-    "lat": 20.962301,
-    "lng": 105.794302,
+    "lat": 20.885415,
+    "lng": 105.57728,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -9634,10 +9639,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 2/5 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "tomtom-verified",
-    "lastUpdated": "2026-11-23T08:13:01.660Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "WRONG_DISTRICT",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -10252,8 +10257,8 @@
     "district": "Chương Mỹ",
     "address": "thôn Đống, xã Bình Minh, TP.Hà Nội",
     "city": "hanoi",
-    "lat": 20.90696,
-    "lng": 105.7426,
+    "lat": 20.906722,
+    "lng": 105.740025,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -10274,10 +10279,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.654Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL,LOW_PRECISION",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -10930,8 +10935,8 @@
     "district": "Chương Mỹ",
     "address": "Ngõ Đồng Rằng, Xã Tốt Động, Huyện Chương Mỹ, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.880786,
-    "lng": 105.668143,
+    "lat": 20.934967,
+    "lng": 105.71389,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -10952,10 +10957,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 3/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "tomtom-verified",
-    "lastUpdated": "2026-11-23T08:13:01.663Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -11308,8 +11313,8 @@
     "district": "Chương Mỹ",
     "address": "6 AH13, Xã Tiên Phương, Huyện Chương Mỹ, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.923892,
-    "lng": 105.699037,
+    "lat": 20.924444,
+    "lng": 105.69812,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -11343,10 +11348,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 9/10 cổng✧ 60kW trống 2/2 cổng✧ 3.5kW trống 12/12 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "arcgis-point-verified",
-    "lastUpdated": "2026-11-26T13:57:41.519Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -12516,8 +12521,8 @@
     "district": "Đan Phượng",
     "address": "Tỉnh Lộ 417, Xã Đan Phượng, Huyện Đan Phượng, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.0969,
-    "lng": 105.6569,
+    "lat": 21.089356,
+    "lng": 105.65833,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -12544,10 +12549,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 4/4 cổng✧ 60kW trống 2/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d-paired",
-    "lastUpdated": "2026-11-23T08:13:01.663Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "osm-poi-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -12562,8 +12567,8 @@
     "district": "Đan Phượng",
     "address": "2 Ngõ 1 Đường 422, Xã Tân Lập, Huyện Đan Phượng, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.076202,
-    "lng": 105.709457,
+    "lat": 21.076597,
+    "lng": 105.710209,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -12597,10 +12602,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 3/4 cổng✧ 60kW trống 6/6 cổng✧ 3.5kW trống 0/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.643Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL,SHARED_CENTROID",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -12707,8 +12712,8 @@
     "district": "Đan Phượng",
     "address": "20 Ngõ 60 Trung Hà Trại, Xã Trung Châu, Huyện Đan Phượng, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.1262106,
-    "lng": 105.6676471,
+    "lat": 21.125324,
+    "lng": 105.659542,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 20,
@@ -12736,10 +12741,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 20kW trống 0/2 cổng✧ 3.5kW trống 2/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps",
-    "lastUpdated": "2026-11-23T08:13:01.660Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL,STREET_MISMATCH",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -13415,8 +13420,8 @@
     "district": "Đông Anh",
     "address": "Số 38 tổ 4 thị trấn Đông Anh cũ, xã Đông Anh, TP Hà Nội",
     "city": "hanoi",
-    "lat": 21.06918,
-    "lng": 105.8255102,
+    "lat": 21.138688,
+    "lng": 105.845619,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -13437,10 +13442,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 39/39 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps",
-    "lastUpdated": "2026-11-23T08:13:01.664Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "WRONG_DISTRICT",
+    "coordSource": "arcgis-poi-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -15292,8 +15297,8 @@
     "district": "Gia Lâm",
     "address": "69 ngõ 291 Ngô Xuân Quảng,Gia Lâm, Hà Nội",
     "city": "hanoi",
-    "lat": 21.0101,
-    "lng": 105.9391,
+    "lat": 21.012266,
+    "lng": 105.935867,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -15314,10 +15319,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 2/10 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.652Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -17287,8 +17292,8 @@
     "district": "Hoài Đức",
     "address": "Đại Lộ Thăng Long, Xã An Khánh, Huyện Hoài Đức, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.007481,
-    "lng": 105.702085,
+    "lat": 21.010039,
+    "lng": 105.730374,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -17322,10 +17327,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 4/4 cổng✧ 11kW trống 2/2 cổng✧ 3.5kW trống 4/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "commune-verified",
-    "lastUpdated": "2026-11-23T08:13:01.662Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL,COMMUNE_LEVEL",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -17624,8 +17629,8 @@
     "district": "Hoài Đức",
     "address": "Đường Số 3, Xã Kim Chung, Huyện Hoài Đức, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.064251,
-    "lng": 105.724792,
+    "lat": 21.064808,
+    "lng": 105.716199,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -17646,10 +17651,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 2/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.647Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "tomtom-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -20198,8 +20203,8 @@
     "district": "Phú Xuyên",
     "address": "Quốc lộ 1A, km42, xã Châu Can",
     "city": "hanoi",
-    "lat": 20.7767016,
-    "lng": 105.9140748,
+    "lat": 20.684855,
+    "lng": 105.911743,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -20220,10 +20225,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 5/9 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-app-restored",
-    "lastUpdated": "2026-11-23T08:13:01.670Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -20398,8 +20403,8 @@
     "district": "Phú Xuyên",
     "address": "Phú XUyên Hà Nội",
     "city": "hanoi",
-    "lat": 20.7029,
-    "lng": 105.9521,
+    "lat": 20.758372,
+    "lng": 105.911242,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -20420,10 +20425,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 35/35 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.656Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -21030,8 +21035,8 @@
     "district": "Phúc Thọ",
     "address": "Kilomet 5, Quốc lộ 21A, thôn Tân Phú , Xã Sơn Đông",
     "city": "hanoi",
-    "lat": 21.1022793,
-    "lng": 105.5524869,
+    "lat": 21.093596,
+    "lng": 105.499191,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -21052,10 +21057,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 15/15 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-app-restored",
-    "lastUpdated": "2026-11-23T08:13:01.669Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -21150,8 +21155,8 @@
     "district": "Phúc Thọ",
     "address": "21 Quốc lộ 21, Phường Trung Sơn Trầm",
     "city": "hanoi",
-    "lat": 21.112318,
-    "lng": 105.495486,
+    "lat": 21.099209,
+    "lng": 105.498253,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -21172,10 +21177,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "arcgis-point-verified",
-    "lastUpdated": "2026-11-26T13:57:43.027Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -21775,8 +21780,8 @@
     "district": "Quốc Oai",
     "address": "B54, khu đô thị Ngôi Nhà Mới, tt Quốc Oai, huyện Quốc Oai, Hà Nội",
     "city": "hanoi",
-    "lat": 21.002615,
-    "lng": 105.63682,
+    "lat": 20.996104,
+    "lng": 105.643022,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -21797,10 +21802,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "tomtom-verified",
-    "lastUpdated": "2026-11-23T08:13:01.662Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -22015,8 +22020,8 @@
     "district": "Quốc Oai",
     "address": "Thôn Cấn Thượng, xã Kiều Phú, Thành Phố Hà Nội",
     "city": "hanoi",
-    "lat": 20.991478,
-    "lng": 105.639072,
+    "lat": 20.953367,
+    "lng": 105.61586,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -22037,10 +22042,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 5/5 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "commune-verified",
-    "lastUpdated": "2026-11-23T08:13:01.665Z",
-    "geoQuality": "approx",
-    "geoIssue": "COMMUNE_LEVEL",
+    "coordSource": "tomtom-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -22055,8 +22060,8 @@
     "district": "Quốc Oai",
     "address": "Cầu Giếng Ngang, Xã Cộng Hòa, Huyện Quốc Oai, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.981217,
-    "lng": 105.678822,
+    "lat": 20.964994,
+    "lng": 105.675879,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 80,
@@ -22083,10 +22088,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 80kW trống 2/6 cổng✧ 20kW trống 2/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "commune-verified",
-    "lastUpdated": "2026-11-23T08:13:01.663Z",
-    "geoQuality": "approx",
-    "geoIssue": "COMMUNE_LEVEL",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -22636,8 +22641,8 @@
     "district": "Quốc Oai",
     "address": "Đường 421B, Xã Sài Sơn, Huyện Quốc Oai, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.023678,
-    "lng": 105.646559,
+    "lat": 21.015339,
+    "lng": 105.649213,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 150,
@@ -22664,10 +22669,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 150kW trống 1/4 cổng✧ 60kW trống 1/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "tomtom-verified",
-    "lastUpdated": "2026-11-23T08:13:01.664Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -22728,8 +22733,8 @@
     "district": "Quốc Oai",
     "address": "Đường 422, Xã Sài Sơn, Huyện Quốc Oai, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.0286744,
-    "lng": 105.6450217,
+    "lat": 21.037061,
+    "lng": 105.654404,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -22769,10 +22774,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 7/10 cổng✧ 60kW trống 2/2 cổng✧ 7kW trống 0/6 cổng✧ 3.5kW trống 0/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps",
-    "lastUpdated": "2026-11-23T08:13:01.664Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "tomtom-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -22787,8 +22792,8 @@
     "district": "Quốc Oai",
     "address": "Đường Phủ Quốc, Xã Ngọc Mỹ, Huyện Quốc Oai, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.9925911,
-    "lng": 105.6361209,
+    "lat": 20.985782,
+    "lng": 105.627137,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -22821,10 +22826,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 6/8 cổng✧ 60kW trống 3/4 cổng✧ 7kW trống 4/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-app-restored",
-    "lastUpdated": "2026-11-23T08:13:01.663Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL,STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -23191,8 +23196,8 @@
     "district": "Sóc Sơn",
     "address": "Thôn Phú Tàng, Xã Bắc Phú, Sóc Sơn, Hà Nội",
     "city": "hanoi",
-    "lat": 21.2725,
-    "lng": 105.8865,
+    "lat": 21.269424,
+    "lng": 105.855021,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -23213,10 +23218,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 5/5 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.651Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -27535,8 +27540,8 @@
     "district": "Sơn Tây",
     "address": "Quốc Lộ 32, Xã Đường Lâm, Thị Xã Sơn Tây, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.160961,
-    "lng": 105.47451,
+    "lat": 21.154158,
+    "lng": 105.488335,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 30,
@@ -27563,10 +27568,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 30kW trống 1/1 cổng✧ 11kW trống 2/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.647Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -27661,8 +27666,8 @@
     "district": "Nam Từ Liêm",
     "address": "Đại lý ô tô VinFast Mỹ Đình 3, khu công nghiệp Thạch Thất",
     "city": "hanoi",
-    "lat": 21.029222,
-    "lng": 105.779633,
+    "lat": 21.002615,
+    "lng": 105.63682,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -27683,10 +27688,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "tomtom-verified",
-    "lastUpdated": "2026-11-23T08:13:01.671Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "WRONG_DISTRICT",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -28661,8 +28666,8 @@
     "district": "Thạch Thất",
     "address": "Vỉa hè trước NVH Thái Bình, thôn Bình Yên 4, xã Hạ Bằng, TP Hà Nội",
     "city": "hanoi",
-    "lat": 21.04526,
-    "lng": 105.554033,
+    "lat": 21.030246,
+    "lng": 105.534416,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -28683,10 +28688,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 15/15 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "tomtom-verified",
-    "lastUpdated": "2026-11-23T08:13:01.662Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -29347,8 +29352,8 @@
     "district": "Thạch Thất",
     "address": "Đường Thái Hòa, Xã Bình Phú, Huyện Thạch Thất, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.022823,
-    "lng": 105.606293,
+    "lat": 21.024174,
+    "lng": 105.604948,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -29369,10 +29374,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 0/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.643Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -31316,8 +31321,8 @@
     "district": "Thanh Oai",
     "address": "Đường Nguyễn Trực, Xã Bích Hòa, Huyện Thanh Oai, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.893387,
-    "lng": 105.764226,
+    "lat": 20.911963,
+    "lng": 105.762966,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -31350,10 +31355,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 5/10 cổng✧ 60kW trống 1/2 cổng✧ 7kW trống 4/10 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "commune-verified",
-    "lastUpdated": "2026-11-23T08:13:01.662Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "COMMUNE_LEVEL,STREET_MISMATCH",
+    "coordSource": "osm-poi-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -31895,8 +31900,8 @@
     "district": "Thanh Trì",
     "address": "Đường Phan Trọng Tuệ, Xã Tam Hiệp",
     "city": "hanoi",
-    "lat": 20.9324904,
-    "lng": 105.8466437,
+    "lat": 20.946259,
+    "lng": 105.828873,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -31917,10 +31922,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-app-restored",
-    "lastUpdated": "2026-11-23T08:13:01.669Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID,STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -32347,8 +32352,8 @@
     "district": "Thanh Trì",
     "address": "Đường Đông Mỹ, Xã Đông Mỹ, Huyện Thanh Trì, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.9324904,
-    "lng": 105.8466437,
+    "lat": 20.912094,
+    "lng": 105.873978,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -32382,10 +32387,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 5/6 cổng✧ 60kW trống 4/6 cổng✧ 3.5kW trống 10/12 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-app-restored",
-    "lastUpdated": "2026-11-23T08:13:01.663Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID,STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -32533,8 +32538,8 @@
     "district": "Thanh Trì",
     "address": "KM12 Đường Ngọc Hồi, Xã Tứ Hiệp, Huyện Thanh Trì, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.9337,
-    "lng": 105.8469,
+    "lat": 20.945682,
+    "lng": 105.84775,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -32561,10 +32566,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 4/4 cổng✧ 60kW trống 0/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d-paired",
-    "lastUpdated": "2026-11-23T08:13:01.662Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID,LOW_PRECISION",
+    "coordSource": "tomtom-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -33677,8 +33682,8 @@
     "district": "Thường Tín",
     "address": "Tỉnh Lộ 427, Xã Văn Bình, Huyện Thường Tín, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.872068,
-    "lng": 105.868866,
+    "lat": 20.869756,
+    "lng": 105.824941,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -33705,10 +33710,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 11/20 cổng✧ 7kW trống 4/20 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.646Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -33775,8 +33780,8 @@
     "district": "Thường Tín",
     "address": "Đường Khê Hồi, Xã Hà Hồi, Huyện Thường Tín, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.867456,
-    "lng": 105.860445,
+    "lat": 20.86925,
+    "lng": 105.876476,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -33803,10 +33808,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 1/2 cổng✧ 60kW trống 2/4 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "tomtom-verified",
-    "lastUpdated": "2026-11-23T08:13:01.663Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -35695,9 +35700,9 @@
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 7/10 pin)",
     "source": "EVCS.VN (Phone App)",
     "coordSource": "arcgis-house-verified",
-    "lastUpdated": "2026-11-23T08:13:01.664Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -35855,9 +35860,9 @@
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 4/10 pin)",
     "source": "EVCS.VN (Phone App)",
     "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.654Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -37705,8 +37710,8 @@
     "district": "Bắc Từ Liêm",
     "address": "Phố Nhổn, Phường Minh Khai, Quận Bắc Từ Liêm, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.051899,
-    "lng": 105.734322,
+    "lat": 21.053902,
+    "lng": 105.733186,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -37727,10 +37732,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 55/84 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.644Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -38433,8 +38438,8 @@
     "district": "Đống Đa",
     "address": "Số 112B Chùa Láng, Phường Láng, Hà Nội",
     "city": "hanoi",
-    "lat": 21.02326,
-    "lng": 105.8024,
+    "lat": 21.023334,
+    "lng": 105.802259,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -38455,10 +38460,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.652Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -41483,8 +41488,8 @@
     "district": "Hà Đông",
     "address": "Số 501-503 đường Vũ Tông Phan, Phường Khương Đình, Thành phố Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.980586,
-    "lng": 105.77206,
+    "lat": 20.986195,
+    "lng": 105.81429,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -41505,10 +41510,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.639Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -41683,8 +41688,8 @@
     "district": "Hà Đông",
     "address": "Số 01 Nguyễn Trãi, Hà Đông, Hà Nội",
     "city": "hanoi",
-    "lat": 20.9725,
-    "lng": 105.7797,
+    "lat": 20.972891,
+    "lng": 105.779189,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -41705,10 +41710,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.654Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -42176,8 +42181,8 @@
     "district": "Hà Đông",
     "address": "16 Đường Văn Khê, Phường La Khê, Quận Hà Đông, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.974957,
-    "lng": 105.765762,
+    "lat": 20.974798,
+    "lng": 105.765181,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 30,
@@ -42198,10 +42203,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 30kW trống 1/1 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.643Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "tomtom-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -42730,8 +42735,8 @@
     "district": "Hai Bà Trưng",
     "address": "21 Hàm Long, Cửa Nam Hà Nội",
     "city": "hanoi",
-    "lat": 21.0185745,
-    "lng": 105.8534721,
+    "lat": 21.018938,
+    "lng": 105.853359,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -42752,10 +42757,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps",
-    "lastUpdated": "2026-11-23T08:13:01.668Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "DEEP_RESIDENTIAL",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -43250,8 +43255,8 @@
     "district": "Hai Bà Trưng",
     "address": "Ngõ 180 Kim Hoa, Văn Miếu Quốc Tử Giám, Hà Nội",
     "city": "hanoi",
-    "lat": 21.0269289,
-    "lng": 105.8361623,
+    "lat": 21.011454,
+    "lng": 105.837483,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -43272,10 +43277,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps",
-    "lastUpdated": "2026-11-23T08:13:01.665Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -43490,8 +43495,8 @@
     "district": "Hai Bà Trưng",
     "address": "Đầu Ngõ 65 Ô Đồng Lầm, Văn Miếu Quốc Tử Giám, Hà Nội",
     "city": "hanoi",
-    "lat": 21.01304,
-    "lng": 105.8393,
+    "lat": 21.012442,
+    "lng": 105.839102,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -43512,10 +43517,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 1/4 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.649Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -43690,8 +43695,8 @@
     "district": "Hai Bà Trưng",
     "address": "Hầm B2, Vincom Center Bà Triệu, số 191, đường Bà Triệu",
     "city": "hanoi",
-    "lat": 21.0115,
-    "lng": 105.8496,
+    "lat": 21.010977,
+    "lng": 105.849449,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -43712,10 +43717,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 7/9 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.656Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -45374,8 +45379,8 @@
     "district": "Hoàng Mai",
     "address": "Số 785 Trương Định, Phường Thịnh Liệt",
     "city": "hanoi",
-    "lat": 20.9764,
-    "lng": 105.8423,
+    "lat": 20.976758,
+    "lng": 105.841454,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -45396,10 +45401,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.657Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -45534,8 +45539,8 @@
     "district": "Hoàng Mai",
     "address": "Đối diện 79 Hồ Đền Lừ, Phường Tương Mai",
     "city": "hanoi",
-    "lat": 20.9861,
-    "lng": 105.856582,
+    "lat": 20.98516,
+    "lng": 105.857457,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -45556,10 +45561,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.657Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "tomtom-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -46380,8 +46385,8 @@
     "district": "Hoàng Mai",
     "address": "785 Hẻm 785 Đường Trương Định, Phường Thịnh Liệt, Quận Hoàng Mai, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.976358,
-    "lng": 105.8423,
+    "lat": 20.976758,
+    "lng": 105.841454,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 120,
@@ -46402,10 +46407,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 120kW trống 16/30 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.638Z",
-    "geoQuality": "approx",
-    "geoIssue": "LOW_PRECISION",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -50514,8 +50519,8 @@
     "district": "Long Biên",
     "address": "1N9 Đường Huỳnh Văn Nghệ, Phường Phúc Đồng, Quận Long Biên, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.043726,
-    "lng": 105.907883,
+    "lat": 21.03997,
+    "lng": 105.909132,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 20,
@@ -50543,10 +50548,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 20kW trống 1/1 cổng✧ 3.5kW trống 1/1 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.639Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -51655,8 +51660,8 @@
     "district": "Nam Từ Liêm",
     "address": "Vinhomes Smart City",
     "city": "hanoi",
-    "lat": 21.0037309,
-    "lng": 105.7406274,
+    "lat": 21.009777,
+    "lng": 105.73598,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng",
     "maxPowerKw": 3.5,
@@ -51677,10 +51682,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Có sẵn 11/25 pin)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps-refined",
-    "lastUpdated": "2026-11-23T08:13:01.672Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -52754,8 +52759,8 @@
     "district": "Nam Từ Liêm",
     "address": "170 Phố Tố Hữu, Phường Trung Văn, Quận Nam Từ Liêm, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.9799349,
-    "lng": 105.7664131,
+    "lat": 20.990685,
+    "lng": 105.788854,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Gửi xe tính phí",
     "maxPowerKw": 60,
@@ -52776,10 +52781,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Gửi xe tính phí (✧ 60kW trống 5/6 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "google-maps",
-    "lastUpdated": "2026-11-23T08:13:01.661Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "WRONG_DISTRICT,STREET_MISMATCH",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -53563,8 +53568,8 @@
     "district": "Nam Từ Liêm",
     "address": "Đường Lưu Hữu Phước, Phường Cầu Diễn, Quận Nam Từ Liêm, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.034445,
-    "lng": 105.761375,
+    "lat": 21.03344,
+    "lng": 105.762132,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 150,
@@ -53591,10 +53596,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 150kW trống 4/8 cổng✧ 60kW trống 0/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d-paired",
-    "lastUpdated": "2026-11-23T08:13:01.660Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -53609,8 +53614,8 @@
     "district": "Nam Từ Liêm",
     "address": "35B Đường Hồ Mễ Trì, Phường Mễ Trì, Quận Nam Từ Liêm, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 20.999819,
-    "lng": 105.791583,
+    "lat": 21.000521,
+    "lng": 105.791313,
     "isOperational": true,
     "statusText": "Mở Th 2-CN 06h - 20h • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -53650,10 +53655,10 @@
     ],
     "accessComments": "Mở Th 2-CN 06h - 20h • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 18/22 cổng✧ 20kW trống 10/10 cổng✧ 11kW trống 7/15 cổng✧ 3.5kW trống 10/11 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "arcgis-point-verified",
-    "lastUpdated": "2026-11-26T13:57:52.560Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "twin-station-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -54546,8 +54551,8 @@
     "district": "Tây Hồ",
     "address": "19B Ngõ 275 Âu Cơ, Quảng An",
     "city": "hanoi",
-    "lat": 21.070761,
-    "lng": 105.82476,
+    "lat": 21.071044,
+    "lng": 105.824884,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -54568,10 +54573,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d-paired",
-    "lastUpdated": "2026-11-23T08:13:01.670Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "arcgis-house-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -54746,8 +54751,8 @@
     "district": "Bắc Từ Liêm",
     "address": "Tòa nhà N01T8 Ngoại giao đoàn, khu Ngoại giao đoàn, phường Xuân Tảo",
     "city": "hanoi",
-    "lat": 21.06767,
-    "lng": 105.826404,
+    "lat": 21.063595,
+    "lng": 105.796502,
     "isOperational": false,
     "statusText": "Chờ kích hoạt",
     "maxPowerKw": 3.5,
@@ -54768,10 +54773,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng (✧ Chờ kích hoạt)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "tomtom",
-    "lastUpdated": "2026-11-23T08:13:01.671Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "WRONG_DISTRICT",
+    "coordSource": "osm-poi-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -55112,8 +55117,8 @@
     "district": "Tây Hồ",
     "address": "254 Thụy Khê, Phường Thụy Khuê, Quận Tây Hồ, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.04398,
-    "lng": 105.818672,
+    "lat": 21.043563,
+    "lng": 105.818388,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Gửi xe tính phí",
     "maxPowerKw": 30,
@@ -55147,10 +55152,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Gửi xe tính phí (✧ 30kW trống 0/2 cổng✧ 20kW trống 2/2 cổng✧ 3.5kW trống 2/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.644Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "STREET_MISMATCH",
+    "coordSource": "arcgis-point-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]
@@ -55217,8 +55222,8 @@
     "district": "Tây Hồ",
     "address": "21B Hẻm 275 Âu Cơ, Phường Quảng An, Quận Tây Hồ, Hà Nội, Việt Nam",
     "city": "hanoi",
-    "lat": 21.070761,
-    "lng": 105.82476,
+    "lat": 21.070029,
+    "lng": 105.825143,
     "isOperational": true,
     "statusText": "Mở 24/7 • Công cộng • Miễn phí đỗ xe",
     "maxPowerKw": 60,
@@ -55239,10 +55244,10 @@
     ],
     "accessComments": "Mở 24/7 • Công cộng • Miễn phí đỗ xe (✧ 60kW trống 2/2 cổng)",
     "source": "EVCS.VN (Phone App)",
-    "coordSource": "evcs-phone-3d",
-    "lastUpdated": "2026-11-23T08:13:01.643Z",
-    "geoQuality": "needs_review",
-    "geoIssue": "SHARED_CENTROID",
+    "coordSource": "tomtom-verified",
+    "lastUpdated": "2026-12-13T08:41:38.997Z",
+    "geoQuality": "verified",
+    "geoIssue": "",
     "verifiedSources": [
       "EVCS.VN"
     ]

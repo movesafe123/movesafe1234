@@ -1067,40 +1067,12 @@ class GoogleMapsApp {
     }
   }
 
+  // Alias tương thích: Không khí AQI đã gộp chung vào lớp Thời tiết & Không khí các phường
   setAqiLayerVisible(nextState, { showToast = true } = {}) {
-    const show = Boolean(nextState);
-    const chkAqi = document.getElementById('chk-layer-aqi');
-    const chipAqi = document.getElementById('chip-aqi-toggle');
-
-    if (window.weatherService && (!this.latestWeatherStations || this.latestWeatherStations.length === 0)) {
-      const snap = window.weatherService.getInstantStationsSnapshot(this.currentCity, true);
-      if (Array.isArray(snap) && snap.length > 0) {
-        this.latestWeatherStations = window.weatherService.enrichStationsWithAqi(
-          snap,
-          this.currentCity,
-          this.liveData?.trafficIncidents || [],
-          this.liveData?.airHazards || []
-        );
-      }
-    }
-
-    if (show && window.mapEngine && typeof window.mapEngine.renderAqiOverlay === 'function') {
-      window.mapEngine.renderAqiOverlay(this.latestWeatherStations || [], this.latestCityAirQuality);
-    }
-    window.mapEngine?.toggleAqiOverlay?.(show);
-
-    if (chkAqi) chkAqi.checked = show;
-    chipAqi?.classList.toggle('active', show);
-
-    if (show) {
-      if (!this.latestCityAirQuality) this.updateAirQuality();
-      if (showToast) {
-        const curAqi = this.latestCityAirQuality?.aqi ? ` (US AQI ${this.latestCityAirQuality.aqi})` : '';
-        this.showToast(`Đã bật lớp phủ bản đồ Ô nhiễm không khí${curAqi}`, 'info', 3500);
-      }
-    } else if (showToast) {
-      this.showToast('Đã ẩn lớp phủ Ô nhiễm không khí (AQI)', 'info', 2500);
-    }
+    return this.setWardWeatherVisible(Boolean(nextState), {
+      showToast,
+      flyIfZoomedOut: Boolean(nextState)
+    });
   }
 
   async setAqiSimulationMode(enabled, showToast = true) {
@@ -1165,18 +1137,28 @@ class GoogleMapsApp {
       if ((!window.mapEngine.allWeatherStations || window.mapEngine.allWeatherStations.length === 0) && window.weatherService) {
         const instantStations = window.weatherService.getInstantStationsSnapshot(this.currentCity, true);
         if (Array.isArray(instantStations) && instantStations.length > 0) {
+          const enriched = (typeof window.weatherService.enrichStationsWithAqi === 'function')
+            ? window.weatherService.enrichStationsWithAqi(
+              instantStations,
+              this.currentCity,
+              this.liveData?.trafficIncidents || [],
+              this.liveData?.airHazards || []
+            )
+            : instantStations;
           if (!Array.isArray(this.latestWeatherStations) || this.latestWeatherStations.length === 0) {
-            this.latestWeatherStations = instantStations;
+            this.latestWeatherStations = enriched;
           }
-          window.mapEngine.allWeatherStations = instantStations;
+          window.mapEngine.allWeatherStations = enriched;
         }
       }
 
       window.mapEngine.toggleWeather(true);
+      if (!this.latestCityAirQuality) this.updateAirQuality();
       if (chkWeather) chkWeather.checked = true;
       chip?.classList.add('active');
       if (showToast) {
-        this.showToast('Đã bật hiển thị thời tiết các phường', 'info');
+        const curAqi = this.latestCityAirQuality?.aqi ? ` (US AQI ${this.latestCityAirQuality.aqi})` : '';
+        this.showToast(`Đã bật Thời tiết & Không khí các phường${curAqi}`, 'info');
       }
 
       const stations = window.mapEngine.allWeatherStations || [];
@@ -1190,7 +1172,7 @@ class GoogleMapsApp {
       if (chkWeather) chkWeather.checked = false;
       chip?.classList.remove('active');
       if (showToast) {
-        this.showToast('Đã ẩn trạm thời tiết các phường', 'info');
+        this.showToast('Đã ẩn Thời tiết & Không khí các phường', 'info');
       }
     }
   }
@@ -1529,7 +1511,6 @@ class GoogleMapsApp {
       'btn-open-directions',
       'chip-commute-comfort',
       'chip-weather-toggle',
-      'chip-aqi-toggle',
       'chip-ev-nearby',
       'chip-ev-all',
       'chip-food-places',
@@ -1832,10 +1813,6 @@ class GoogleMapsApp {
     // 3. Category Chips
     document.getElementById('chip-weather-toggle')?.addEventListener('click', () => {
       this.setWardWeatherVisible(!window.mapEngine.weatherVisible, { showToast: true, flyIfZoomedOut: true });
-    });
-
-    document.getElementById('chip-aqi-toggle')?.addEventListener('click', () => {
-      this.setAqiLayerVisible(!window.mapEngine.aqiVisible, { showToast: true });
     });
 
     document.getElementById('chip-flood-count')?.addEventListener('click', () => {
@@ -2220,9 +2197,6 @@ class GoogleMapsApp {
     });
     document.getElementById('chk-layer-weather')?.addEventListener('change', (e) => {
       this.setWardWeatherVisible(Boolean(e.target.checked), { showToast: false, flyIfZoomedOut: true });
-    });
-    document.getElementById('chk-layer-aqi')?.addEventListener('change', (e) => {
-      this.setAqiLayerVisible(Boolean(e.target.checked), { showToast: false });
     });
     document.getElementById('chk-layer-aqi-sim')?.addEventListener('change', (e) => {
       this.setAqiSimulationMode(Boolean(e.target.checked), true);
@@ -4620,7 +4594,7 @@ class GoogleMapsApp {
         this.renderAllData();
         const effAq = this._getEffectiveDisplayedAqi(this.latestCityAirQuality);
         this._renderAqiBadge(this.latestCityAirQuality);
-        if (window.mapEngine && typeof window.mapEngine.renderAqiOverlay === 'function' && Array.isArray(this.latestWeatherStations)) {
+        if (window.mapEngine && Array.isArray(this.latestWeatherStations)) {
           const forecastStations = this.latestWeatherStations.map(st => {
             const fAqi = Array.isArray(st.forecastAqi) ? st.forecastAqi[offset - 1] : null;
             if (Number.isFinite(Number(fAqi))) {
@@ -4629,7 +4603,8 @@ class GoogleMapsApp {
             }
             return st;
           });
-          window.mapEngine.renderAqiOverlay(forecastStations, effAq);
+          window.mapEngine.renderWeatherStations?.(forecastStations);
+          window.mapEngine.renderAqiOverlay?.(forecastStations, effAq);
         }
 
         if (aiFloods.length > 0) {
@@ -4644,8 +4619,9 @@ class GoogleMapsApp {
       this.predictionOverlay = { floodPoints: [], trafficIncidents: [] };
       this.renderAllData();
       this._renderAqiBadge(this.latestCityAirQuality);
-      if (window.mapEngine && typeof window.mapEngine.renderAqiOverlay === 'function' && Array.isArray(this.latestWeatherStations)) {
-        window.mapEngine.renderAqiOverlay(this.latestWeatherStations, this.latestCityAirQuality);
+      if (window.mapEngine && Array.isArray(this.latestWeatherStations)) {
+        window.mapEngine.renderWeatherStations?.(this.latestWeatherStations);
+        window.mapEngine.renderAqiOverlay?.(this.latestWeatherStations, this.latestCityAirQuality);
       }
       this.showToast('Đã khôi phục dữ liệu thời gian thực hiện tại', 'info', 2500);
     }
