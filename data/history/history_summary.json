@@ -1,69 +1,10 @@
 {
   "description": "Lịch sử quan trắc lưu thông & ngập lụt đô thị 7 ngày gần nhất",
   "retentionDays": 7,
-  "totalSnapshots": 14,
+  "totalSnapshots": 13,
   "createdAt": "2026-10-14T10:38:30.530Z",
-  "updatedAt": "2026-12-13T19:24:58.717Z",
+  "updatedAt": "2026-12-14T08:42:22.882Z",
   "snapshots": [
-    {
-      "timestamp": "2026-12-06T20:07:25.720Z",
-      "date": "2026-12-07",
-      "hour": 3,
-      "hanoi": {
-        "avgSpeedKmh": 40,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 37,
-        "congestionIndex": 1,
-        "maxRainMm": 5,
-        "activeFloodSpots": [
-          {
-            "id": "udi-04",
-            "name": "Đường Nguyễn Văn Quá (Quận 12)",
-            "depth_cm": 10,
-            "danger_level": "medium"
-          },
-          {
-            "id": "udi-08",
-            "name": "Đường Phan Huy Ích (Gò Vấp - Tân Bình)",
-            "depth_cm": 11,
-            "danger_level": "medium"
-          }
-        ]
-      },
-      "danang": {
-        "avgSpeedKmh": 40,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      }
-    },
-    {
-      "timestamp": "2026-12-07T01:59:55.173Z",
-      "date": "2026-12-07",
-      "hour": 8,
-      "hanoi": {
-        "avgSpeedKmh": 14,
-        "congestionIndex": 5,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 12,
-        "congestionIndex": 5,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "danang": {
-        "avgSpeedKmh": 18,
-        "congestionIndex": 4.6,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      }
-    },
     {
       "timestamp": "2026-12-07T11:23:18.623Z",
       "date": "2026-12-07",
@@ -338,6 +279,55 @@
         "congestionIndex": 1,
         "maxRainMm": 0,
         "activeFloodSpots": []
+      }
+    },
+    {
+      "timestamp": "2026-12-14T08:42:22.882Z",
+      "date": "2026-12-14",
+      "hour": 15,
+      "hanoi": {
+        "avgSpeedKmh": 17,
+        "congestionIndex": 4.6,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "hcm": {
+        "avgSpeedKmh": 13,
+        "congestionIndex": 5,
+        "maxRainMm": 5,
+        "activeFloodSpots": [
+          {
+            "id": "udi-04",
+            "name": "Đường Nguyễn Văn Quá (Quận 12)",
+            "depth_cm": 10,
+            "danger_level": "medium"
+          },
+          {
+            "id": "udi-08",
+            "name": "Đường Phan Huy Ích (Gò Vấp - Tân Bình)",
+            "depth_cm": 11,
+            "danger_level": "medium"
+          }
+        ]
+      },
+      "danang": {
+        "avgSpeedKmh": 20,
+        "congestionIndex": 3,
+        "maxRainMm": 5,
+        "activeFloodSpots": [
+          {
+            "id": "dn-02",
+            "name": "Đường Mẹ Suốt (Liên Chiểu)",
+            "depth_cm": 13,
+            "danger_level": "medium"
+          },
+          {
+            "id": "dn-04",
+            "name": "Đường Tôn Đức Thắng (Trước Bến xe Trung tâm Đà Nẵng)",
+            "depth_cm": 11,
+            "danger_level": "medium"
+          }
+        ]
       }
     }
   ]
