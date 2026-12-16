@@ -1,56 +1,10 @@
 {
   "description": "Lịch sử quan trắc lưu thông & ngập lụt đô thị 7 ngày gần nhất",
   "retentionDays": 7,
-  "totalSnapshots": 12,
+  "totalSnapshots": 11,
   "createdAt": "2026-10-14T10:38:30.530Z",
-  "updatedAt": "2026-12-15T06:21:45.200Z",
+  "updatedAt": "2026-12-16T02:33:43.804Z",
   "snapshots": [
-    {
-      "timestamp": "2026-12-08T11:44:27.001Z",
-      "date": "2026-12-08",
-      "hour": 18,
-      "hanoi": {
-        "avgSpeedKmh": 15,
-        "congestionIndex": 5,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 16,
-        "congestionIndex": 4.2,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "danang": {
-        "avgSpeedKmh": 21,
-        "congestionIndex": 2.2,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      }
-    },
-    {
-      "timestamp": "2026-12-08T23:20:16.953Z",
-      "date": "2026-12-09",
-      "hour": 6,
-      "hanoi": {
-        "avgSpeedKmh": 24,
-        "congestionIndex": 1.4,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 18,
-        "congestionIndex": 5,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "danang": {
-        "avgSpeedKmh": 25,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      }
-    },
     {
       "timestamp": "2026-12-09T07:51:12.122Z",
       "date": "2026-12-09",
@@ -304,6 +258,29 @@
         "avgSpeedKmh": 20,
         "congestionIndex": 2.2,
         "maxRainMm": 0.3,
+        "activeFloodSpots": []
+      }
+    },
+    {
+      "timestamp": "2026-12-16T02:33:43.804Z",
+      "date": "2026-12-16",
+      "hour": 9,
+      "hanoi": {
+        "avgSpeedKmh": 15,
+        "congestionIndex": 5,
+        "maxRainMm": 0.1,
+        "activeFloodSpots": []
+      },
+      "hcm": {
+        "avgSpeedKmh": 12,
+        "congestionIndex": 5,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "danang": {
+        "avgSpeedKmh": 19,
+        "congestionIndex": 3,
+        "maxRainMm": 0.1,
         "activeFloodSpots": []
       }
     }
