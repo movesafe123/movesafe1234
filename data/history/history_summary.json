@@ -1,9 +1,9 @@
 {
   "description": "Lịch sử quan trắc lưu thông & ngập lụt đô thị 7 ngày gần nhất",
   "retentionDays": 7,
-  "totalSnapshots": 16,
+  "totalSnapshots": 17,
   "createdAt": "2026-10-14T10:38:30.530Z",
-  "updatedAt": "2026-12-18T11:00:18.148Z",
+  "updatedAt": "2026-12-18T16:43:48.190Z",
   "snapshots": [
     {
       "timestamp": "2026-12-11T21:47:45.834Z",
@@ -395,6 +395,29 @@
       "danang": {
         "avgSpeedKmh": 18,
         "congestionIndex": 5,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      }
+    },
+    {
+      "timestamp": "2026-12-18T16:43:48.190Z",
+      "date": "2026-12-18",
+      "hour": 23,
+      "hanoi": {
+        "avgSpeedKmh": 37,
+        "congestionIndex": 1,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "hcm": {
+        "avgSpeedKmh": 36,
+        "congestionIndex": 1,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "danang": {
+        "avgSpeedKmh": 38,
+        "congestionIndex": 1,
         "maxRainMm": 0,
         "activeFloodSpots": []
       }
