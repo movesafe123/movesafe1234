@@ -1,95 +1,95 @@
 {
-  "lastUpdated": "2026-12-18T20:59:33.530Z",
+  "lastUpdated": "2026-12-19T00:20:17.813Z",
   "weatherAlerts": [],
   "vovTrafficNews": [
     {
       "id": "vov-1",
-      "title": "Đơn hàng nhỏ, câu chuyện thuế không nhỏ",
-      "summary": "Một món hàng vài trăm nghìn đồng đặt mua từ nước ngoài có thể hấp dẫn người tiêu dùng bởi giá rẻ. Nhưng khi hàng hóa xuyên biên giới ngày càng phổ biến, mức giá ấy cũng đặt ra câu hỏi về sự công bằng trong nghĩa vụ thuế và cạnh tranh với hàng sản xuất trong nước.",
-      "link": "https://vovgiaothong.vn/newsaudio/don-hang-nho-cau-chuyen-thue-khong-nho-d57802.html",
+      "title": "Hà Nội, từ những con phố mùa đông lịch sử (Kỳ 3): Những địa chỉ đỏ và ký ức không quên",
+      "summary": "80 năm đã trôi qua kể từ mùa đông lịch sử năm 1946. Những người từng đi qua 60 ngày đêm chiến đấu bảo vệ Hà Nội khi còn niên thiếu, nay cũng đã gần bách niên; những con phố, ngôi nhà từng là chiến lũy đã đổi thay rất nhiều theo nhịp sống đô thị.",
+      "link": "https://vovgiaothong.vn/podcast/ha-noi-tu-nhung-con-pho-mua-dong-lich-su-ky-3-nhung-dia-chi-do-va-ky-uc-khong-quen-d57798.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-2",
-      "title": "TP.HCM: Nhức nhối nạn lấn chiếm lòng đường, vỉa hè quanh bệnh viện",
-      "summary": "TP.HCM: Nhức nhối nạn lấn chiếm lòng đường, vỉa hè quanh bệnh viện",
-      "link": "https://vovgiaothong.vn/newsaudio/tphcm-nhuc-nhoi-nan-lan-chiem-long-duong-via-he-quanh-benh-vien-d57801.html",
+      "title": "Khắc phục sự cố giao thông: Phân cấp ranh giới, vai trò chỉ huy kỹ thuật và chỉ huy",
+      "summary": "Khắc phục sự cố giao thông: Phân cấp ranh giới, vai trò chỉ huy kỹ thuật và chỉ huy",
+      "link": "https://vovgiaothong.vn/newsaudio/khac-phuc-su-co-giao-thong-phan-cap-ranh-gioi-vai-tro-chi-huy-ky-thuat-va-chi-huy-d57784.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-3",
-      "title": "Phân luồng giao thông phục vụ Chương trình cầu truyền hình trực tiếp \"Niềm tin thắng lợi\"",
-      "summary": "Phân luồng giao thông phục vụ Chương trình cầu truyền hình trực tiếp \"Niềm tin thắng lợi\"",
-      "link": "https://vovgiaothong.vn/newsaudio/phan-luong-giao-thong-phuc-vu-chuong-trinh-cau-truyen-hinh-truc-tiep-niem-tin-thang-loi-d57806.html",
+      "title": "Đại lộ APEC ở Phú Quốc dần khoác diện mạo mới với những hàng cây xanh",
+      "summary": "Đại lộ APEC ở Phú Quốc dần khoác diện mạo mới với những hàng cây xanh",
+      "link": "https://vovgiaothong.vn/newsaudio/dai-lo-apec-o-phu-quoc-dan-khoac-dien-mao-moi-voi-nhung-hang-cay-xanh-d57803.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-4",
-      "title": "Chuyển 31 tuyến xe khách về Yên Sở: Doanh nghiệp vận tải lo giữ nhịp khai thác",
-      "summary": "Chuyển 31 tuyến xe khách về Yên Sở: Doanh nghiệp vận tải lo giữ nhịp khai thác",
-      "link": "https://vovgiaothong.vn/newsaudio/chuyen-31-tuyen-xe-khach-ve-yen-so-doanh-nghiep-van-tai-lo-giu-nhip-khai-thac-d57790.html",
+      "title": "Đơn hàng nhỏ, câu chuyện thuế không nhỏ",
+      "summary": "Đơn hàng nhỏ, câu chuyện thuế không nhỏ",
+      "link": "https://vovgiaothong.vn/newsaudio/don-hang-nho-cau-chuyen-thue-khong-nho-d57802.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-5",
-      "title": "Hà Nội: Bỏ đề xuất chuyển tàu từ ga Hà Nội về Phú Xuyên, đề xuất phương án thay thế",
-      "summary": "Hà Nội: Bỏ đề xuất chuyển tàu từ ga Hà Nội về Phú Xuyên, đề xuất phương án thay thế",
-      "link": "https://vovgiaothong.vn/newsaudio/ha-noi-bo-de-xuat-chuyen-tau-tu-ga-ha-noi-ve-phu-xuyen-de-xuat-phuong-an-thay-the-d57793.html",
+      "title": "TP.HCM: Nhức nhối nạn lấn chiếm lòng đường, vỉa hè quanh bệnh viện",
+      "summary": "TP.HCM: Nhức nhối nạn lấn chiếm lòng đường, vỉa hè quanh bệnh viện",
+      "link": "https://vovgiaothong.vn/newsaudio/tphcm-nhuc-nhoi-nan-lan-chiem-long-duong-via-he-quanh-benh-vien-d57801.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-6",
-      "title": "Nghiên cứu tạm dừng biện pháp tạm hoãn xuất cảnh do nợ thuế đến hết tháng 6/2028",
-      "summary": "Nghiên cứu tạm dừng biện pháp tạm hoãn xuất cảnh do nợ thuế đến hết tháng 6/2028",
-      "link": "https://vovgiaothong.vn/newsaudio/nghien-cuu-tam-dung-bien-phap-tam-hoan-xuat-canh-do-no-thue-den-het-thang-6-2028-d57796.html",
+      "title": "Phân luồng giao thông phục vụ Chương trình cầu truyền hình trực tiếp \"Niềm tin thắng lợi\"",
+      "summary": "Phân luồng giao thông phục vụ Chương trình cầu truyền hình trực tiếp \"Niềm tin thắng lợi\"",
+      "link": "https://vovgiaothong.vn/newsaudio/phan-luong-giao-thong-phuc-vu-chuong-trinh-cau-truyen-hinh-truc-tiep-niem-tin-thang-loi-d57806.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-7",
-      "title": "Cục Đường bộ Việt Nam kỷ niệm 75 năm Ngày thành lập ngành Giao thông Vận tải đường bộ Việt Nam",
-      "summary": "Cục Đường bộ Việt Nam kỷ niệm 75 năm Ngày thành lập ngành Giao thông Vận tải đường bộ Việt Nam",
-      "link": "https://vovgiaothong.vn/newsaudio/cuc-duong-bo-viet-nam-ky-niem-75-nam-ngay-thanh-lap-nganh-giao-thong-van-tai-duong-bo-viet-nam-d57804.html",
+      "title": "Chuyển 31 tuyến xe khách về Yên Sở: Doanh nghiệp vận tải lo giữ nhịp khai thác",
+      "summary": "Chuyển 31 tuyến xe khách về Yên Sở: Doanh nghiệp vận tải lo giữ nhịp khai thác",
+      "link": "https://vovgiaothong.vn/newsaudio/chuyen-31-tuyen-xe-khach-ve-yen-so-doanh-nghiep-van-tai-lo-giu-nhip-khai-thac-d57790.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-8",
-      "title": "Lãnh đạo VOV và Hà Nội dâng hương tại nơi phát Lời kêu gọi Toàn quốc kháng chiến",
-      "summary": "Lãnh đạo VOV và Hà Nội dâng hương tại nơi phát Lời kêu gọi Toàn quốc kháng chiến",
-      "link": "https://vovgiaothong.vn/newsaudio/lanh-dao-vov-va-ha-noi-dang-huong-tai-noi-phat-loi-keu-goi-toan-quoc-khang-chien-d57792.html",
+      "title": "Hà Nội: Bỏ đề xuất chuyển tàu từ ga Hà Nội về Phú Xuyên, đề xuất phương án thay thế",
+      "summary": "Hà Nội: Bỏ đề xuất chuyển tàu từ ga Hà Nội về Phú Xuyên, đề xuất phương án thay thế",
+      "link": "https://vovgiaothong.vn/newsaudio/ha-noi-bo-de-xuat-chuyen-tau-tu-ga-ha-noi-ve-phu-xuyen-de-xuat-phuong-an-thay-the-d57793.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-9",
-      "title": "Đưa thêm điểm dừng xe trên cao tốc Đà Nẵng - Quảng Ngãi vào hoạt động trong dịp Tết",
-      "summary": "Nhằm đáp ứng nhu cầu nghỉ ngơi và sử dụng dịch vụ của người dân trong dịp cao điểm Tết Nguyên đán sắp tới, Tổng công ty Đầu tư phát triển đường cao tốc Việt Nam (VEC) đang gấp rút hoàn thiện các điểm dừng xe dọc tuyến cao tốc Đà Nẵng – Quảng Ngãi.",
-      "link": "https://vovgiaothong.vn/newsaudio/dua-them-diem-dung-xe-tren-cao-toc-da-nang--quang-ngai-vao-hoat-dong-trong-dip-tet-d57788.html",
+      "title": "Nghiên cứu tạm dừng biện pháp tạm hoãn xuất cảnh do nợ thuế đến hết tháng 6/2028",
+      "summary": "Nghiên cứu tạm dừng biện pháp tạm hoãn xuất cảnh do nợ thuế đến hết tháng 6/2028",
+      "link": "https://vovgiaothong.vn/newsaudio/nghien-cuu-tam-dung-bien-phap-tam-hoan-xuat-canh-do-no-thue-den-het-thang-6-2028-d57796.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     },
     {
       "id": "vov-10",
-      "title": "Quảng Ninh: Khởi công Cảng Sông Chanh 3 nối nhà máy với đường biển",
-      "summary": "Ngày 18/12, tại thành phố Quảng Ninh, Dự án Cảng Sông Chanh 3 khởi công và đồng thời kích hoạt triển khai Hệ thống cảng Khu công nghiệp Bắc Tiền Phong tại phường Liên Hoà.",
-      "link": "https://vovgiaothong.vn/newsaudio/quang-ninh-khoi-cong-cang-song-chanh-3-noi-nha-may-voi-duong-bien-d57789.html",
+      "title": "Cục Đường bộ Việt Nam kỷ niệm 75 năm Ngày thành lập ngành Giao thông Vận tải đường bộ Việt Nam",
+      "summary": "Ngày 18/12, tại Khu di tích lịch sử xã Phú Xuyên và Trường Tiểu học Việt Ấn (xã Phú Xuyên, tỉnh Thái Nguyên), Cục Đường bộ Việt Nam phối hợp các cơ quan, đơn vị liên quan tổ chức Lễ dâng hương và kỷ niệm 75 năm Ngày Chủ tịch Hồ Chí Minh ký Sắc lệnh số 72-SL (25/12/1951-25/12/2026).",
+      "link": "https://vovgiaothong.vn/newsaudio/cuc-duong-bo-viet-nam-ky-niem-75-nam-ngay-thanh-lap-nganh-giao-thong-van-tai-duong-bo-viet-nam-d57804.html",
       "source": "VOV Giao Thông",
-      "time": "20:59",
+      "time": "00:20",
       "detectedLocation": null
     }
   ],
@@ -107,7 +107,7 @@
       "source": "HSDC Hà Nội (Trạm đo tự động)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.528Z",
+      "updated_at": "2026-12-19T00:20:17.811Z",
       "base_depth_cm": 35
     },
     {
@@ -123,7 +123,7 @@
       "source": "HSDC Hà Nội (Cảm biến mực nước)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.528Z",
+      "updated_at": "2026-12-19T00:20:17.811Z",
       "base_depth_cm": 25
     },
     {
@@ -139,7 +139,7 @@
       "source": "HSDC Hà Nội (Trạm quan trắc Hồ Tây)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.528Z",
+      "updated_at": "2026-12-19T00:20:17.811Z",
       "base_depth_cm": 30
     },
     {
@@ -155,7 +155,7 @@
       "source": "HSDC Hà Nội (Camera giám sát thoát nước)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.528Z",
+      "updated_at": "2026-12-19T00:20:17.811Z",
       "base_depth_cm": 20
     },
     {
@@ -171,7 +171,7 @@
       "source": "HSDC Hà Nội (Cảnh báo úng ngập)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.528Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 40
     },
     {
@@ -187,7 +187,7 @@
       "source": "HSDC Hà Nội (Trạm đo)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.528Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 28
     },
     {
@@ -203,7 +203,7 @@
       "source": "HSDC Hà Nội (Rốn trũng Tân Triều)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 45
     },
     {
@@ -219,7 +219,7 @@
       "source": "HSDC Hà Nội (Vùng trũng Phùng Khoang)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 35
     },
     {
@@ -235,7 +235,7 @@
       "source": "HSDC Hà Nội (Vùng trũng sông Tô Lịch)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 32
     },
     {
@@ -251,7 +251,7 @@
       "source": "HSDC Hà Nội (Trạm quan trắc sông Lừ)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 30
     },
     {
@@ -267,7 +267,7 @@
       "source": "HSDC Hà Nội (Trục hướng tâm Nam Từ Liêm)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 30
     },
     {
@@ -283,7 +283,7 @@
       "source": "UDi Maps TP.HCM (Triều cường kết hợp mưa)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 45
     },
     {
@@ -299,7 +299,7 @@
       "source": "UDi Maps TP.HCM (Cảm biến rốn ngập Thảo Điền)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 35
     },
     {
@@ -315,7 +315,7 @@
       "source": "UDi Maps TP.HCM (Trạm đo triều dâng)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 30
     },
     {
@@ -331,7 +331,7 @@
       "source": "UDi Maps TP.HCM (Cảm biến thoát nước)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 25
     },
     {
@@ -347,7 +347,7 @@
       "source": "UDi Maps TP.HCM (Trạm quan trắc)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 22
     },
     {
@@ -363,7 +363,7 @@
       "source": "UDi Maps TP.HCM (Rốn trũng Nguyễn Hữu Cảnh)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 35
     },
     {
@@ -379,7 +379,7 @@
       "source": "UDi Maps TP.HCM (Rốn trũng Chợ Thủ Đức)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 38
     },
     {
@@ -395,7 +395,7 @@
       "source": "UDi Maps TP.HCM (Trạm quan trắc Tham Lương)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 30
     },
     {
@@ -411,7 +411,7 @@
       "source": "Trạm đo ngập Đà Nẵng (Hồ Thạc Gián)",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.529Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 30
     },
     {
@@ -427,7 +427,7 @@
       "source": "Cảm biến thoát nước Liên Chiểu",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.530Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 38
     },
     {
@@ -443,7 +443,7 @@
       "source": "Trạm quan trắc Hải Châu",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.530Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 22
     },
     {
@@ -459,7 +459,7 @@
       "source": "Trạm đo ngập Hòa An - Bến xe",
       "pump_status": "Hệ thống thoát nước thông thoáng",
       "advice": "Mặt đường khô ráo, nước đã rút hoàn toàn. Phương tiện lưu thông bình thường an toàn.",
-      "updated_at": "2026-12-18T20:59:33.530Z",
+      "updated_at": "2026-12-19T00:20:17.812Z",
       "base_depth_cm": 32
     }
   ],
@@ -480,7 +480,7 @@
       "lengthMeters": 174.7968913187,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0240-105.8422",
@@ -498,7 +498,7 @@
       "lengthMeters": 137.0320154731,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0167-105.8625",
@@ -516,7 +516,7 @@
       "lengthMeters": 861.7539597629,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0316-105.8789",
@@ -534,7 +534,7 @@
       "lengthMeters": 144.4041055945,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0501-105.8393",
@@ -552,7 +552,7 @@
       "lengthMeters": 94.2046661704,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0543-105.8356",
@@ -570,7 +570,7 @@
       "lengthMeters": 614.8324027728,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-20.9961-105.8522",
@@ -588,7 +588,7 @@
       "lengthMeters": 114.4069790286,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0234-105.8199",
@@ -606,7 +606,7 @@
       "lengthMeters": 39.6547915464,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0577-105.8353",
@@ -624,7 +624,7 @@
       "lengthMeters": 430.1015864371,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0565-105.8771",
@@ -642,7 +642,7 @@
       "lengthMeters": 166.9331020196,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0627-105.8819",
@@ -660,7 +660,7 @@
       "lengthMeters": 35.2201671709,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-20.9824-105.8818",
@@ -678,7 +678,7 @@
       "lengthMeters": 184.7806115235,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-20.9807-105.8865",
@@ -687,16 +687,16 @@
       "lng": 105.886493308,
       "type": "road_closure",
       "categoryName": "Đoạn đường rào chắn tạm cấm",
-      "roadName": "Đường Lĩnh Nam → Ngõ 220 Phố Nam Dư / Ngõ 243 Phố Nam Dư",
+      "roadName": "Ngõ 220 Phố Nam Dư / Ngõ 243 Phố Nam Dư → Đường Lĩnh Nam",
       "icon": "",
       "isJam": false,
-      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (Đường Lĩnh Nam → Ngõ 220 Phố Nam Dư / Ngõ 243 Phố Nam Dư)",
+      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (Ngõ 220 Phố Nam Dư / Ngõ 243 Phố Nam Dư → Đường Lĩnh Nam)",
       "rawDescription": "Closed",
       "delaySeconds": 600,
       "lengthMeters": 188.2690838085,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0750-105.8189",
@@ -714,7 +714,7 @@
       "lengthMeters": 230.9163908321,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0244-105.9150",
@@ -723,16 +723,16 @@
       "lng": 105.9150038487,
       "type": "road_closure",
       "categoryName": "Đoạn đường rào chắn tạm cấm",
-      "roadName": "Ngách 68/198 Nguyễn Văn Linh / Phố Ngọc Trì → Long Biên",
+      "roadName": "Long Biên → Ngách 68/198 Nguyễn Văn Linh / Phố Ngọc Trì",
       "icon": "",
       "isJam": false,
-      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (Ngách 68/198 Nguyễn Văn Linh / Phố Ngọc Trì → Long Biên)",
+      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (Long Biên → Ngách 68/198 Nguyễn Văn Linh / Phố Ngọc Trì)",
       "rawDescription": "Closed",
       "delaySeconds": 600,
       "lengthMeters": 417.5927019751,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-20.9708-105.8843",
@@ -750,7 +750,7 @@
       "lengthMeters": 203.753755392,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-20.9638-105.8660",
@@ -768,7 +768,7 @@
       "lengthMeters": 300.6372069342,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0757-105.9134",
@@ -777,16 +777,16 @@
       "lng": 105.9134454853,
       "type": "road_closure",
       "categoryName": "Đoạn đường rào chắn tạm cấm",
-      "roadName": "Đường Tình Quang → Đường Ngô Gia Tự",
+      "roadName": "Đường Ngô Gia Tự → Đường Tình Quang",
       "icon": "",
       "isJam": false,
-      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (Đường Tình Quang → Đường Ngô Gia Tự)",
+      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (Đường Ngô Gia Tự → Đường Tình Quang)",
       "rawDescription": "Closed",
       "delaySeconds": 600,
       "lengthMeters": 929.6220438281,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-20.9796-105.7959",
@@ -804,7 +804,7 @@
       "lengthMeters": 220.2374240649,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0195-105.7673",
@@ -822,7 +822,7 @@
       "lengthMeters": 127.6192276127,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.1111-105.7633",
@@ -840,7 +840,7 @@
       "lengthMeters": 169.2441204927,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0097-105.7306",
@@ -858,7 +858,7 @@
       "lengthMeters": 531.743506142,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hanoi-road_closure-21.0799-105.7099",
@@ -876,277 +876,403 @@
       "lengthMeters": 193.152,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0329-105.8798",
+      "id": "tomtom-hanoi-slow_traffic-21.0184-105.8554",
       "city": "hanoi",
-      "lat": 21.0329323204,
-      "lng": 105.8798172897,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Đường Cổ Linh / Đường Long Biên-Xuân Quan → Phố Lâm Hạ",
+      "lat": 21.0184389821,
+      "lng": 105.8554453975,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Phố Huế / Phố Nguyễn Du → Phố Trần Hưng Đạo",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Cổ Linh / Đường Long Biên-Xuân Quan → Phố Lâm Hạ)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 251.9955140601,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Phố Huế / Phố Nguyễn Du → Phố Trần Hưng Đạo)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 138,
+      "lengthMeters": 167.8427621391,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0299-105.8815",
+      "id": "tomtom-hanoi-slow_traffic-21.0351-105.8315",
       "city": "hanoi",
-      "lat": 21.0298960074,
-      "lng": 105.8814789182,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Đường Long Biên-Xuân Quan → Phố Tư Đình",
+      "lat": 21.0351116055,
+      "lng": 105.8315361864,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Ngõ 21 Ngọc Hà → Phố Lê Hồng Phong / Phố Đội Cấn",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Long Biên-Xuân Quan → Phố Tư Đình)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 63.3750726522,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Ngõ 21 Ngọc Hà → Phố Lê Hồng Phong / Phố Đội Cấn)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 148,
+      "lengthMeters": 231.8852159375,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0583-105.8350",
+      "id": "tomtom-hanoi-traffic_jam-21.0200-105.8920",
       "city": "hanoi",
-      "lat": 21.0583221114,
-      "lng": 105.8349828249,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Đường Yên Phụ → Đường Âu Cơ / Phố Yên Phụ",
+      "lat": 21.0200268196,
+      "lng": 105.8920065886,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Phố Minh Khai → Đường Nguyễn Văn Linh",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Phố Minh Khai → Đường Nguyễn Văn Linh)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 1000,
+      "lengthMeters": 3289.6587912045,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-21.0177-105.9131",
+      "city": "hanoi",
+      "lat": 21.0176625051,
+      "lng": 105.9131169147,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Ngõ 160 Ngọc Trì → Cao Tốc Hà Nội-Hải Phòng",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Yên Phụ → Đường Âu Cơ / Phố Yên Phụ)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 408.0852208171,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Ngõ 160 Ngọc Trì → Cao Tốc Hà Nội-Hải Phòng)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 165,
+      "lengthMeters": 548.1084254297,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0252-105.8951",
+      "id": "tomtom-hanoi-slow_traffic-21.0099-105.7923",
       "city": "hanoi",
-      "lat": 21.0252209345,
-      "lng": 105.8951152689,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Phố Trạm → Phố Đàm Quang Trung",
+      "lat": 21.0098532253,
+      "lng": 105.7923075384,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Phố Vũ Phạm Hàm → Phố Tú Mỡ",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Phố Trạm → Phố Đàm Quang Trung)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 38.316059183,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Phố Vũ Phạm Hàm → Phố Tú Mỡ)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 167,
+      "lengthMeters": 145.7232399413,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0255-105.8117",
+      "id": "tomtom-hanoi-traffic_jam-20.9683-105.8782",
       "city": "hanoi",
-      "lat": 21.0255280206,
-      "lng": 105.8117092973,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Đường La Thành → Đường Liễu Giai",
+      "lat": 20.968297772,
+      "lng": 105.8781999177,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Đường Vành Đai 3 → Đường Bắc Cầu Thanh Trì",
       "icon": "",
-      "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường La Thành → Đường Liễu Giai)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 91.1484839164,
-      "speedKmh": 40,
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Vành Đai 3 → Đường Bắc Cầu Thanh Trì)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 1803,
+      "lengthMeters": 4901.0858140256,
+      "speedKmh": 5,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0281-105.8973",
+      "id": "tomtom-hanoi-traffic_jam-20.9777-105.8134",
       "city": "hanoi",
-      "lat": 21.0281190979,
-      "lng": 105.8973066336,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Long Biên → Đường Nguyễn Văn Linh",
-      "icon": "",
-      "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Long Biên → Đường Nguyễn Văn Linh)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 372.9622462352,
-      "speedKmh": 40,
-      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
-    },
-    {
-      "id": "tomtom-hanoi-roadwork-21.0838-105.8703",
-      "city": "hanoi",
-      "lat": 21.0838244919,
-      "lng": 105.8702820367,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Quốc Lộ 3 → Đông Anh",
-      "icon": "",
-      "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Quốc Lộ 3 → Đông Anh)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 1097.1121258031,
-      "speedKmh": 40,
-      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
-    },
-    {
-      "id": "tomtom-hanoi-roadwork-21.0024-105.9094",
-      "city": "hanoi",
-      "lat": 21.002442302,
-      "lng": 105.9094194895,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Đường Bắc Cầu Thanh Trì → Cầu Vượt Pháp Vân",
-      "icon": "",
-      "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Bắc Cầu Thanh Trì → Cầu Vượt Pháp Vân)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 1383.046523667,
-      "speedKmh": 40,
-      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
-    },
-    {
-      "id": "tomtom-hanoi-roadwork-21.0150-105.9156",
-      "city": "hanoi",
-      "lat": 21.0150419828,
-      "lng": 105.9156274623,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Cao Tốc Hà Nội-Hải Phòng → Ngõ 318 Ngọc Trì",
-      "icon": "",
-      "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Cao Tốc Hà Nội-Hải Phòng → Ngõ 318 Ngọc Trì)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 895.4832982569,
-      "speedKmh": 40,
-      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
-    },
-    {
-      "id": "tomtom-hanoi-roadwork-20.9947-105.8007",
-      "city": "hanoi",
-      "lat": 20.9947456947,
-      "lng": 105.8007363802,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Cầu Vượt Pháp Vân / QL 1A → Đường Phạm Hùng",
-      "icon": "",
-      "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Cầu Vượt Pháp Vân / QL 1A → Đường Phạm Hùng)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 1478.4566538265,
-      "speedKmh": 40,
-      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
-    },
-    {
-      "id": "tomtom-hanoi-roadwork-20.9660-105.8368",
-      "city": "hanoi",
-      "lat": 20.9660004198,
-      "lng": 105.836844278,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
+      "lat": 20.9777083136,
+      "lng": 105.8133923835,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
       "roadName": "Đường Phạm Hùng → Cầu Vượt Pháp Vân / QL 1A",
       "icon": "",
-      "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Phạm Hùng → Cầu Vượt Pháp Vân / QL 1A)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 1376.3021487999,
-      "speedKmh": 40,
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Phạm Hùng → Cầu Vượt Pháp Vân / QL 1A)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 1275,
+      "lengthMeters": 6839.685633812,
+      "speedKmh": 5,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-20.9641-105.8673",
+      "id": "tomtom-hanoi-slow_traffic-21.0344-105.7825",
       "city": "hanoi",
-      "lat": 20.9641081616,
-      "lng": 105.8673302657,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Cầu Thanh Trì → Đường Vành Đai 3",
+      "lat": 21.0343605631,
+      "lng": 105.7824624902,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Phạm Hùng → Ngõ 181 Xuân Thủy / Ngõ 223",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Cầu Thanh Trì → Đường Vành Đai 3)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 77.0450832758,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Phạm Hùng → Ngõ 181 Xuân Thủy / Ngõ 223)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 169,
+      "lengthMeters": 326.1308449814,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0100-105.9199",
+      "id": "tomtom-hanoi-slow_traffic-21.0278-105.7764",
       "city": "hanoi",
-      "lat": 21.0100450077,
-      "lng": 105.9198720581,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Đường Cổ Linh → Cao Tốc Hà Nội-Hải Phòng",
+      "lat": 21.0278173373,
+      "lng": 105.7763551003,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Phố Nguyễn Hoàng → Đường Phạm Hùng",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Cổ Linh → Cao Tốc Hà Nội-Hải Phòng)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 1462.4414478381,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Phố Nguyễn Hoàng → Đường Phạm Hùng)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 179,
+      "lengthMeters": 211.4120676649,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0039-105.9254",
+      "id": "tomtom-hanoi-slow_traffic-21.0822-105.7884",
       "city": "hanoi",
-      "lat": 21.0038933727,
-      "lng": 105.9254295952,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Đường Bắc Cầu Thanh Trì → Bát Tràng",
+      "lat": 21.0821883761,
+      "lng": 105.78837542,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Phú Thượng → Ngõ 1 Nhật Tảo",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Bắc Cầu Thanh Trì → Bát Tràng)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 306.834956789,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Phú Thượng → Ngõ 1 Nhật Tảo)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 172,
+      "lengthMeters": 916.3747451649,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
-      "id": "tomtom-hanoi-roadwork-21.0107-105.7302",
+      "id": "tomtom-hanoi-slow_traffic-21.0065-105.7470",
       "city": "hanoi",
-      "lat": 21.0106846718,
-      "lng": 105.7301916009,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
+      "lat": 21.0065232459,
+      "lng": 105.7469594306,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Tây Mỗ → Đường Tây Mỗ",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Tây Mỗ → Đường Tây Mỗ)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 131,
+      "lengthMeters": 253.0034004366,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-20.9544-105.7713",
+      "city": "hanoi",
+      "lat": 20.9544011953,
+      "lng": 105.7712776786,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường TT11 / Đường TT12 → Đường TT10",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường TT11 / Đường TT12 → Đường TT10)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 176,
+      "lengthMeters": 160.9161469577,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-20.9633-105.7632",
+      "city": "hanoi",
+      "lat": 20.9632846742,
+      "lng": 105.763236416,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Ngõ 9 Lê Trọng Tấn → Đường Quang Trung",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Ngõ 9 Lê Trọng Tấn → Đường Quang Trung)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 326,
+      "lengthMeters": 289.3137018684,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-traffic_jam-21.1324-105.7943",
+      "city": "hanoi",
+      "lat": 21.1324275191,
+      "lng": 105.7943366295,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Đường Đồng Quan",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Đồng Quan)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 266,
+      "lengthMeters": 527.8120191151,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-21.0030-105.8299",
+      "city": "hanoi",
+      "lat": 21.0029773781,
+      "lng": 105.829940272,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Phố Chùa Bộc / Phố Phạm Ngọc Thạch → Đường Trường Chinh",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Phố Chùa Bộc / Phố Phạm Ngọc Thạch → Đường Trường Chinh)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 160,
+      "lengthMeters": 548.2239862586,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-20.9808-105.8825",
+      "city": "hanoi",
+      "lat": 20.9808344376,
+      "lng": 105.8825035221,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Ngõ 254 Đường Lĩnh Nam → Ngõ 649 Lĩnh Nam",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Ngõ 254 Đường Lĩnh Nam → Ngõ 649 Lĩnh Nam)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 302,
+      "lengthMeters": 1043.0955700402,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-20.9940-105.8014",
+      "city": "hanoi",
+      "lat": 20.9940322462,
+      "lng": 105.8013975448,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Khuất Duy Tiến → Đường Vành Đai 3",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Khuất Duy Tiến → Đường Vành Đai 3)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 53,
+      "lengthMeters": 314.0233183606,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-traffic_jam-20.9840-105.8088",
+      "city": "hanoi",
+      "lat": 20.9839873396,
+      "lng": 105.8088460392,
+      "type": "traffic_jam",
+      "categoryName": "Ùn ứ phương tiện",
+      "roadName": "Cầu Vượt Pháp Vân / QL 1A → Đường Phạm Hùng",
+      "icon": "",
+      "isJam": true,
+      "description": "Lưu lượng xe đông, di chuyển chậm (Cầu Vượt Pháp Vân / QL 1A → Đường Phạm Hùng)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 767,
+      "lengthMeters": 4829.2733458477,
+      "speedKmh": 12,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-20.9677-105.8310",
+      "city": "hanoi",
+      "lat": 20.9676942431,
+      "lng": 105.8309581703,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Phố Nguyễn Hữu Thọ / Đường Nghiêm Xuân Yêm → Đường Vành Đai 3",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Phố Nguyễn Hữu Thọ / Đường Nghiêm Xuân Yêm → Đường Vành Đai 3)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 66,
+      "lengthMeters": 330.4308629866,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-21.0500-105.7924",
+      "city": "hanoi",
+      "lat": 21.0500300431,
+      "lng": 105.7923558182,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Phố Trần Cung → Ngách 208/2 Trần Cung",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Phố Trần Cung → Ngách 208/2 Trần Cung)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 174,
+      "lengthMeters": 339.1128270413,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-21.0106-105.7315",
+      "city": "hanoi",
+      "lat": 21.0106149544,
+      "lng": 105.7314602858,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
       "roadName": "Lối Ra\" → An Khánh",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Lối Ra\" → An Khánh)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 1235.2298633855,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Lối Ra\" → An Khánh)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 168,
+      "lengthMeters": 1085.5727719811,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.068Z"
+      "updated_at": "2026-12-19T00:20:09.926Z"
+    },
+    {
+      "id": "tomtom-hanoi-slow_traffic-21.0359-105.7915",
+      "city": "hanoi",
+      "lat": 21.0359216318,
+      "lng": 105.7915498144,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Phố Chùa Hà → Đường Xuân Thủy / Phố Trần Thái Tông",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Phố Chùa Hà → Đường Xuân Thủy / Phố Trần Thái Tông)",
+      "rawDescription": "Slow traffic",
+      "delaySeconds": 126,
+      "lengthMeters": 540.4662325508,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:09.926Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7731-106.6903",
@@ -1164,7 +1290,7 @@
       "lengthMeters": 213.1099462789,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7760-106.6861",
@@ -1182,7 +1308,7 @@
       "lengthMeters": 118.422887495,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7918-106.6947",
@@ -1200,25 +1326,25 @@
       "lengthMeters": 279.6520919494,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
-      "id": "tomtom-hcm-road_closure-10.7801-106.7267",
+      "id": "tomtom-hcm-road_closure-10.7800-106.7267",
       "city": "hcm",
-      "lat": 10.7800796947,
-      "lng": 106.7266724833,
+      "lat": 10.7799536324,
+      "lng": 106.7266952821,
       "type": "road_closure",
       "categoryName": "Đoạn đường rào chắn tạm cấm",
-      "roadName": "An Khánh → Đường Lương Định Của",
+      "roadName": "Đường Lương Định Của → An Khánh",
       "icon": "",
       "isJam": false,
-      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (An Khánh → Đường Lương Định Của)",
+      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (Đường Lương Định Của → An Khánh)",
       "rawDescription": "Closed",
       "delaySeconds": 600,
-      "lengthMeters": 663.9819361339,
+      "lengthMeters": 811.9032917189,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7838-106.7269",
@@ -1236,7 +1362,7 @@
       "lengthMeters": 359.2573247055,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7857-106.6635",
@@ -1254,7 +1380,7 @@
       "lengthMeters": 256.3930890126,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7962-106.6630",
@@ -1272,7 +1398,7 @@
       "lengthMeters": 303.1261608771,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7996-106.6612",
@@ -1290,7 +1416,7 @@
       "lengthMeters": 229.2692117664,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7927-106.6538",
@@ -1308,7 +1434,7 @@
       "lengthMeters": 37.4475337933,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7285-106.7191",
@@ -1326,7 +1452,7 @@
       "lengthMeters": 131.3018465756,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7250-106.7198",
@@ -1344,7 +1470,7 @@
       "lengthMeters": 106.7224643448,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7951-106.6452",
@@ -1362,7 +1488,7 @@
       "lengthMeters": 610.4170550364,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7961-106.6410",
@@ -1380,7 +1506,7 @@
       "lengthMeters": 655.7305734983,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7793-106.6336",
@@ -1398,7 +1524,7 @@
       "lengthMeters": 181.5681513648,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7411-106.6435",
@@ -1416,7 +1542,7 @@
       "lengthMeters": 77.5486340767,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.8039-106.6367",
@@ -1434,7 +1560,7 @@
       "lengthMeters": 193.1171928145,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7107-106.7317",
@@ -1452,7 +1578,7 @@
       "lengthMeters": 346.0420217488,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.7055-106.7323",
@@ -1470,25 +1596,7 @@
       "lengthMeters": 466.6858602326,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
-    },
-    {
-      "id": "tomtom-hcm-road_closure-10.8455-106.6424",
-      "city": "hcm",
-      "lat": 10.8454746827,
-      "lng": 106.6424216159,
-      "type": "road_closure",
-      "categoryName": "Đoạn đường rào chắn tạm cấm",
-      "roadName": "Đường Quang Trung → Đường Nguyễn Văn Khối",
-      "icon": "",
-      "isJam": false,
-      "description": "Đoạn đường tạm đóng phân luồng phục vụ thi công hạ tầng (Đường Quang Trung → Đường Nguyễn Văn Khối)",
-      "rawDescription": "Closed",
-      "delaySeconds": 600,
-      "lengthMeters": 484.1365258852,
-      "speedKmh": 0,
-      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-hcm-road_closure-10.8741-106.8074",
@@ -1506,133 +1614,475 @@
       "lengthMeters": 82.1035969884,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
-      "id": "tomtom-hcm-slow_traffic-10.7004-106.6086",
+      "id": "tomtom-hcm-slow_traffic-10.8050-106.7095",
       "city": "hcm",
-      "lat": 10.7004261521,
-      "lng": 106.6086432167,
+      "lat": 10.8049893409,
+      "lng": 106.7094969579,
       "type": "slow_traffic",
-      "categoryName": "Phương tiện giảm tốc",
-      "roadName": "Đường Hoàng Đạo Thúy → Đường Nguyễn Văn Linh",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Hẻm 59 Đường Đinh Bộ Lĩnh → Đường Bạch Đằng",
       "icon": "",
       "isJam": false,
-      "description": "Phương tiện giảm tốc qua nút giao / biển báo ban đêm (Đường Hoàng Đạo Thúy → Đường Nguyễn Văn Linh)",
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Hẻm 59 Đường Đinh Bộ Lĩnh → Đường Bạch Đằng)",
       "rawDescription": "Stationary traffic",
-      "delaySeconds": 0,
-      "lengthMeters": 326.587,
-      "speedKmh": 35,
+      "delaySeconds": 118,
+      "lengthMeters": 297.6453803766,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
-      "id": "tomtom-hcm-slow_traffic-10.8577-106.7882",
+      "id": "tomtom-hcm-traffic_jam-10.7598-106.6331",
       "city": "hcm",
-      "lat": 10.8576692672,
-      "lng": 106.7881916293,
+      "lat": 10.759806207,
+      "lng": 106.6330620476,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Đường Trần Văn Cẩn → Đường Đặng Nguyên Cẩn",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Trần Văn Cẩn → Đường Đặng Nguyên Cẩn)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 703,
+      "lengthMeters": 349.0545926733,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-traffic_jam-10.8437-106.7306",
+      "city": "hcm",
+      "lat": 10.8437486349,
+      "lng": 106.7306448349,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Đường Phạm Văn Đồng / Đường Kha Vạn Cân → Đường Tam Bình",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Phạm Văn Đồng / Đường Kha Vạn Cân → Đường Tam Bình)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 205,
+      "lengthMeters": 557.7034925523,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.8530-106.7518",
+      "city": "hcm",
+      "lat": 10.853049187,
+      "lng": 106.751846356,
       "type": "slow_traffic",
-      "categoryName": "Phương tiện giảm tốc",
-      "roadName": "Đường N1 → Đường Xa Lộ Hà Nội",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Hẻm 69 Tô Ngọc Vân / Hẻm 86 Tô Ngọc Vân → Đường Phạm Văn Đồng",
       "icon": "",
       "isJam": false,
-      "description": "Phương tiện giảm tốc qua nút giao / biển báo ban đêm (Đường N1 → Đường Xa Lộ Hà Nội)",
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Hẻm 69 Tô Ngọc Vân / Hẻm 86 Tô Ngọc Vân → Đường Phạm Văn Đồng)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 215,
+      "lengthMeters": 224.7760054445,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.8693-106.7294",
+      "city": "hcm",
+      "lat": 10.8693194972,
+      "lng": 106.7293815144,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Số 6 → Đường Quốc Lộ 1A",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Số 6 → Đường Quốc Lộ 1A)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 169,
+      "lengthMeters": 201.8639508176,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-traffic_jam-10.8352-106.6059",
+      "city": "hcm",
+      "lat": 10.8351615497,
+      "lng": 106.6058979758,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Đường Nam Lân → Quốc Lộ 1",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Nam Lân → Quốc Lộ 1)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 336,
+      "lengthMeters": 234.940586385,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-traffic_jam-10.8529-106.6088",
+      "city": "hcm",
+      "lat": 10.8529123715,
+      "lng": 106.6087733038,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Quốc Lộ 1 → Đường Nguyễn Ảnh Thủ",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Quốc Lộ 1 → Đường Nguyễn Ảnh Thủ)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 244,
+      "lengthMeters": 797.6621993408,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.8961-106.7181",
+      "city": "hcm",
+      "lat": 10.8960758738,
+      "lng": 106.7180894145,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Bình Hòa 21 → Đường Tỉnh Lộ 43",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Bình Hòa 21 → Đường Tỉnh Lộ 43)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 110,
+      "lengthMeters": 266.2477356065,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.6738-106.7652",
+      "city": "hcm",
+      "lat": 10.6738400835,
+      "lng": 106.7652346023,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Hẻm 2640 Huỳnh Tấn Phát → Nhà Bè",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Hẻm 2640 Huỳnh Tấn Phát → Nhà Bè)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 129,
+      "lengthMeters": 379.0389691872,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-traffic_jam-10.8602-106.6025",
+      "city": "hcm",
+      "lat": 10.8602106759,
+      "lng": 106.6025036403,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Đường Lê Thị Sóc → Đường Quốc Lộ 22",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Lê Thị Sóc → Đường Quốc Lộ 22)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 324,
+      "lengthMeters": 331.8680637038,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-traffic_jam-10.7700-106.5530",
+      "city": "hcm",
+      "lat": 10.7700428795,
+      "lng": 106.5529726275,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Đường Võ Văn Vân → Đường Trần Văn Giàu / Đường Vĩnh Lộc",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Võ Văn Vân → Đường Trần Văn Giàu / Đường Vĩnh Lộc)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 279,
+      "lengthMeters": 498.65,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-traffic_jam-10.7793-106.7002",
+      "city": "hcm",
+      "lat": 10.7792777038,
+      "lng": 106.7002433368,
+      "type": "traffic_jam",
+      "categoryName": "Ùn ứ phương tiện",
+      "roadName": "Đường Tôn Đức Thắng → Đường Nam Kỳ Khởi Nghĩa",
+      "icon": "",
+      "isJam": true,
+      "description": "Lưu lượng xe đông, di chuyển chậm (Đường Tôn Đức Thắng → Đường Nam Kỳ Khởi Nghĩa)",
       "rawDescription": "Queuing traffic",
-      "delaySeconds": 0,
-      "lengthMeters": 218.689318485,
-      "speedKmh": 35,
+      "delaySeconds": 204,
+      "lengthMeters": 786.4311932085,
+      "speedKmh": 12,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
-      "id": "tomtom-hcm-roadwork-10.8025-106.6412",
+      "id": "tomtom-hcm-slow_traffic-10.7805-106.6940",
       "city": "hcm",
-      "lat": 10.8024855017,
-      "lng": 106.64115159,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Đường Ngô Bệ → Đường Lê Văn Huân",
+      "lat": 10.7805128842,
+      "lng": 106.6939750143,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Điện Biên Phủ → Đường Nguyễn Thị Minh Khai",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Ngô Bệ → Đường Lê Văn Huân)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 50.2350253908,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Điện Biên Phủ → Đường Nguyễn Thị Minh Khai)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 156,
+      "lengthMeters": 471.8901743888,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
-      "id": "tomtom-hcm-roadwork-10.7958-106.7651",
+      "id": "tomtom-hcm-traffic_jam-10.7902-106.6891",
       "city": "hcm",
-      "lat": 10.7957961446,
-      "lng": 106.765050871,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Lối Ra\" → Bình Trưng",
+      "lat": 10.7901540502,
+      "lng": 106.6890974172,
+      "type": "traffic_jam",
+      "categoryName": "Ùn ứ phương tiện",
+      "roadName": "Đường Phan Đình Phùng → Đường Điện Biên Phủ",
       "icon": "",
-      "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Lối Ra\" → Bình Trưng)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 688.2806036765,
-      "speedKmh": 40,
+      "isJam": true,
+      "description": "Lưu lượng xe đông, di chuyển chậm (Đường Phan Đình Phùng → Đường Điện Biên Phủ)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 310,
+      "lengthMeters": 974.3247543444,
+      "speedKmh": 12,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
-      "id": "tomtom-hcm-roadwork-10.7941-106.8052",
+      "id": "tomtom-hcm-slow_traffic-10.8015-106.6664",
       "city": "hcm",
-      "lat": 10.7940580368,
-      "lng": 106.8052410909,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Long Trường",
+      "lat": 10.8014502361,
+      "lng": 106.6663576492,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Phan Đình Giót / Đường Hoàng Minh Giám → Đường Phan Đình Giót",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Long Trường)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 2604.9154640367,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Phan Đình Giót / Đường Hoàng Minh Giám → Đường Phan Đình Giót)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 71,
+      "lengthMeters": 190.9019665256,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
-      "id": "tomtom-hcm-roadwork-10.6610-106.6905",
+      "id": "tomtom-hcm-slow_traffic-10.8150-106.6782",
       "city": "hcm",
-      "lat": 10.6609721651,
-      "lng": 106.6904747315,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Hiệp Phước",
+      "lat": 10.8149752618,
+      "lng": 106.6782237419,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Nguyễn Thái Sơn → Hẻm 729 Đường Nguyễn Kiệm",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Hiệp Phước)",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 548.5249703152,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Nguyễn Thái Sơn → Hẻm 729 Đường Nguyễn Kiệm)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 87,
+      "lengthMeters": 156.78164055,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
-      "id": "tomtom-hcm-roadwork-10.7871-106.8417",
+      "id": "tomtom-hcm-traffic_jam-10.8237-106.6873",
       "city": "hcm",
-      "lat": 10.7871311944,
-      "lng": 106.841737909,
-      "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
-      "roadName": "Long Phước → Lối Ra\"",
+      "lat": 10.8236655886,
+      "lng": 106.6872614451,
+      "type": "traffic_jam",
+      "categoryName": "Ùn ứ phương tiện",
+      "roadName": "Cầu Hang Ngoài → Đường Nguyễn Du",
+      "icon": "",
+      "isJam": true,
+      "description": "Lưu lượng xe đông, di chuyển chậm (Cầu Hang Ngoài → Đường Nguyễn Du)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 181,
+      "lengthMeters": 505.7488858077,
+      "speedKmh": 12,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.8319-106.6431",
+      "city": "hcm",
+      "lat": 10.831941566,
+      "lng": 106.6430935093,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Huỳnh Văn Nghệ → Hẻm 745/117 Quang Trung",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Long Phước → Lối Ra\")",
-      "rawDescription": "Roadworks",
-      "delaySeconds": 90,
-      "lengthMeters": 1531.5328599462,
-      "speedKmh": 40,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Huỳnh Văn Nghệ → Hẻm 745/117 Quang Trung)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 158,
+      "lengthMeters": 602.6460293134,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.107Z"
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.7628-106.7834",
+      "city": "hcm",
+      "lat": 10.7628116331,
+      "lng": 106.7834092506,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Cát Lái",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Cát Lái)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 186,
+      "lengthMeters": 133.2257652761,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.8214-106.6064",
+      "city": "hcm",
+      "lat": 10.8214286496,
+      "lng": 106.6063526102,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Hẻm 14 Tân Thới Nhất 8 → Đường Lê Trọng Tấn",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Hẻm 14 Tân Thới Nhất 8 → Đường Lê Trọng Tấn)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 344,
+      "lengthMeters": 1114.3225212768,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.8015-106.5979",
+      "city": "hcm",
+      "lat": 10.8015360281,
+      "lng": 106.5979492493,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Hẻm 390 Quốc Lộ 1A → Đường Liên Khu 4-5",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Hẻm 390 Quốc Lộ 1A → Đường Liên Khu 4-5)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 115,
+      "lengthMeters": 747.1608127644,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.7532-106.5825",
+      "city": "hcm",
+      "lat": 10.7532294581,
+      "lng": 106.5824715622,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Hẻm 1501 Đường Số 1 → Đường Trần Văn Giàu",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Hẻm 1501 Đường Số 1 → Đường Trần Văn Giàu)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 262,
+      "lengthMeters": 798.1840080887,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.8319-106.5671",
+      "city": "hcm",
+      "lat": 10.8319294641,
+      "lng": 106.567056907,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Hẻm D8 Đường Nữ Dân Công → Đường Quách Điêu / Đường Phạm Văn Sáng",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Hẻm D8 Đường Nữ Dân Công → Đường Quách Điêu / Đường Phạm Văn Sáng)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 223,
+      "lengthMeters": 726.6106062022,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.8883-106.5983",
+      "city": "hcm",
+      "lat": 10.8882961105,
+      "lng": 106.598291231,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Tô Ký / Đường Đặng Thúc Vịnh → Đường Lý Thường Kiệt",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Tô Ký / Đường Đặng Thúc Vịnh → Đường Lý Thường Kiệt)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 164,
+      "lengthMeters": 565.4895366988,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-traffic_jam-10.8802-106.5897",
+      "city": "hcm",
+      "lat": 10.8802400686,
+      "lng": 106.5896732934,
+      "type": "traffic_jam",
+      "categoryName": "Ùn ứ phương tiện",
+      "roadName": "Đường Lê Thị Hà → Đường Lý Thường Kiệt",
+      "icon": "",
+      "isJam": true,
+      "description": "Lưu lượng xe đông, di chuyển chậm (Đường Lê Thị Hà → Đường Lý Thường Kiệt)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 268,
+      "lengthMeters": 1084.928582743,
+      "speedKmh": 12,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
+    },
+    {
+      "id": "tomtom-hcm-slow_traffic-10.7850-106.6890",
+      "city": "hcm",
+      "lat": 10.7850485326,
+      "lng": 106.6889767178,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Lý Chính Thắng → Đường Điện Biên Phủ",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Lý Chính Thắng → Đường Điện Biên Phủ)",
+      "rawDescription": "Slow traffic",
+      "delaySeconds": 151,
+      "lengthMeters": 668.8106093934,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.003Z"
     },
     {
       "id": "tomtom-danang-road_closure-16.0633-108.1770",
@@ -1650,7 +2100,7 @@
       "lengthMeters": 239.641214764,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.145Z"
+      "updated_at": "2026-12-19T00:20:10.028Z"
     },
     {
       "id": "tomtom-danang-road_closure-16.0275-108.2195",
@@ -1668,7 +2118,7 @@
       "lengthMeters": 202.4963708248,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.145Z"
+      "updated_at": "2026-12-19T00:20:10.028Z"
     },
     {
       "id": "tomtom-danang-road_closure-16.0435-108.2364",
@@ -1686,7 +2136,7 @@
       "lengthMeters": 109.789325232,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.145Z"
+      "updated_at": "2026-12-19T00:20:10.028Z"
     },
     {
       "id": "tomtom-danang-road_closure-16.0235-108.2205",
@@ -1704,7 +2154,7 @@
       "lengthMeters": 249.2222044731,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.145Z"
+      "updated_at": "2026-12-19T00:20:10.028Z"
     },
     {
       "id": "tomtom-danang-road_closure-16.0019-108.1466",
@@ -1722,7 +2172,79 @@
       "lengthMeters": 128.694,
       "speedKmh": 0,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.145Z"
+      "updated_at": "2026-12-19T00:20:10.028Z"
+    },
+    {
+      "id": "tomtom-danang-slow_traffic-16.0383-108.1866",
+      "city": "danang",
+      "lat": 16.038296987,
+      "lng": 108.1865894627,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Kiệt 626 Trường Chinh → Đường Lê Trọng Tấn",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Kiệt 626 Trường Chinh → Đường Lê Trọng Tấn)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 126,
+      "lengthMeters": 295.623378791,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.028Z"
+    },
+    {
+      "id": "tomtom-danang-traffic_jam-16.1004-108.2526",
+      "city": "danang",
+      "lat": 16.1004102609,
+      "lng": 108.2526375186,
+      "type": "traffic_jam",
+      "categoryName": "Kẹt xe nghiêm trọng",
+      "roadName": "Đường Võ Nguyên Giáp → QL 14B",
+      "icon": "",
+      "isJam": true,
+      "description": "Ùn tắc kéo dài, các phương tiện di chuyển rất chậm (Đường Võ Nguyên Giáp → QL 14B)",
+      "rawDescription": "Stationary traffic",
+      "delaySeconds": 209,
+      "lengthMeters": 463.777166475,
+      "speedKmh": 5,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.028Z"
+    },
+    {
+      "id": "tomtom-danang-slow_traffic-16.0714-108.2204",
+      "city": "danang",
+      "lat": 16.0713673025,
+      "lng": 108.2203893196,
+      "type": "slow_traffic",
+      "categoryName": "Phương tiện di chuyển chậm",
+      "roadName": "Đường Dẫn Cầu Sông Hàn → Đường Chi Lăng / Đường Phạm Ngũ Lão",
+      "icon": "",
+      "isJam": false,
+      "description": "Lưu lượng xe vừa phải, di chuyển ổn định (Đường Dẫn Cầu Sông Hàn → Đường Chi Lăng / Đường Phạm Ngũ Lão)",
+      "rawDescription": "Queuing traffic",
+      "delaySeconds": 137,
+      "lengthMeters": 725.5055050233,
+      "speedKmh": 25,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.028Z"
+    },
+    {
+      "id": "tomtom-danang-traffic_jam-16.0784-108.2327",
+      "city": "danang",
+      "lat": 16.078432264,
+      "lng": 108.2326684725,
+      "type": "traffic_jam",
+      "categoryName": "Ùn ứ phương tiện",
+      "roadName": "Đường Lý Thánh Tông → Đường Trần Thánh Tông",
+      "icon": "",
+      "isJam": true,
+      "description": "Lưu lượng xe đông, di chuyển chậm (Đường Lý Thánh Tông → Đường Trần Thánh Tông)",
+      "rawDescription": "Slow traffic",
+      "delaySeconds": 182,
+      "lengthMeters": 1377.9154202484,
+      "speedKmh": 12,
+      "source": "TomTom Live Traffic API v5 (Vệ tinh)",
+      "updated_at": "2026-12-19T00:20:10.028Z"
     },
     {
       "id": "tomtom-danang-roadwork-16.0068-108.1490",
@@ -1730,17 +2252,17 @@
       "lat": 16.0067569208,
       "lng": 108.1490090322,
       "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
+      "categoryName": "Công trường thi công",
       "roadName": "Đường Cao Tốc Đà Nẵng-Quảng Ngãi / Cao Tốc La Sơn-Túy Loan → Đường Nguyễn Phú Hường",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Cao Tốc Đà Nẵng-Quảng Ngãi / Cao Tốc La Sơn-Túy Loan → Đường Nguyễn Phú Hường)",
+      "description": "Đoạn đường đang thi công, thu hẹp làn xe (Đường Cao Tốc Đà Nẵng-Quảng Ngãi / Cao Tốc La Sơn-Túy Loan → Đường Nguyễn Phú Hường)",
       "rawDescription": "Roadworks",
-      "delaySeconds": 33,
+      "delaySeconds": 70,
       "lengthMeters": 553.0251633689,
-      "speedKmh": 40,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.145Z"
+      "updated_at": "2026-12-19T00:20:10.028Z"
     },
     {
       "id": "tomtom-danang-roadwork-16.0036-108.1476",
@@ -1748,25 +2270,25 @@
       "lat": 16.0036106649,
       "lng": 108.1475525927,
       "type": "roadwork",
-      "categoryName": "Công trường thi công ban đêm",
+      "categoryName": "Công trường thi công",
       "roadName": "Đường Cao Tốc Đà Nẵng-Quảng Ngãi → Quốc Lộ 14B / Đường Trường Sơn",
       "icon": "",
       "isJam": false,
-      "description": "Công trường thi công / Rào chắn sửa đường ban đêm (Đường Cao Tốc Đà Nẵng-Quảng Ngãi → Quốc Lộ 14B / Đường Trường Sơn)",
+      "description": "Đoạn đường đang thi công, thu hẹp làn xe (Đường Cao Tốc Đà Nẵng-Quảng Ngãi → Quốc Lộ 14B / Đường Trường Sơn)",
       "rawDescription": "Roadworks",
       "delaySeconds": 90,
       "lengthMeters": 81.2691476344,
-      "speedKmh": 40,
+      "speedKmh": 25,
       "source": "TomTom Live Traffic API v5 (Vệ tinh)",
-      "updated_at": "2026-12-18T20:59:27.145Z"
+      "updated_at": "2026-12-19T00:20:10.028Z"
     }
   ],
   "stats": {
     "totalFloods": 0,
     "criticalFloods": 0,
-    "trafficJams": 0,
-    "roadworks": 70,
-    "trafficAlerts": 82
+    "trafficJams": 17,
+    "roadworks": 49,
+    "trafficAlerts": 111
   },
   "weatherStations": {
     "hcm": [
@@ -1787,30 +2309,30 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 27,
-        "feelsLike": 32,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.1
         ],
-        "isDay": false,
+        "isDay": true,
         "humidity": 82,
-        "windSpeed": 2,
+        "windSpeed": 3,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 75,
+        "pm25": 30.1,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -1830,30 +2352,30 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 27,
-        "feelsLike": 32,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.1
         ],
-        "isDay": false,
+        "isDay": true,
         "humidity": 82,
-        "windSpeed": 2,
+        "windSpeed": 3,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 75,
+        "pm25": 30.1,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -1873,30 +2395,30 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 27,
-        "feelsLike": 32,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.1
         ],
-        "isDay": false,
+        "isDay": true,
         "humidity": 82,
-        "windSpeed": 2,
+        "windSpeed": 3,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 66,
+        "pm25": 26.5,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -1916,30 +2438,30 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 27,
-        "feelsLike": 32,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.2
         ],
-        "isDay": false,
-        "humidity": 83,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 81,
+        "windSpeed": 4,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 66,
+        "pm25": 26.5,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -1959,14 +2481,14 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 27,
-        "feelsLike": 32,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
-          0,
-          0
+          0.1,
+          0.3
         ],
-        "isDay": false,
+        "isDay": true,
         "humidity": 81,
         "windSpeed": 3,
         "floodRisk": {
@@ -1974,15 +2496,15 @@
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 66,
+        "pm25": 26.5,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -2002,30 +2524,30 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 27,
-        "feelsLike": 32,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.1
         ],
-        "isDay": false,
+        "isDay": true,
         "humidity": 82,
-        "windSpeed": 2,
+        "windSpeed": 3,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 66,
+        "pm25": 26.5,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -2044,31 +2566,31 @@
         ],
         "trafficHotspots": [],
         "floodVulnerability": "",
-        "temp": 26,
-        "feelsLike": 32,
+        "temp": 27,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.2
         ],
-        "isDay": false,
-        "humidity": 83,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 81,
+        "windSpeed": 4,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 66,
+        "pm25": 26.5,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -2087,31 +2609,31 @@
         ],
         "trafficHotspots": [],
         "floodVulnerability": "",
-        "temp": 26,
-        "feelsLike": 32,
+        "temp": 27,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.2
         ],
-        "isDay": false,
-        "humidity": 88,
+        "isDay": true,
+        "humidity": 85,
         "windSpeed": 3,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 75,
+        "pm25": 30.1,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -2131,14 +2653,14 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 27,
-        "feelsLike": 32,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
-          0,
-          0
+          0.1,
+          0.3
         ],
-        "isDay": false,
+        "isDay": true,
         "humidity": 81,
         "windSpeed": 3,
         "floodRisk": {
@@ -2146,15 +2668,15 @@
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 66,
+        "pm25": 26.5,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       },
       {
@@ -2173,31 +2695,31 @@
         ],
         "trafficHotspots": [],
         "floodVulnerability": "",
-        "temp": 26,
-        "feelsLike": 32,
+        "temp": 27,
+        "feelsLike": 33,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.1
         ],
-        "isDay": false,
-        "humidity": 86,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 84,
+        "windSpeed": 3,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
+        "icon": "⛅",
         "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:28.493Z",
-        "aqi": 70,
-        "pm25": 24,
+        "updated_at": "2026-12-19T00:20:11.400Z",
+        "aqi": 66,
+        "pm25": 26.5,
         "forecastAqi": [
-          71,
-          72,
-          72
+          67,
+          67,
+          68
         ]
       }
     ],
@@ -2225,30 +2747,30 @@
           "Đường sắt giao cắt Phú Diễn"
         ],
         "floodVulnerability": "Vùng trũng cục bộ ven ngõ Hoàng Công Chất & đoạn giao sông Nhuệ khi mưa lớn",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2273,30 +2795,30 @@
           "Khu vực UBND Quận Bắc Từ Liêm"
         ],
         "floodVulnerability": "Trục Văn Tiến Dũng và QL32 thoát nước tốt, một số ngõ ven sông Nhuệ ngập nhẹ",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2321,30 +2843,30 @@
           "Nút giao ngã 4 Tây Tựu"
         ],
         "floodVulnerability": "Vùng bãi hoa bằng phẳng, ngập trũng cục bộ tại một số đồng trũng khi mưa xối xả",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2370,30 +2892,30 @@
           "Cầu Ngà"
         ],
         "floodVulnerability": "Khu vực cổng ĐH Công Nghiệp & đường gom ga Nhổn trũng nước khi mưa trên 30mm",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2418,30 +2940,30 @@
           "Đường Trần Cung đoạn gần Bệnh viện E"
         ],
         "floodVulnerability": "Đường Trần Cung và ngõ 145 Cổ Nhuế trũng thấp, thoát nước chậm",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2466,30 +2988,30 @@
           "Nút vào KĐT Resco Cổ Nhuế"
         ],
         "floodVulnerability": "Rốn ngập Resco Cổ Nhuế (HSDC-05) khi mưa dông lớn nước dồn từ Phạm Văn Đồng vào",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2514,30 +3036,30 @@
           "Nút giao Xuân Đỉnh - Phạm Văn Đồng"
         ],
         "floodVulnerability": "Đường Xuân Đỉnh đoạn chợ trũng ngập nhẹ, trục Phạm Văn Đồng thông thoáng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2560,30 +3082,30 @@
           "Nút giao Nguyễn Văn Huyên - Xuân Tảo"
         ],
         "floodVulnerability": "Hệ thống hạ tầng thoát nước hiện đại bậc nhất, hiếm khi ngập úng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2608,30 +3130,30 @@
           "Nút giao Tân Xuân - An Dương Vương"
         ],
         "floodVulnerability": "Đoạn chân dốc cầu Thăng Long ven sông Hồng ngập cục bộ khi triều cường hoặc mưa to",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2654,30 +3176,30 @@
           "Khu vực cổng Học viện Tài chính & ĐH Mỏ Địa chất"
         ],
         "floodVulnerability": "Đường nội bộ trũng nhẹ quanh các hồ chứa",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2699,30 +3221,30 @@
           "Đường đê Thụy Phương giao Hoàng Xá"
         ],
         "floodVulnerability": "Khu vực ven sông Hồng, thoát nước tự nhiên tốt",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2745,30 +3267,30 @@
           "Đường xe tải cảng Liên Mạc"
         ],
         "floodVulnerability": "Cống Liên Mạc điều tiết nước sông Nhuệ ra sông Hồng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2790,30 +3312,30 @@
           "Khu vực bến đò Thượng Cát"
         ],
         "floodVulnerability": "Vùng bãi bồi sông Hồng, an toàn mùa kiệt",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2840,30 +3362,30 @@
           "Đoạn Metro Cầu Diễn"
         ],
         "floodVulnerability": "Đoạn chân Cầu Diễn và ngõ Nguyễn Đổng Chi ngập 15-20cm khi mưa rất to",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2889,30 +3411,30 @@
           "Đoạn chợ Hòe Thị"
         ],
         "floodVulnerability": "Vùng trũng dọc đường 70 cũ đoạn qua cầu đường sắt ngập khi mưa to",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2937,30 +3459,30 @@
           "Đường vào KĐT Hateco Apollo & Foresa"
         ],
         "floodVulnerability": "Khu vực cụm công nghiệp thoát nước ổn định, ngõ Tu Hoàng trũng nhẹ",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -2986,30 +3508,30 @@
           "Phố Đình Thôn"
         ],
         "floodVulnerability": "Ngã tư Keangnam - Mễ Trì từng là rốn ngập, nay đã cải tạo cống ngầm",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3034,30 +3556,30 @@
           "Ngã tư Lê Đức Thọ - Nguyễn Hoàng"
         ],
         "floodVulnerability": "Đường Trần Bình ngập cục bộ 20-30cm khi mưa rào mùa hè",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3082,30 +3604,30 @@
           "Khách sạn JW Marriott"
         ],
         "floodVulnerability": "Đoạn hầm chui số 3 Đại lộ Thăng Long ngập sâu khi mưa bão",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3129,30 +3651,30 @@
           "Cổng Cung thể thao dưới nước"
         ],
         "floodVulnerability": "Khu dân cư Phú Đô vùng trong trũng nước",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3176,30 +3698,30 @@
           "Cầu Cốc - Smart City"
         ],
         "floodVulnerability": "Cầu vượt ĐT70 giao cắt trũng nước khi mưa kéo dài",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3224,30 +3746,30 @@
           "Ngã tư Vạn Phúc - ĐT70"
         ],
         "floodVulnerability": "Ven sông Nhuệ ngập trũng khi lũ sông dâng cao kết hợp mưa lớn",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3272,30 +3794,30 @@
           "Tuyến BRT Tố Hữu"
         ],
         "floodVulnerability": "Đoạn Tố Hữu trũng ngập cục bộ 20cm mép đường",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3321,30 +3843,30 @@
           "Phố công nghệ thông tin Duy Tân giờ tan tầm"
         ],
         "floodVulnerability": "Đường Trần Thái Tông và Duy Tân thoát nước tốt sau khi thông cống Mễ Trì",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3369,30 +3891,30 @@
           "Cổng ĐH Thương Mại"
         ],
         "floodVulnerability": "Phố Doãn Kế Thiện và ngõ Trần Vỹ ngập nhẹ 15-20cm cục bộ",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3417,30 +3939,30 @@
           "Khu vực Công viên Cầu Giấy"
         ],
         "floodVulnerability": "Khu đô thị mới Dịch Vọng cao ráo, ít ngập",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3465,30 +3987,30 @@
           "Phố ẩm thực Tô Hiệu"
         ],
         "floodVulnerability": "Chợ Nghĩa Tân và ngõ Trần Tử Bình thoát nước chậm khi mưa dồn dập",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3512,30 +4034,30 @@
           "Dốc Bưởi - Lạc Long Quân"
         ],
         "floodVulnerability": "Phố Phùng Chí Kiên có đoạn dốc trũng nước cục bộ",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3560,30 +4082,30 @@
           "Đường ven sông Tô Lịch"
         ],
         "floodVulnerability": "Đường Quan Hoa sát bờ kè sông Tô Lịch an toàn",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3608,30 +4130,30 @@
           "Hầm chui Trung Hòa (Đại lộ Thăng Long)"
         ],
         "floodVulnerability": "Đường Vũ Phạm Hàm ngập nhẹ 15-20cm tại các điểm trũng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3657,30 +4179,30 @@
           "Đường Mạc Thái Tổ"
         ],
         "floodVulnerability": "Rốn ngập phố Hoa Bằng (HSDC-06, ngập sâu 25-30cm xe máy khó đi)",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3705,30 +4227,30 @@
           "Nút giao Cửa Bắc - Quán Thánh"
         ],
         "floodVulnerability": "Hệ thống thoát nước tốt ra hồ Trúc Bạch, hiếm khi ngập",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3752,30 +4274,30 @@
           "Ngã ba Kim Mã - Giang Văn Minh"
         ],
         "floodVulnerability": "Đường Kim Mã cao ráo, dốc thoải",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3800,30 +4322,30 @@
           "Tuyến BRT Giảng Võ"
         ],
         "floodVulnerability": "Khu vực hồ Giảng Võ thoát nước ổn định",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3847,30 +4369,30 @@
           "Nút giao Văn Cao - Hoàng Hoa Thám"
         ],
         "floodVulnerability": "Khu vực Lotte cao ráo, đường Đội Cấn trũng nhẹ",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3895,30 +4417,30 @@
           "Đường Đê La Thành đoạn viện Nhi"
         ],
         "floodVulnerability": "Phố Đào Tấn đoạn hồ Thủ Lệ an toàn, La Thành ùn tắc",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3941,30 +4463,30 @@
           "Cầu vượt Láng Hạ - Huỳnh Thúc Kháng"
         ],
         "floodVulnerability": "Hồ Thành Công điều tiết tốt",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -3990,30 +4512,30 @@
           "Ngã tư Hàng Bài - Tràng Tiền"
         ],
         "floodVulnerability": "Cao ráo, hệ thống thoát nước hồ Hoàn Kiếm ổn định",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4038,30 +4560,30 @@
           "Phố đi bộ Hồ Gươm cuối tuần"
         ],
         "floodVulnerability": "Không ngập",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4086,30 +4608,30 @@
           "Cửa Nam - Lê Duẩn - Ga Hà Nội"
         ],
         "floodVulnerability": "Rốn ngập HSDC-01 Phố Nguyễn Khuyến (trước trường Lý Thường Kiệt ngập 35cm) & HSDC-02 Phan Bội Châu",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4134,30 +4656,30 @@
           "Ngã tư Hàng Đậu - Hàng Giấy"
         ],
         "floodVulnerability": "Thoát nước ra cửa khẩu Tân Ấp sông Hồng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4182,30 +4704,30 @@
           "Đường Đê La Thành đoạn Hoàng Cầu"
         ],
         "floodVulnerability": "Hồ Hoàng Cầu điều hòa nước, hiếm khi ngập sâu",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4230,30 +4752,30 @@
           "Cầu vượt Láng Hạ qua đường Láng"
         ],
         "floodVulnerability": "Rốn ngập HSDC-04 Đường Thái Hà (trước rạp Chiếu phim Quốc Gia ngập 20cm)",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4277,30 +4799,30 @@
           "Cổng Bệnh viện Đại học Y Hà Nội trên phố Tôn Thất Tùng"
         ],
         "floodVulnerability": "Thoát nước sông Tô Lịch tốt, chủ yếu là điểm nghẽn ùn tắc giao thông cực nặng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4325,30 +4847,30 @@
           "Ngã tư Hào Nam - Cát Linh"
         ],
         "floodVulnerability": "Cao ráo, thoát nước tốt",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4372,30 +4894,30 @@
           "Ngã tư Phạm Ngọc Thạch - Chùa Bộc"
         ],
         "floodVulnerability": "Hầm chui Kim Liên có hệ thống máy bơm tự động công suất lớn",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4419,30 +4941,30 @@
           "Chợ Mơ"
         ],
         "floodVulnerability": "Sau khi mở rộng Vành Đai 2 ngầm hóa cống, thoát nước rất tốt",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4467,30 +4989,30 @@
           "Lối vào KĐT Times City"
         ],
         "floodVulnerability": "Phố Mạc Thị Bưởi và Lạc Trung ngập cục bộ 20cm",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4514,30 +5036,30 @@
           "Phố Trần Đại Nghĩa"
         ],
         "floodVulnerability": "Khu vực hồ Bách Khoa thoát nước ổn định",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4561,30 +5083,30 @@
           "Cầu Khương Đình"
         ],
         "floodVulnerability": "Vũ Tông Phan ven sông Tô Lịch, Bùi Xương Trạch trũng nước khi mưa trên 40mm",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 14,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 95,
+        "pm25": 11.3,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4609,30 +5131,30 @@
           "Nút giao Hoàng Đạo Thúy - Lê Văn Lương"
         ],
         "floodVulnerability": "Đường Quan Nhân trũng ngập nhẹ, Lê Văn Lương thông thoáng",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 14,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4656,30 +5178,30 @@
           "Ga Metro Phùng Khoang"
         ],
         "floodVulnerability": "Hầm chui Nguyễn Trãi trang bị trạm bơm tự động",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 14,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4703,30 +5225,30 @@
           "Ga Metro Thượng Đình"
         ],
         "floodVulnerability": "Cao ráo, thoát nước tốt",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 14,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4751,30 +5273,30 @@
           "Đường ven hồ Trích Sài"
         ],
         "floodVulnerability": "Đoạn ngõ Võng Thị trũng nước sát mép hồ",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4799,30 +5321,30 @@
           "Đường Thanh Niên (cổ ngư) giờ tan tầm"
         ],
         "floodVulnerability": "Rốn ngập HSDC-03 Phố Thụy Khuê (Đoạn dốc La Pho ngập sâu 30cm dồn từ Hoàng Hoa Thám xuống)",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4846,30 +5368,30 @@
           "Bùng binh Cầu Nhật Tân"
         ],
         "floodVulnerability": "Trục Võ Chí Công cao ráo, ngõ Xuân La trũng nhẹ",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4894,30 +5416,30 @@
           "Phố Tây Xuân Diệu"
         ],
         "floodVulnerability": "Bán đảo cao ráo, view trọn Hồ Tây",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4942,30 +5464,30 @@
           "Đường đê Âu Cơ đang mở rộng"
         ],
         "floodVulnerability": "Làng đào Nhật Tân thoát nước tự nhiên ra sông Hồng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -4991,30 +5513,30 @@
           "Bến xe Nước Ngầm"
         ],
         "floodVulnerability": "Hồ Linh Đàm điều tiết chính, đường Nguyễn Hữu Thọ đoạn trũng ngập nhẹ khi mưa bão",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5038,30 +5560,30 @@
           "Ngã ba Giải Phóng - Kim Đồng (Đang thi công hầm chui Kim Đồng)"
         ],
         "floodVulnerability": "Đoạn ngã ba Kim Đồng - Giải Phóng ngập 20cm khi mưa to dồn dập",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5086,30 +5608,30 @@
           "Đường Định Công hẹp"
         ],
         "floodVulnerability": "Khu vực ven sông Lừ trũng nước khi mưa trên 35mm",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5133,30 +5655,30 @@
           "Đoạn chung cư Kim Văn Kim Lũ"
         ],
         "floodVulnerability": "Nguyễn Xiển ven đường gom trũng nước mép vỉa hè",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 104,
+        "pm25": 12.3,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5181,30 +5703,30 @@
           "Ga Metro Phùng Khoang & Văn Quán"
         ],
         "floodVulnerability": "Trục Trần Phú cao ráo, một số ngõ ven sông Nhuệ ngập nhẹ",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5229,30 +5751,30 @@
           "Ngã tư Nguyễn Khuyến - Trần Phú"
         ],
         "floodVulnerability": "Hồ Văn Quán điều hòa nước tốt, ngõ Chiến Thắng trũng nhẹ",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5277,30 +5799,30 @@
           "Cầu Am"
         ],
         "floodVulnerability": "Ven sông Nhuệ đoạn cầu Am ngập khi mưa to kéo dài",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5324,30 +5846,30 @@
           "Khu vực Chợ Hà Đông"
         ],
         "floodVulnerability": "Thoát nước sông Đáy và sông Nhuệ",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5371,30 +5893,30 @@
           "Bùng binh Lê Trọng Tấn - Tố Hữu"
         ],
         "floodVulnerability": "Hệ thống hồ Thiên Văn Học thoát nước tốt",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5418,30 +5940,30 @@
           "Ga cuối tuyến Metro 2A Cát Linh - Hà Đông"
         ],
         "floodVulnerability": "Ven đê sông Đáy an toàn",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5466,30 +5988,30 @@
           "Nút giao Nguyễn Văn Cừ - Hồng Tiến"
         ],
         "floodVulnerability": "Khu vực hồ Bồ Đề thoát nước ổn định",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 12,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
-          0.2,
-          0.2
+          0.3,
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 93,
-        "windSpeed": 15,
+        "isDay": true,
+        "humidity": 92,
+        "windSpeed": 16,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5514,30 +6036,30 @@
           "Cổng Bến xe Gia Lâm"
         ],
         "floodVulnerability": "Cao ráo sát đê sông Hồng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 12,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
-          0.2,
-          0.2
+          0.3,
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 93,
-        "windSpeed": 15,
+        "isDay": true,
+        "humidity": 92,
+        "windSpeed": 16,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5561,30 +6083,30 @@
           "Cầu chui QL5"
         ],
         "floodVulnerability": "Thoát nước công nghiệp tốt",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 12,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
-          0.2,
-          0.2
+          0.3,
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 93,
-        "windSpeed": 15,
+        "isDay": true,
+        "humidity": 92,
+        "windSpeed": 16,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5608,30 +6130,30 @@
           "Nút giao Đoàn Khuê"
         ],
         "floodVulnerability": "Hệ thống kênh đào Vinhomes Riverside tiêu thoát nước cực tốt",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 12,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
-          0.2,
-          0.2
+          0.3,
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 93,
-        "windSpeed": 15,
+        "isDay": true,
+        "humidity": 92,
+        "windSpeed": 16,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5655,30 +6177,30 @@
           "Nút giao Vành Đai 3.5 - QL32"
         ],
         "floodVulnerability": "Khu vực Lai Xá giáp Nhổn trũng nước khi mưa dông lớn",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.1,
           0,
-          0.1
+          0,
+          0.2
         ],
-        "isDay": false,
-        "humidity": 92,
-        "windSpeed": 13,
+        "isDay": true,
+        "humidity": 87,
+        "windSpeed": 12,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5702,30 +6224,30 @@
           "Cổng KĐT Tân Tây Đô"
         ],
         "floodVulnerability": "Đoạn rẽ ĐT422 trũng nước cục bộ khi mưa lớn",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.1,
           0,
-          0.1
+          0,
+          0.2
         ],
-        "isDay": false,
-        "humidity": 92,
-        "windSpeed": 13,
+        "isDay": true,
+        "humidity": 87,
+        "windSpeed": 12,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5749,30 +6271,30 @@
           "Đoạn ngã ba Vân Canh"
         ],
         "floodVulnerability": "Ven sông Nhuệ và sông Đáy",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.1,
           0,
-          0.1
+          0,
+          0.2
         ],
-        "isDay": false,
-        "humidity": 92,
-        "windSpeed": 13,
+        "isDay": true,
+        "humidity": 87,
+        "windSpeed": 12,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5797,30 +6319,30 @@
           "Hầm chui An Khánh trên Đại lộ Thăng Long"
         ],
         "floodVulnerability": "Hầm chui dân sinh Đại lộ Thăng Long ngập sâu khi mưa to",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.1,
           0,
-          0.1
+          0,
+          0.2
         ],
-        "isDay": false,
-        "humidity": 92,
-        "windSpeed": 13,
+        "isDay": true,
+        "humidity": 87,
+        "windSpeed": 12,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5845,30 +6367,30 @@
           "Phố Đào Tấn"
         ],
         "floodVulnerability": "Khu vực Lotte Center và Daewoo cao ráo, hoàn toàn không ngập",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5891,30 +6413,30 @@
           "Nút giao Đội Cấn - Giang Văn Minh"
         ],
         "floodVulnerability": "Thoát nước tốt, một số ngõ sâu trũng nhẹ khi mưa rào",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5939,30 +6461,30 @@
           "Đoạn đường tàu Lê Duẩn - Điện Biên Phủ"
         ],
         "floodVulnerability": "Khu vực chính trị trung tâm, cao ráo, không ngập úng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -5985,30 +6507,30 @@
           "Đường Thanh Niên giờ tan tầm"
         ],
         "floodVulnerability": "Ven hồ Trúc Bạch, thoát nước trực tiếp ra hồ điều hòa",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -6032,30 +6554,30 @@
           "Ngã tư Phương Mai - Giải Phóng"
         ],
         "floodVulnerability": "Phố Lương Định Của trũng nước cục bộ khi mưa lớn trên 50mm",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -6079,30 +6601,30 @@
           "Cổng Bệnh viện Nhi Trung ương"
         ],
         "floodVulnerability": "Khu vực dốc thoải ra sông Tô Lịch, phố Chùa Láng cao ráo",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 93,
+        "isDay": true,
+        "humidity": 90,
         "windSpeed": 14,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -6126,30 +6648,30 @@
           "Cổng Trường ĐH Kinh tế Quốc dân"
         ],
         "floodVulnerability": "Đã hoàn thành cống ngầm đường Vành đai 2, thoát nước tốt",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -6173,30 +6695,30 @@
           "Nút giao Hoàng Văn Thái"
         ],
         "floodVulnerability": "Khu sân bay Bạch Mai cũ cốt nền cao ráo, rất hiếm khi ngập",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 14,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -6220,30 +6742,30 @@
           "Phố Vũ Trọng Phụng"
         ],
         "floodVulnerability": "Phố Nguyễn Tuân trũng nhẹ đoạn giao Nguyễn Trãi",
-        "temp": 15,
-        "feelsLike": 15,
+        "temp": 14,
+        "feelsLike": 14,
         "rain1h": 0,
         "forecastRain": [
-          0.2,
           0.1,
+          0,
           0.1
         ],
-        "isDay": false,
-        "humidity": 91,
-        "windSpeed": 12,
+        "isDay": true,
+        "humidity": 89,
+        "windSpeed": 10,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -6267,30 +6789,30 @@
           "Ngã tư Hàng Bông - Quán Sứ"
         ],
         "floodVulnerability": "Phố cổ cao ráo, không bị ngập úng",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
           0.3,
-          0.2,
-          0.2
+          0.1,
+          0
         ],
-        "isDay": false,
-        "humidity": 94,
-        "windSpeed": 14,
+        "isDay": true,
+        "humidity": 91,
+        "windSpeed": 15,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       },
@@ -6312,30 +6834,30 @@
           "Nút giao Vành Đai 3.5 qua Di Trạch"
         ],
         "floodVulnerability": "Thoát nước ra hệ thống mương thủy lợi Hoài Đức",
-        "temp": 15,
-        "feelsLike": 14,
+        "temp": 14,
+        "feelsLike": 13,
         "rain1h": 0,
         "forecastRain": [
-          0.1,
           0,
-          0.1
+          0,
+          0.2
         ],
-        "isDay": false,
-        "humidity": 92,
-        "windSpeed": 13,
+        "isDay": true,
+        "humidity": 87,
+        "windSpeed": 12,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌙",
-        "description": "Đêm tạnh ráo, mát mẻ",
-        "updated_at": "2026-12-18T20:59:26.959Z",
-        "aqi": 84,
-        "pm25": 13.1,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:09.876Z",
+        "aqi": 86,
+        "pm25": 10.2,
         "forecastAqi": [
+          84,
           83,
-          82,
           81
         ]
       }
@@ -6358,28 +6880,28 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 24,
-        "feelsLike": 29,
+        "feelsLike": 30,
         "rain1h": 0,
         "forecastRain": [
           0,
-          0,
-          0
+          0.1,
+          0.6
         ],
-        "isDay": false,
-        "humidity": 98,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 96,
+        "windSpeed": 4,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌫️",
-        "description": "Sương mù ẩm, tầm nhìn giảm",
-        "updated_at": "2026-12-18T20:59:30.026Z",
-        "aqi": 51,
-        "pm25": 7,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:12.921Z",
+        "aqi": 61,
+        "pm25": 7.2,
         "forecastAqi": [
-          51,
+          52,
           51,
           50
         ]
@@ -6401,28 +6923,28 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 24,
-        "feelsLike": 29,
+        "feelsLike": 30,
         "rain1h": 0,
         "forecastRain": [
           0,
-          0,
-          0
+          0.1,
+          0.6
         ],
-        "isDay": false,
-        "humidity": 98,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 96,
+        "windSpeed": 4,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌫️",
-        "description": "Sương mù ẩm, tầm nhìn giảm",
-        "updated_at": "2026-12-18T20:59:30.026Z",
-        "aqi": 51,
-        "pm25": 7,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:12.921Z",
+        "aqi": 52,
+        "pm25": 6.1,
         "forecastAqi": [
-          51,
+          52,
           51,
           50
         ]
@@ -6444,28 +6966,28 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 24,
-        "feelsLike": 29,
+        "feelsLike": 30,
         "rain1h": 0,
         "forecastRain": [
           0,
-          0,
-          0
+          0.1,
+          0.6
         ],
-        "isDay": false,
-        "humidity": 98,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 96,
+        "windSpeed": 4,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌫️",
-        "description": "Sương mù ẩm, tầm nhìn giảm",
-        "updated_at": "2026-12-18T20:59:30.026Z",
-        "aqi": 51,
-        "pm25": 7,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:12.921Z",
+        "aqi": 52,
+        "pm25": 6.1,
         "forecastAqi": [
-          51,
+          52,
           51,
           50
         ]
@@ -6486,29 +7008,29 @@
         ],
         "trafficHotspots": [],
         "floodVulnerability": "",
-        "temp": 23,
-        "feelsLike": 28,
+        "temp": 24,
+        "feelsLike": 29,
         "rain1h": 0,
         "forecastRain": [
           0,
           0,
-          0
+          0.2
         ],
-        "isDay": false,
-        "humidity": 98,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 92,
+        "windSpeed": 5,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "☁️",
-        "description": "Trời nhiều mây, tạnh ráo",
-        "updated_at": "2026-12-18T20:59:30.026Z",
-        "aqi": 51,
-        "pm25": 7,
+        "icon": "☀️",
+        "description": "Trời tạnh ráo, không mưa",
+        "updated_at": "2026-12-19T00:20:12.921Z",
+        "aqi": 52,
+        "pm25": 6.1,
         "forecastAqi": [
-          51,
+          52,
           51,
           50
         ]
@@ -6529,17 +7051,17 @@
         ],
         "trafficHotspots": [],
         "floodVulnerability": "",
-        "temp": 23,
-        "feelsLike": 28,
+        "temp": 24,
+        "feelsLike": 29,
         "rain1h": 0,
         "forecastRain": [
           0,
-          0,
-          0.1
+          0.1,
+          0.4
         ],
-        "isDay": false,
-        "humidity": 100,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 98,
+        "windSpeed": 5,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
@@ -6547,11 +7069,11 @@
         },
         "icon": "🌫️",
         "description": "Sương mù ẩm, tầm nhìn giảm",
-        "updated_at": "2026-12-18T20:59:30.026Z",
-        "aqi": 51,
-        "pm25": 7,
+        "updated_at": "2026-12-19T00:20:12.921Z",
+        "aqi": 52,
+        "pm25": 6.1,
         "forecastAqi": [
-          51,
+          52,
           51,
           50
         ]
@@ -6573,28 +7095,28 @@
         "trafficHotspots": [],
         "floodVulnerability": "",
         "temp": 24,
-        "feelsLike": 29,
+        "feelsLike": 30,
         "rain1h": 0,
         "forecastRain": [
           0,
-          0,
-          0
+          0.1,
+          0.6
         ],
-        "isDay": false,
-        "humidity": 98,
-        "windSpeed": 2,
+        "isDay": true,
+        "humidity": 96,
+        "windSpeed": 4,
         "floodRisk": {
           "level": "safe",
           "text": "Khô ráo",
           "color": "#1e8e3e"
         },
-        "icon": "🌫️",
-        "description": "Sương mù ẩm, tầm nhìn giảm",
-        "updated_at": "2026-12-18T20:59:30.026Z",
-        "aqi": 51,
-        "pm25": 7,
+        "icon": "⛅",
+        "description": "Trời nhiều mây, tạnh ráo",
+        "updated_at": "2026-12-19T00:20:12.921Z",
+        "aqi": 61,
+        "pm25": 7.2,
         "forecastAqi": [
-          51,
+          52,
           51,
           50
         ]
@@ -6602,77 +7124,77 @@
     ]
   },
   "tomtomSyncedAt": {
-    "hanoi": 1797627567066,
-    "hcm": 1797627567106,
-    "danang": 1797627567144
+    "hanoi": 1797639609888,
+    "hcm": 1797639610002,
+    "danang": 1797639610028
   },
   "_trafficSchemaVersion": 2,
   "airQuality": {
     "hanoi": {
       "city": "hanoi",
-      "aqi": 84,
-      "pm25": 13.1,
-      "pm10": 13.1,
-      "no2": 13.9,
-      "ozone": 29,
-      "whoRatio": 0.9,
-      "avg3dAqi": 84,
-      "avg3dPm25": 13.1,
+      "aqi": 86,
+      "pm25": 10.2,
+      "pm10": 10.2,
+      "no2": 14.7,
+      "ozone": 30,
+      "whoRatio": 0.7,
+      "avg3dAqi": 86,
+      "avg3dPm25": 10.2,
       "forecastAqi": [
+        84,
         83,
-        82,
         81
       ],
       "forecastPm25": [
-        13.3,
-        12.7,
-        12.3
+        9.8,
+        10,
+        9.2
       ],
-      "updated_at": "2026-12-18T20:59:27.237Z"
+      "updated_at": "2026-12-19T00:20:10.093Z"
     },
     "danang": {
       "city": "danang",
-      "aqi": 51,
-      "pm25": 7,
-      "pm10": 8.7,
-      "no2": 9.3,
-      "ozone": 55,
-      "whoRatio": 0.5,
-      "avg3dAqi": 51,
-      "avg3dPm25": 7,
+      "aqi": 52,
+      "pm25": 6.1,
+      "pm10": 8,
+      "no2": 6.4,
+      "ozone": 61,
+      "whoRatio": 0.4,
+      "avg3dAqi": 52,
+      "avg3dPm25": 6.1,
       "forecastAqi": [
-        51,
+        52,
         51,
         50
       ],
       "forecastPm25": [
-        6.7,
-        6.1,
-        5.9
+        5.7,
+        6,
+        6.2
       ],
-      "updated_at": "2026-12-18T20:59:29.066Z"
+      "updated_at": "2026-12-19T00:20:11.892Z"
     },
     "hcm": {
       "city": "hcm",
-      "aqi": 70,
-      "pm25": 24,
-      "pm10": 25.7,
-      "no2": 39.1,
-      "ozone": 16,
-      "whoRatio": 1.6,
-      "avg3dAqi": 70,
-      "avg3dPm25": 24,
+      "aqi": 66,
+      "pm25": 26.5,
+      "pm10": 28,
+      "no2": 37.6,
+      "ozone": 12,
+      "whoRatio": 1.8,
+      "avg3dAqi": 66,
+      "avg3dPm25": 26.5,
       "forecastAqi": [
-        71,
-        72,
-        72
+        67,
+        67,
+        68
       ],
       "forecastPm25": [
-        24.3,
-        27,
-        34
+        23,
+        24,
+        26.4
       ],
-      "updated_at": "2026-12-18T20:59:28.154Z"
+      "updated_at": "2026-12-19T00:20:10.993Z"
     }
   },
   "airHazards": []
