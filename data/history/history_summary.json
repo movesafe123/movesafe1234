@@ -3,31 +3,8 @@
   "retentionDays": 7,
   "totalSnapshots": 24,
   "createdAt": "2026-10-14T10:38:30.530Z",
-  "updatedAt": "2026-12-20T15:08:34.607Z",
+  "updatedAt": "2026-12-20T19:29:31.790Z",
   "snapshots": [
-    {
-      "timestamp": "2026-12-13T19:24:58.717Z",
-      "date": "2026-12-14",
-      "hour": 2,
-      "hanoi": {
-        "avgSpeedKmh": 40,
-        "congestionIndex": 1,
-        "maxRainMm": 0.2,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 39,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "danang": {
-        "avgSpeedKmh": 40,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      }
-    },
     {
       "timestamp": "2026-12-14T08:42:22.882Z",
       "date": "2026-12-14",
@@ -656,6 +633,54 @@
         "congestionIndex": 1,
         "maxRainMm": 0,
         "activeFloodSpots": []
+      }
+    },
+    {
+      "timestamp": "2026-12-20T19:29:31.790Z",
+      "date": "2026-12-21",
+      "hour": 2,
+      "hanoi": {
+        "avgSpeedKmh": 40,
+        "congestionIndex": 1,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "hcm": {
+        "avgSpeedKmh": 39,
+        "congestionIndex": 1,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "danang": {
+        "avgSpeedKmh": 39,
+        "congestionIndex": 1,
+        "maxRainMm": 10,
+        "activeFloodSpots": [
+          {
+            "id": "dn-01",
+            "name": "Nút giao Hàm Nghi - Nguyễn Văn Linh (Thanh Khê)",
+            "depth_cm": 11,
+            "danger_level": "medium"
+          },
+          {
+            "id": "dn-02",
+            "name": "Đường Mẹ Suốt (Liên Chiểu)",
+            "depth_cm": 25,
+            "danger_level": "medium"
+          },
+          {
+            "id": "dn-03",
+            "name": "Nút giao Lê Duẩn - Ông Ích Khiêm (Hải Châu)",
+            "depth_cm": 10,
+            "danger_level": "medium"
+          },
+          {
+            "id": "dn-04",
+            "name": "Đường Tôn Đức Thắng (Trước Bến xe Trung tâm Đà Nẵng)",
+            "depth_cm": 21,
+            "danger_level": "medium"
+          }
+        ]
       }
     }
   ]
