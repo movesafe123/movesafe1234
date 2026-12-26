@@ -3,31 +3,8 @@
   "retentionDays": 7,
   "totalSnapshots": 30,
   "createdAt": "2026-10-14T10:38:30.530Z",
-  "updatedAt": "2026-12-26T01:37:34.384Z",
+  "updatedAt": "2026-12-26T08:23:29.031Z",
   "snapshots": [
-    {
-      "timestamp": "2026-12-19T05:38:04.138Z",
-      "date": "2026-12-19",
-      "hour": 12,
-      "hanoi": {
-        "avgSpeedKmh": 15,
-        "congestionIndex": 5,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 17,
-        "congestionIndex": 4.6,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "danang": {
-        "avgSpeedKmh": 23,
-        "congestionIndex": 1.4,
-        "maxRainMm": 0.1,
-        "activeFloodSpots": []
-      }
-    },
     {
       "timestamp": "2026-12-19T11:42:21.657Z",
       "date": "2026-12-19",
@@ -818,6 +795,29 @@
             "danger_level": "medium"
           }
         ]
+      }
+    },
+    {
+      "timestamp": "2026-12-26T08:23:29.031Z",
+      "date": "2026-12-26",
+      "hour": 15,
+      "hanoi": {
+        "avgSpeedKmh": 15,
+        "congestionIndex": 5,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "hcm": {
+        "avgSpeedKmh": 14,
+        "congestionIndex": 5,
+        "maxRainMm": 0.2,
+        "activeFloodSpots": []
+      },
+      "danang": {
+        "avgSpeedKmh": 19,
+        "congestionIndex": 3.8,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
       }
     }
   ]
