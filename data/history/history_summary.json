@@ -1,56 +1,10 @@
 {
   "description": "Lịch sử quan trắc lưu thông & ngập lụt đô thị 7 ngày gần nhất",
   "retentionDays": 7,
-  "totalSnapshots": 27,
+  "totalSnapshots": 26,
   "createdAt": "2026-10-14T10:38:30.530Z",
-  "updatedAt": "2027-01-01T15:59:35.145Z",
+  "updatedAt": "2027-01-01T22:08:26.156Z",
   "snapshots": [
-    {
-      "timestamp": "2026-12-25T16:21:53.156Z",
-      "date": "2026-12-25",
-      "hour": 23,
-      "hanoi": {
-        "avgSpeedKmh": 38,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 35,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "danang": {
-        "avgSpeedKmh": 37,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      }
-    },
-    {
-      "timestamp": "2026-12-25T21:28:29.746Z",
-      "date": "2026-12-26",
-      "hour": 4,
-      "hanoi": {
-        "avgSpeedKmh": 40,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "hcm": {
-        "avgSpeedKmh": 38,
-        "congestionIndex": 1,
-        "maxRainMm": 0,
-        "activeFloodSpots": []
-      },
-      "danang": {
-        "avgSpeedKmh": 40,
-        "congestionIndex": 1,
-        "maxRainMm": 0.2,
-        "activeFloodSpots": []
-      }
-    },
     {
       "timestamp": "2026-12-26T01:37:34.384Z",
       "date": "2026-12-26",
@@ -691,6 +645,29 @@
       },
       "hcm": {
         "avgSpeedKmh": 37,
+        "congestionIndex": 1,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "danang": {
+        "avgSpeedKmh": 38,
+        "congestionIndex": 1,
+        "maxRainMm": 0.1,
+        "activeFloodSpots": []
+      }
+    },
+    {
+      "timestamp": "2027-01-01T22:08:26.156Z",
+      "date": "2027-01-02",
+      "hour": 5,
+      "hanoi": {
+        "avgSpeedKmh": 40,
+        "congestionIndex": 1,
+        "maxRainMm": 0,
+        "activeFloodSpots": []
+      },
+      "hcm": {
+        "avgSpeedKmh": 40,
         "congestionIndex": 1,
         "maxRainMm": 0,
         "activeFloodSpots": []
